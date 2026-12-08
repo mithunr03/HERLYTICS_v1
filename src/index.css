@@ -1,69 +1,140 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  --color-rose-blush: #F9EBEF;
-  --color-rose-soft: #F3D2D9;
-  --color-rose-accent: #C96677;
-  --color-rose-deep: #8A3B4D;
+  /* Core Neutral & Brand Tokens */
+  --color-canvas: #FAF8F6;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F4F1EE;
+  --color-border: #E8E2DE;
+  --color-border-subtle: #EFEAE6;
 
-  --color-plum-dark: #2B1D22;
-  --color-plum-main: #533E46;
-  --color-plum-light: #866F78;
-  --color-plum-subtle: #C3B4BA;
+  --color-ink: #262124;
+  --color-ink-secondary: #635B60;
+  --color-ink-muted: #847B80;
 
-  --color-lavender-soft: #EDE8F5;
-  --color-lavender-main: #A895D1;
+  --color-berry: #7A3E52;
+  --color-berry-deep: #612F40;
+  --color-blush: #F7EEF1;
 
-  --color-peach-soft: #FDF0EB;
-  --color-peach-accent: #EE9E86;
+  /* Domain-Specific Tokens */
+  --color-wellness: #2E6F5E;
+  --color-wellness-soft: #EEF5F2;
+  --color-wellness-border: #CFE0D8;
 
-  --color-sage-soft: #E7F3EF;
-  --color-sage-accent: #5B9F8E;
+  --color-caution: #B45309;
+  --color-caution-soft: #FEF5EA;
+  --color-caution-border: #F5D9B8;
 
-  --color-cream-bg: #FAF7F5;
-  --color-cream-card: #FFFFFF;
-  --color-cream-border: #EFE8E6;
+  --color-alert: #A63A3A;
+  --color-alert-soft: #FDF1F1;
+  --color-alert-border: #EED2D2;
+
+  --color-hydration: #2B6CB0;
+  --color-hydration-soft: #EDF5FC;
+  --color-hydration-border: #CBE0F5;
+
+  --color-cycle: #B84A6A;
+  --color-cycle-soft: #FDF0F4;
+  --color-cycle-border: #F2D5DF;
+  --color-cycle-lavender: #6F5B9E;
+  --color-cycle-lavender-soft: #F3F0FA;
+
+  --color-nutrition: #B4691E;
+  --color-nutrition-soft: #FDF4EA;
+  --color-nutrition-border: #F3DEC5;
+
+  --color-education: #5E4B8B;
+  --color-education-soft: #F3F0FA;
+  --color-education-border: #DED7F0;
+
+  --color-account: #5E5459;
+  --color-account-soft: #F4F1F2;
+  --color-account-border: #E3DDE0;
 }
 
 @layer base {
+  :root {
+    --bg-canvas: #FAF8F6;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F4F1EE;
+    --border-default: #E8E2DE;
+    --text-primary: #262124;
+    --text-secondary: #635B60;
+    --brand-berry: #7A3E52;
+    --brand-berry-deep: #612F40;
+    --brand-blush: #F7EEF1;
+  }
+
   body {
     font-family: var(--font-sans);
-    background-color: #FAF7F5;
-    color: #2B1D22;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: #F4D3DA;
-    color: #5A2330;
+    background-color: #F7E9EE;
+    color: #6F2D45;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #8B3A56;
+    outline-offset: 2px;
   }
 }
 
-/* Polished Card & Panel Utilities */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid #EFE8E6;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.glass-card {
-  background: #FFFFFF;
-  border: 1px solid #EFE8E6;
-  box-shadow: 0 4px 18px -4px rgba(43, 29, 34, 0.04), 0 2px 6px -2px rgba(43, 29, 34, 0.02);
+.type-page-title {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
-.soft-shadow {
-  box-shadow: 0 10px 30px -8px rgba(138, 59, 77, 0.07), 0 3px 12px -2px rgba(43, 29, 34, 0.03);
+@media (min-width: 640px) {
+  .type-page-title {
+    font-size: 1.875rem;
+  }
 }
 
-.soft-shadow-lg {
-  box-shadow: 0 16px 40px -10px rgba(138, 59, 77, 0.1), 0 6px 18px -3px rgba(43, 29, 34, 0.04);
+.type-section-title {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.type-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
 }
 
 /* Custom Scrollbar */
@@ -73,24 +144,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF7F5;
+  background: #FAF8F6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #E5D8DA;
+  background: #D9CDD1;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C96677;
-}
-
-/* Restrained Floating & Transitions */
-@keyframes floatSubtle {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
-}
-
-.animate-float {
-  animation: floatSubtle 5s ease-in-out infinite;
+  background: #B98A9A;
 }

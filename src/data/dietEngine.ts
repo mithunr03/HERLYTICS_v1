@@ -131,47 +131,117 @@ export function calculateEnergyRequirement(profile: Partial<UserNutritionProfile
 
 /**
  * Hard exclusion allergy check.
- * Inspects both explicit CSV allergen metadata AND ingredient lists.
+ * Inspects both explicit CSV allergen metadata AND ingredient lists/variants.
+ * Never assumes an unverified item is safe when allergies are active.
  */
-export function isFoodAllergySafe(food: IndianFoodItem, userAllergies: string[]): { isSafe: boolean; reason?: string } {
-  if (!userAllergies || userAllergies.length === 0) return { isSafe: true };
+export const ALLERGY_KEYWORD_MAP: Record<string, string[]> = {
+  dairy: [
+    'milk', 'curd', 'yoghurt', 'yogurt', 'paneer', 'ghee', 'butter',
+    'cheese', 'malai', 'dahi', 'khoya', 'mawa', 'cream', 'buttermilk',
+    'chaas', 'lassi', 'whey', 'casein', 'milkmaid',
+  ],
+  milk: [
+    'milk', 'curd', 'yoghurt', 'yogurt', 'paneer', 'ghee', 'butter',
+    'cheese', 'malai', 'dahi', 'khoya', 'mawa', 'cream', 'buttermilk',
+    'chaas', 'lassi', 'whey', 'casein',
+  ],
+  gluten: [
+    'atta', 'wheat', 'maida', 'bread', 'semolina', 'suji', 'sooji',
+    'rava', 'dalia', 'pasta', 'vermicelli', 'seviyan', 'roti', 'chapati',
+    'paratha', 'naan', 'kulcha', 'couscous', 'barley', 'rye', 'oats',
+  ],
+  wheat: [
+    'atta', 'wheat', 'maida', 'bread', 'semolina', 'suji', 'sooji',
+    'rava', 'dalia', 'pasta', 'vermicelli', 'seviyan', 'roti', 'chapati',
+    'paratha', 'naan', 'kulcha',
+  ],
+  soy: ['soya', 'soy', 'tofu', 'soybean', 'soyabean', 'edamame', 'tempeh', 'miso'],
+  peanut: ['peanut', 'peanuts', 'groundnut', 'groundnuts', 'moongfali'],
+  nut: [
+    'almond', 'almonds', 'badam', 'walnut', 'walnuts', 'akhrot',
+    'cashew', 'cashews', 'kaju', 'pistachio', 'pistachios', 'pista',
+    'hazelnut', 'pecan', 'macadamia', 'pine nut', 'nuts',
+  ],
+  nuts: [
+    'almond', 'almonds', 'badam', 'walnut', 'walnuts', 'akhrot',
+    'cashew', 'cashews', 'kaju', 'pistachio', 'pistachios', 'pista',
+    'hazelnut', 'pecan', 'macadamia', 'pine nut', 'nuts',
+  ],
+  egg: ['egg', 'eggs', 'omelette', 'frittata', 'mayonnaise'],
+  fish: ['fish', 'salmon', 'cat fish', 'catfish', 'basa', 'rohu', 'katla', 'pomfret', 'tuna', 'mackerel', 'sardine'],
+  shellfish: ['prawn', 'prawns', 'shrimp', 'crab', 'lobster', 'seafood', 'shellfish', 'squid', 'mussel', 'oyster', 'clam'],
+  mushroom: ['mushroom', 'mushrooms'],
+  nightshade: ['potato', 'tomato', 'eggplant', 'brinjal', 'bell pepper', 'capsicum', 'chillies', 'chili'],
+  caffeine: ['coffee', 'tea', 'caffeine', 'espresso', 'matcha'],
+  citrus: ['lemon', 'lime', 'orange', 'amla', 'citrus'],
+  sesame: ['sesame', 'til', 'tahini'],
+  mustard: ['mustard', 'rai', 'sarson'],
+};
 
-  const foodAllergens = food.allergens.map((a) => a.toLowerCase().trim());
-  const ingredientsLower = food.ingredients.toLowerCase();
-
-  const allergyKeywords: Record<string, string[]> = {
-    dairy: ['milk', 'curd', 'yoghurt', 'yogurt', 'paneer', 'ghee', 'butter', 'cheese', 'malai', 'dahi'],
-    gluten: ['atta', 'wheat', 'maida', 'bread', 'semolina', 'suji', 'dalia', 'pasta', 'vermicelli', 'roti'],
-    soy: ['soya', 'soy', 'tofu', 'soybean', 'soyabean'],
-    peanut: ['peanut', 'groundnut', 'moongfali'],
-    nut: ['almond', 'walnut', 'cashew', 'nuts', 'fig', 'raisins'],
-    egg: ['egg', 'eggs', 'omelette', 'frittata'],
-    fish: ['fish', 'salmon', 'cat fish', 'basa'],
-    shellfish: ['prawn', 'shrimp', 'crab', 'seafood'],
-    mushroom: ['mushroom'],
-    nightshade: ['potato', 'tomato', 'eggplant', 'brinjal', 'bell pepper', 'capsicum', 'chillies'],
-    caffeine: ['coffee', 'tea', 'caffeine'],
-    citrus: ['lemon', 'orange', 'amla']
-  };
-
+function matchesAllergyTokens(
+  textLower: string,
+  allergensLower: string[],
+  userAllergies: string[]
+): { isSafe: boolean; reason?: string } {
   for (const allergy of userAllergies) {
     const cleanAllergy = allergy.toLowerCase().trim();
+    if (!cleanAllergy) continue;
 
-    // Direct check in allergen column
-    if (foodAllergens.includes(cleanAllergy)) {
+    if (allergensLower.includes(cleanAllergy)) {
       return { isSafe: false, reason: `Contains declared allergen: ${cleanAllergy}` };
     }
 
-    // Check ingredients for allergen keywords
-    const keywords = allergyKeywords[cleanAllergy] || [cleanAllergy];
+    const keywords = ALLERGY_KEYWORD_MAP[cleanAllergy] || [cleanAllergy];
     for (const kw of keywords) {
-      if (ingredientsLower.includes(kw)) {
-        return { isSafe: false, reason: `Ingredients contain "${kw}" matching allergy "${cleanAllergy}"` };
+      const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`\\b${escaped}s?\\b`, 'i');
+      if (regex.test(textLower) || allergensLower.some((a) => regex.test(a))) {
+        return {
+          isSafe: false,
+          reason: `Ingredients contain "${kw}" matching restriction "${cleanAllergy}"`,
+        };
       }
     }
   }
-
   return { isSafe: true };
+}
+
+export function isFoodAllergySafe(
+  food: IndianFoodItem,
+  userAllergies: string[]
+): { isSafe: boolean; statusUnknown?: boolean; reason?: string } {
+  if (!userAllergies || userAllergies.length === 0) return { isSafe: true };
+
+  const hasDeclaredAllergens = Array.isArray(food.allergens) && food.allergens.length > 0;
+  const hasIngredients = Boolean(food.ingredients && food.ingredients.trim().length > 0);
+
+  if (!hasDeclaredAllergens && !hasIngredients) {
+    return {
+      isSafe: false,
+      statusUnknown: true,
+      reason: 'Allergen status cannot be verified from item metadata',
+    };
+  }
+
+  const foodAllergens = (food.allergens || []).map((a) => a.toLowerCase().trim());
+  const combinedText = `${food.name} ${food.ingredients || ''}`.toLowerCase();
+  return matchesAllergyTokens(combinedText, foodAllergens, userAllergies);
+}
+
+export function isRecipeAllergySafe(
+  recipe: { title?: string; ingredients?: string[] },
+  userAllergies: string[]
+): { isSafe: boolean; statusUnknown?: boolean; reason?: string } {
+  if (!userAllergies || userAllergies.length === 0) return { isSafe: true };
+  if (!recipe.ingredients || recipe.ingredients.length === 0) {
+    return {
+      isSafe: false,
+      statusUnknown: true,
+      reason: 'Recipe ingredient list is unavailable to verify allergens',
+    };
+  }
+  const combinedText = `${recipe.title || ''} ${recipe.ingredients.join(' ')}`.toLowerCase();
+  return matchesAllergyTokens(combinedText, [], userAllergies);
 }
 
 /**

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import logoImg from '../assets/herlytics-logo-transparent.png';
 import symbolImg from '../assets/herlytics-symbol.png';
 
@@ -65,7 +65,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   if (variant === 'mark') {
     return (
       <div
-        className={`relative inline-flex items-center justify-center shrink-0 rounded-2xl bg-[#FFF8F9] border border-[#F4E3E6] p-1.5 shadow-2xs transition-all duration-300 hover:border-[#E8CDD2] ${conf.mark} ${className}`}
+        className={`relative inline-flex items-center justify-center shrink-0 rounded-lg bg-[#F7E9EE] border border-[#E9E1E3] p-1.5 transition-colors duration-200 hover:border-[#B98A9A] ${conf.mark} ${className}`}
         title="HerLytics"
       >
         <img
@@ -106,7 +106,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       </div>
       <div className="flex flex-col text-left">
         <span
-          className={`font-serif font-bold tracking-tight text-[#2E2025] leading-none ${conf.textTitle}`}
+          className={`font-bold tracking-tight text-[#2E2025] leading-none ${conf.textTitle}`}
         >
           HerLytics
         </span>

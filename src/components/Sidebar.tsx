@@ -1,22 +1,19 @@
 import React, { useState } from 'react';
 import { AppScreen, UserProfile } from '../types';
 import { BrandLogo } from './BrandLogo';
-import { 
-  Home, 
-  Sparkles, 
-  Calendar, 
-  Activity, 
-  Utensils, 
-  ChefHat, 
-  Search, 
-  BookOpen, 
-  User, 
-  ChevronLeft, 
+import { DOMAIN_STYLES, getScreenDomain } from '../utils/domainTheme';
+import {
+  Home,
+  ClipboardCheck,
+  Calendar,
+  Activity,
+  Utensils,
+  ChefHat,
+  Search,
+  BookOpen,
+  User,
+  ChevronLeft,
   ChevronRight,
-  LogOut,
-  ShieldCheck,
-  CheckCircle2,
-  AlertCircle
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -42,24 +39,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
   currentScreen,
   setScreen,
   userProfile,
-  onLogout,
   collapsed = false,
   onToggleCollapse,
 }) => {
   const [internalCollapsed, setInternalCollapsed] = useState(false);
   const isCollapsed = onToggleCollapse ? collapsed : internalCollapsed;
-  const toggleCollapse = onToggleCollapse || (() => setInternalCollapsed(!internalCollapsed));
+  const toggleCollapse =
+    onToggleCollapse || (() => setInternalCollapsed(!internalCollapsed));
 
   const navigationGroups: NavGroup[] = [
     {
       title: 'Health',
       items: [
         { id: 'dashboard', label: 'Dashboard', icon: Home },
-        { 
-          id: 'assessment', 
-          label: 'Wellness Assessment', 
-          icon: Sparkles,
-          badge: userProfile.hasCompletedAssessment ? undefined : 'Start'
+        {
+          id: 'assessment',
+          label: 'Wellness Assessment',
+          icon: ClipboardCheck,
+          badge: userProfile.hasCompletedAssessment ? undefined : 'Pending',
         },
         { id: 'cycle', label: 'Cycle Tracker', icon: Calendar },
         { id: 'lifestyle', label: 'Insights & Vitality', icon: Activity },
@@ -75,30 +72,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
     },
     {
       title: 'Learn',
-      items: [
-        { id: 'education', label: 'Education Hub', icon: BookOpen },
-      ],
+      items: [{ id: 'education', label: 'Education Hub', icon: BookOpen }],
     },
     {
       title: 'Account',
-      items: [
-        { id: 'profile', label: 'Profile & Settings', icon: User },
-      ],
+      items: [{ id: 'profile', label: 'Profile & Settings', icon: User }],
     },
   ];
 
   return (
     <aside
       aria-label="Main Navigation Sidebar"
-      className={`hidden lg:flex flex-col bg-white border-r border-[#EFE8E6] transition-all duration-300 ease-in-out shrink-0 sticky top-0 h-screen select-none z-30 ${
-        isCollapsed ? 'w-20' : 'w-64'
+      className={`hidden lg:flex flex-col bg-white border-r border-[#E9E1E3] transition-all duration-200 shrink-0 sticky top-0 h-screen select-none z-30 ${
+        isCollapsed ? 'w-[72px]' : 'w-60'
       }`}
     >
       {/* Top Sidebar Header with Brand Logo */}
-      <div className="h-16 flex items-center justify-between px-4 border-b border-[#EFE8E6] shrink-0">
+      <div className="h-16 flex items-center justify-between px-4 border-b border-[#E9E1E3] shrink-0">
         <button
           onClick={() => setScreen('dashboard')}
-          className="flex items-center text-left focus:outline-none overflow-hidden"
+          className="flex items-center text-left overflow-hidden cursor-pointer rounded-lg"
           title="HerLytics Dashboard"
         >
           {isCollapsed ? (
@@ -110,12 +103,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </button>
 
-        {/* Collapse Toggle Button */}
         <button
           type="button"
           onClick={toggleCollapse}
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="p-1.5 rounded-xl text-[#866F78] hover:text-[#2B1D22] hover:bg-[#FAF7F5] border border-[#EFE8E6] transition-colors focus:outline-none"
+          className="p-1.5 rounded-lg text-[#6E6269] hover:text-[#292329] hover:bg-[#FAF8F6] border border-[#E9E1E3] transition-colors cursor-pointer"
           title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           {isCollapsed ? (
@@ -126,70 +118,51 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
       </div>
 
-      {/* Assessment Status Pill on Sidebar */}
-      {!isCollapsed && (
-        <div className="p-3 mx-3 my-2 rounded-2xl bg-[#FFF8F9] border border-[#F4E3E6] flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2">
-            {userProfile.hasCompletedAssessment ? (
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#5B9F8E] shrink-0" />
-            ) : (
-              <AlertCircle className="w-3.5 h-3.5 text-[#8A3B4D] shrink-0" />
-            )}
-            <span className="text-[11px] font-medium text-[#533E46] truncate">
-              {userProfile.hasCompletedAssessment ? 'Assessment Complete' : 'Assessment Pending'}
-            </span>
-          </div>
-          {!userProfile.hasCompletedAssessment && (
-            <button
-              onClick={() => setScreen('assessment')}
-              className="text-[10px] font-bold text-[#8A3B4D] hover:underline cursor-pointer"
-            >
-              Start
-            </button>
-          )}
-        </div>
-      )}
-
       {/* Grouped Navigation Links */}
-      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-5">
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
         {navigationGroups.map((group) => (
           <div key={group.title} className="space-y-1">
             {!isCollapsed && (
-              <h4 className="px-3 text-[10px] uppercase font-bold tracking-wider text-[#866F78]">
+              <h4 className="px-3 text-[11px] uppercase font-semibold tracking-wider text-[#6E6269]">
                 {group.title}
               </h4>
             )}
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {group.items.map((item) => {
                 const Icon = item.icon;
-                const isActive = currentScreen === item.id;
+                const isActive =
+                  currentScreen === item.id ||
+                  (item.id === 'assessment' && currentScreen === 'risk_result');
+                const domainStyle = DOMAIN_STYLES[getScreenDomain(item.id)];
 
                 return (
                   <button
                     key={item.id}
                     onClick={() => setScreen(item.id)}
                     title={isCollapsed ? item.label : undefined}
-                    className={`w-full flex items-center rounded-xl transition-all duration-200 cursor-pointer ${
-                      isCollapsed 
-                        ? 'justify-center p-3' 
-                        : 'justify-between px-3.5 py-2.5 text-xs font-semibold'
+                    className={`w-full flex items-center rounded-lg transition-colors duration-150 cursor-pointer ${
+                      isCollapsed
+                        ? 'justify-center p-2.5'
+                        : 'justify-between px-3 py-2 text-[13px] font-medium'
                     } ${
                       isActive
-                        ? 'bg-[#8A3B4D] text-white shadow-xs'
-                        : 'text-[#533E46] hover:bg-[#F9EBEF] hover:text-[#8A3B4D]'
+                        ? `${domainStyle.softBg} ${domainStyle.text} font-semibold`
+                        : 'text-[#635B60] hover:bg-[#FAF8F6] hover:text-[#262124]'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-[#866F78]'}`} />
-                      {!isCollapsed && <span className="truncate">{item.label}</span>}
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Icon
+                        className={`w-4 h-4 shrink-0 ${
+                          isActive ? domainStyle.iconText : domainStyle.mutedIconText
+                        }`}
+                      />
+                      {!isCollapsed && (
+                        <span className="truncate">{item.label}</span>
+                      )}
                     </div>
 
                     {!isCollapsed && item.badge && (
-                      <span className={`text-[9px] uppercase font-extrabold px-1.5 py-0.5 rounded-full ${
-                        isActive
-                          ? 'bg-white/20 text-white'
-                          : 'bg-[#8A3B4D] text-white'
-                      }`}>
+                      <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border ${domainStyle.softBg} ${domainStyle.text} ${domainStyle.border}`}>
                         {item.badge}
                       </span>
                     )}
@@ -200,45 +173,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         ))}
       </nav>
-
-      {/* Bottom Profile Area & Sign Out */}
-      <div className="border-t border-[#EFE8E6] p-3 bg-white shrink-0">
-        <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'justify-between'}`}>
-          <button
-            onClick={() => setScreen('profile')}
-            className={`flex items-center gap-2.5 rounded-xl hover:bg-[#FAF7F5] transition-colors ${
-              isCollapsed ? 'p-1.5' : 'p-2 w-full text-left'
-            }`}
-            title="View Profile"
-          >
-            <img
-              src={userProfile.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
-              alt={userProfile.name}
-              className="w-8 h-8 rounded-full object-cover border border-[#EFE8E6] shrink-0"
-            />
-            {!isCollapsed && (
-              <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-[#2B1D22] truncate">
-                  {userProfile.name}
-                </p>
-                <p className="text-[10px] text-[#866F78] truncate">
-                  {userProfile.email}
-                </p>
-              </div>
-            )}
-          </button>
-
-          {!isCollapsed && onLogout && (
-            <button
-              onClick={onLogout}
-              className="p-2 text-[#866F78] hover:text-[#8A3B4D] hover:bg-[#F9EBEF] rounded-xl transition-colors cursor-pointer"
-              title="Sign Out"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
-          )}
-        </div>
-      </div>
     </aside>
   );
 };

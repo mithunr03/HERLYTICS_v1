@@ -1,0 +1,210 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String
+  emailVerified Boolean   @default(false)
+  role          UserRole  @default(USER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  profile                 UserProfile?
+  refreshTokens           RefreshToken[]
+  emailVerificationTokens EmailVerificationToken[]
+  passwordResetTokens     PasswordResetToken[]
+  assessments             AssessmentSubmission[]
+  cycleLogs               CycleLog[]
+  recipeFavorites         RecipeFavorite[]
+  auditLogs               AuditLog[]
+
+  @@map("users")
+}
+
+model UserProfile {
+  id             String    @id @default(uuid())
+  userId         String    @unique
+  displayName    String
+  dateOfBirth    DateTime?
+  age            Int?
+  heightCm       Float?
+  weightKg       Float?
+  cycleLength    Int?      @default(29)
+  periodDuration Int?      @default(5)
+  onboarded      Boolean   @default(false)
+  avatarUrl      String?
+  avatarKey      String?
+  wellnessScore  Int?
+  goals          String[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_profiles")
+}
+
+model RefreshToken {
+  id                String    @id @default(uuid())
+  userId            String
+  tokenHash         String    @unique
+  familyId          String
+  expiresAt         DateTime
+  revokedAt         DateTime?
+  replacedByTokenId String?
+  createdAt         DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("refresh_tokens")
+}
+
+model EmailVerificationToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("email_verification_tokens")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model AssessmentSubmission {
+  id               String   @id @default(uuid())
+  userId           String
+  submittedAt      DateTime @default(now())
+  schemaVersion    String   @default("2023-monash-v1")
+  scoringVersion   String   @default("1.0.0")
+  encryptedAnswers String
+
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  result    RiskResult?
+  auditLogs AuditLog[]
+
+  @@index([userId, submittedAt])
+  @@map("assessment_submissions")
+}
+
+model RiskResult {
+  id                String   @id @default(uuid())
+  assessmentId      String   @unique
+  computedAt        DateTime @default(now())
+  scoringVersion    String   @default("1.0.0")
+  screeningCategory String
+  riskCategory      String
+  numericScore      Int
+  disclaimer        String
+  encryptedResult   String
+
+  assessment AssessmentSubmission @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+
+  @@map("risk_results")
+}
+
+model CycleLog {
+  id            String    @id @default(uuid())
+  userId        String
+  periodStart   DateTime
+  periodEnd     DateTime?
+  cycleLength   Int?
+  flowIntensity String?
+  mood          String?
+  symptoms      String[]  @default([])
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, periodStart])
+  @@map("cycle_logs")
+}
+
+model Recipe {
+  id             String   @id
+  title          String
+  category       String
+  prepTime       String
+  calories       Int
+  proteinGrams   Int
+  carbsGrams     Int
+  fatGrams       Int
+  image          String
+  tags           String[] @default([])
+  ingredients    String[] @default([])
+  instructions   String[] @default([])
+  healthBenefits String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  favorites RecipeFavorite[]
+
+  @@index([category])
+  @@map("recipes")
+}
+
+model RecipeFavorite {
+  id       String   @id @default(uuid())
+  userId   String
+  recipeId String
+  savedAt  DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipe Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, recipeId])
+  @@index([userId])
+  @@map("recipe_favorites")
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  userId       String?
+  assessmentId String?
+  action       String
+  ipAddress    String?
+  userAgent    String?
+  metadata     Json?
+  timestamp    DateTime @default(now())
+
+  user       User?                 @relation(fields: [userId], references: [id], onDelete: SetNull)
+  assessment AssessmentSubmission? @relation(fields: [assessmentId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([assessmentId])
+  @@index([action])
+  @@map("audit_logs")
+}

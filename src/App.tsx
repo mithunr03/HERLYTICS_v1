@@ -1,6 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { AppScreen, UserProfile, AssessmentData, RiskPredictionResult } from './types';
-import { initialUserProfile, defaultAssessment, defaultRiskResult } from './data/mockData';
+import { initialUserProfile, defaultRiskResult, emptyAssessment } from './data/mockData';
+import { authApi, profileApi, assessmentApi, refreshAccessToken } from './lib/api';
+import {
+  loadNutritionPreferences,
+  saveNutritionPreferences,
+} from './utils/allergyPreferences';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { LandingPage } from './components/LandingPage';
@@ -20,40 +25,129 @@ import { ProfileView } from './components/ProfileView';
 
 export function App() {
   const [currentScreen, setScreen] = useState<AppScreen>('landing');
-  const [userProfile, setProfile] = useState<UserProfile>(initialUserProfile);
-  const [assessmentData, setAssessmentData] = useState<AssessmentData>(defaultAssessment);
+  const [userProfile, setProfile] = useState<UserProfile>({
+    ...initialUserProfile,
+    onboarded: false,
+  });
+  const [assessmentData, setAssessmentData] = useState<AssessmentData>(emptyAssessment);
   const [riskResult, setRiskResult] = useState<RiskPredictionResult>(defaultRiskResult);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
+  const hydrateSessionData = useCallback(async () => {
+    const profile = await profileApi.get();
+    const prefs = loadNutritionPreferences(profile.email);
+    const mergedProfile: UserProfile = {
+      ...profile,
+      allergies: prefs.allergies,
+      dietaryPreferencesConfirmed: prefs.dietaryPreferencesConfirmed,
+      dietPreference: prefs.dietPreference,
+    };
+    setProfile(mergedProfile);
+
+    if (profile.hasCompletedAssessment) {
+      try {
+        const latest = await assessmentApi.getLatest();
+        setAssessmentData(latest.submission);
+        setRiskResult(latest.result);
+      } catch {
+        // ignore if latest assessment cannot be retrieved
+      }
+    }
+
+    return mergedProfile;
+  }, []);
+
+  const handleUpdateAllergyPreferences = useCallback(
+    (prefs: {
+      allergies: string[];
+      dietPreference?: 'All' | 'Veg' | 'Non-veg' | 'Eggetarian';
+    }) => {
+      setProfile((prev) => {
+        const nextPrefs = {
+          allergies: prefs.allergies,
+          dietaryPreferencesConfirmed: true,
+          dietPreference: prefs.dietPreference ?? prev.dietPreference ?? 'Veg',
+        };
+        saveNutritionPreferences(prev.email, nextPrefs);
+        return {
+          ...prev,
+          ...nextPrefs,
+        };
+      });
+    },
+    []
+  );
+
+  // Restore authenticated session on initial load using httpOnly refresh cookie
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const token = await refreshAccessToken();
+      if (!token || !active) return;
+
+      try {
+        const profile = await hydrateSessionData();
+        if (active) {
+          setScreen(profile.onboarded ? 'dashboard' : 'onboarding');
+        }
+      } catch {
+        // remain on landing if session hydration fails
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [hydrateSessionData]);
+
   const isAuthOrLanding = ['landing', 'login', 'signup', 'onboarding'].includes(currentScreen);
 
-  const handleLoginSuccess = (email: string) => {
-    setProfile((prev) => ({
-      ...prev,
-      email,
-      onboarded: true,
-    }));
+  // Scroll to top cleanly when switching screens
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  }, [currentScreen]);
+
+  const handleLoginSuccess = async (email: string) => {
+    try {
+      const profile = await hydrateSessionData();
+      setScreen(profile.onboarded ? 'dashboard' : 'onboarding');
+    } catch {
+      setProfile((prev) => ({
+        ...prev,
+        email,
+        onboarded: true,
+      }));
+      setScreen('dashboard');
+    }
   };
 
   const handleSignupSuccess = (name: string, email: string) => {
     setProfile((prev) => ({
       ...prev,
-      name,
-      email,
+      name: name.trim() || prev.name,
+      email: email.trim() || prev.email,
       onboarded: false,
+      hasCompletedAssessment: false,
     }));
   };
 
-  const handleLogout = () => {
-    setProfile((prev) => ({
-      ...prev,
+  const handleLogout = async () => {
+    await authApi.logout();
+    setProfile({
+      ...initialUserProfile,
+      name: '',
+      email: '',
       onboarded: false,
-    }));
+      hasCompletedAssessment: false,
+    });
+    setAssessmentData(emptyAssessment);
+    setRiskResult(defaultRiskResult);
     setScreen('landing');
   };
 
   return (
-    <div className="min-h-screen flex bg-[#FAF7F5] text-[#2B1D22] font-sans antialiased selection:bg-[#F9EBEF] selection:text-[#8A3B4D] overflow-x-hidden">
+    <div className="min-h-screen flex bg-[#FAF8F6] text-[#292329] font-sans antialiased selection:bg-[#F7E9EE] selection:text-[#6F2D45] overflow-x-clip">
       
       {/* Persistent Collapsible Left Sidebar for Desktop & Laptop (in-app screens) */}
       {!isAuthOrLanding && (
@@ -119,6 +213,8 @@ export function App() {
           {currentScreen === 'risk_result' && (
             <RiskResultView
               riskResult={riskResult}
+              assessmentData={assessmentData}
+              userProfile={userProfile}
               setScreen={setScreen}
             />
           )}
@@ -141,15 +237,27 @@ export function App() {
           )}
 
           {currentScreen === 'nutrition' && (
-            <DietPlanner setScreen={setScreen} userProfile={userProfile} />
+            <DietPlanner
+              setScreen={setScreen}
+              userProfile={userProfile}
+              onUpdateAllergyPreferences={handleUpdateAllergyPreferences}
+            />
           )}
 
           {currentScreen === 'recipes' && (
-            <RecipeLibrary setScreen={setScreen} />
+            <RecipeLibrary
+              setScreen={setScreen}
+              userProfile={userProfile}
+              onUpdateAllergyPreferences={handleUpdateAllergyPreferences}
+            />
           )}
 
           {currentScreen === 'food_finder' && (
-            <FoodFinder setScreen={setScreen} />
+            <FoodFinder
+              setScreen={setScreen}
+              userProfile={userProfile}
+              onUpdateAllergyPreferences={handleUpdateAllergyPreferences}
+            />
           )}
 
           {currentScreen === 'education' && (

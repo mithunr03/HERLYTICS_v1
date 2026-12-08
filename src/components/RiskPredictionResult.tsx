@@ -1,19 +1,24 @@
 import React, { useState } from 'react';
-import { AppScreen, RiskPredictionResult as RiskResultType } from '../types';
+import {
+  AppScreen,
+  AssessmentData,
+  RiskPredictionResult as RiskResultType,
+  UserProfile,
+} from '../types';
 import { MANDATORY_ASSESSMENT_DISCLAIMER } from '../data/assessmentLogic';
-import { 
-  ShieldCheck, 
-  Sparkles, 
-  Utensils, 
-  Calendar, 
-  ArrowRight, 
-  RotateCcw, 
-  BookOpen, 
-  CheckCircle2, 
-  AlertCircle, 
-  HelpCircle, 
-  FileText, 
-  Activity, 
+import { DOMAIN_STYLES, getRiskVisualTone } from '../utils/domainTheme';
+import {
+  ShieldCheck,
+  Sparkles,
+  Utensils,
+  Calendar,
+  ArrowRight,
+  RotateCcw,
+  BookOpen,
+  CheckCircle2,
+  AlertCircle,
+  FileText,
+  Activity,
   Heart,
   ChevronDown,
   ChevronUp,
@@ -21,28 +26,58 @@ import {
   Moon,
   Info,
   Clock,
-  Check
+  Check,
+  Stethoscope,
 } from 'lucide-react';
 
 interface RiskPredictionResultProps {
   riskResult: RiskResultType;
+  assessmentData?: AssessmentData;
+  userProfile?: UserProfile;
   setScreen: (screen: AppScreen) => void;
 }
 
-export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({ riskResult, setScreen }) => {
-  const [showMethodologyAudit, setShowMethodologyAudit] = useState(true);
+function resolveBmi(
+  assessmentData?: AssessmentData,
+  userProfile?: UserProfile
+): number | null {
+  if (assessmentData?.bmi && assessmentData.bmi > 0) {
+    return parseFloat(assessmentData.bmi.toFixed(1));
+  }
+  const h =
+    (assessmentData?.heightCm && assessmentData.heightCm > 0
+      ? assessmentData.heightCm
+      : userProfile?.heightCm) || 0;
+  const w =
+    (assessmentData?.weightKg && assessmentData.weightKg > 0
+      ? assessmentData.weightKg
+      : userProfile?.weightKg) || 0;
+  if (h > 0 && w > 0) {
+    const m = h / 100;
+    return parseFloat((w / (m * m)).toFixed(1));
+  }
+  return null;
+}
 
-  const { 
-    numericScreeningScore = riskResult.scorePercentage || 25,
-    riskCategory, 
+export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
+  riskResult,
+  assessmentData,
+  userProfile,
+  setScreen,
+}) => {
+  const [showFindings, setShowFindings] = useState(false);
+  const [showMethodologyAudit, setShowMethodologyAudit] = useState(false);
+  const [showExtendedGuidance, setShowExtendedGuidance] = useState(false);
+
+  const {
+    numericScreeningScore = riskResult.scorePercentage ?? 0,
     screeningCategory,
     categoryTitle,
     categorySubtitle,
-    summary, 
-    keyFactors, 
+    summary,
+    keyFactors = [],
     timestamp,
     lastUpdatedTimestamp = timestamp,
-    isLatestSavedResponses = true,
     scoreBreakdown,
     scoringMethodology,
     reportedAnswersSummary,
@@ -50,42 +85,64 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({ risk
     lifestyleWellnessOverview,
     featureConnections,
     screeningSummary,
-    evaluationGuidance,
-    disclaimer = MANDATORY_ASSESSMENT_DISCLAIMER
+    disclaimer = MANDATORY_ASSESSMENT_DISCLAIMER,
   } = riskResult;
+
+  const bmi = resolveBmi(assessmentData, userProfile);
+  const isObeseBmi = bmi !== null && bmi >= 30;
+  const isHigherBmi = bmi !== null && bmi >= 25 && bmi < 30;
+  const isUnderweightBmi = bmi !== null && bmi < 18.5;
+
+  const isElevatedScreening =
+    screeningCategory === 'clinical_evaluation_recommended' ||
+    screeningCategory === 'discuss_with_doctor' ||
+    numericScreeningScore >= 30;
+  const isLowerOrRoutine =
+    !isElevatedScreening && screeningCategory !== 'established_diagnosis';
+
+  const allergiesConfirmed = Boolean(userProfile?.dietaryPreferencesConfirmed);
+  const riskTone = getRiskVisualTone(riskResult, true);
 
   const getStatusBadge = () => {
     switch (screeningCategory) {
       case 'established_diagnosis':
         return {
-          bg: 'bg-[#F3EFF8]',
-          border: 'border-[#E4D9F0]',
-          text: 'text-[#613D87]',
+          bg: riskTone.badgeBg,
+          border: riskTone.badgeBorder,
+          text: riskTone.badgeText,
           title: 'Established PCOS Diagnosis — Active Care',
+          plainMeaning:
+            'You indicated a prior PCOS diagnosis. Use these tools to track symptoms, cycles, and supportive nutrition alongside your care team.',
           icon: ShieldCheck,
         };
       case 'clinical_evaluation_recommended':
         return {
-          bg: 'bg-[#F9EBEF]',
-          border: 'border-[#F2D6DC]',
-          text: 'text-[#8A3B4D]',
+          bg: riskTone.badgeBg,
+          border: riskTone.badgeBorder,
+          text: riskTone.badgeText,
           title: 'Clinical Consultation Recommended',
+          plainMeaning:
+            'Your responses show several patterns commonly evaluated for PCOS. Sharing this summary with a qualified clinician is recommended.',
           icon: AlertCircle,
         };
       case 'discuss_with_doctor':
         return {
-          bg: 'bg-[#FFF8F9]',
-          border: 'border-[#F4E3E6]',
-          text: 'text-[#8A3B4D]',
+          bg: riskTone.badgeBg,
+          border: riskTone.badgeBorder,
+          text: riskTone.badgeText,
           title: 'Discussion with Healthcare Provider Advised',
+          plainMeaning:
+            'Some of your reported patterns warrant a routine conversation with a doctor or gynecologist for clarity.',
           icon: AlertCircle,
         };
       default:
         return {
-          bg: 'bg-[#E7F3EF]',
-          border: 'border-[#CDE5DE]',
-          text: 'text-[#204F43]',
-          title: 'Routine Baseline Monitoring',
+          bg: riskTone.badgeBg,
+          border: riskTone.badgeBorder,
+          text: riskTone.badgeText,
+          title: 'Lower / Routine Screening Range',
+          plainMeaning:
+            'Your reported responses show fewer hallmark PCOS screening indicators at this time. Continue routine wellness monitoring.',
           icon: CheckCircle2,
         };
     }
@@ -94,578 +151,711 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({ risk
   const status = getStatusBadge();
   const StatusIcon = status.icon;
 
+  const getBmiLabel = () => {
+    if (bmi === null) return 'Not recorded';
+    if (isObeseBmi) return 'Obese BMI range (≥ 30.0)';
+    if (isHigherBmi) return 'Higher BMI range (25.0–29.9)';
+    if (isUnderweightBmi) return 'Lower BMI range (< 18.5)';
+    return 'Standard BMI range (18.5–24.9)';
+  };
+
+  const getBmiContextNote = () => {
+    if (bmi === null) {
+      return 'Height and weight were not recorded. Add them in your profile or assessment to see BMI context.';
+    }
+    if (isObeseBmi) {
+      return 'BMI is a general body-size ratio and does not diagnose a medical condition or imply weight loss is required. Supportive, balanced nutrition can help sustain steady energy and metabolic comfort independently of your PCOS screening score.';
+    }
+    if (isUnderweightBmi) {
+      return 'A lower BMI can sometimes affect menstrual regularity. Gentle, adequate nourishment is important—avoid restrictive diets and consult a clinician if cycles are irregular.';
+    }
+    return 'BMI is presented separately from your PCOS screening score as general metabolic context and is never a standalone diagnosis.';
+  };
+
+  // Contextual next steps driven by screening category + BMI context
+  const nextSteps = (() => {
+    const nutritionStep = {
+      id: 'nutrition',
+      title: isLowerOrRoutine && isObeseBmi
+        ? 'Explore Supportive Nutrition & Diet Planning'
+        : 'Personalized Nutrition & Meal Planning',
+      description: isLowerOrRoutine && isObeseBmi
+        ? 'Prioritize nourishing, low-glycemic Indian meals tailored to steady energy and metabolic comfort—without restrictive weight-loss rules.'
+        : 'Discover balanced Indian meal plans tailored to your energy needs and hormone comfort.',
+      cta: allergiesConfirmed ? 'Open Diet Planner' : 'Set Allergies & Open Diet Plan',
+      icon: Utensils,
+      accent: 'primary' as const,
+      action: () => setScreen('nutrition'),
+    };
+
+    const educationStep = {
+      id: 'education',
+      title: 'Evidence-Informed Education Hub',
+      description: isElevatedScreening
+        ? 'Read clear guides on Rotterdam criteria, hormone testing, and preparing for a clinical visit.'
+        : 'Learn about cycle phases, insulin sensitivity, and everyday hormone literacy.',
+      cta: 'Browse Articles',
+      icon: BookOpen,
+      accent: 'secondary' as const,
+      action: () => setScreen('education'),
+    };
+
+    const cycleStep = {
+      id: 'cycle',
+      title: 'Track Your Menstrual Cycle',
+      description: 'Log period dates, flow, and symptoms to spot patterns over time.',
+      cta: 'Open Cycle Tracker',
+      icon: Calendar,
+      accent: 'secondary' as const,
+      action: () => setScreen('cycle'),
+    };
+
+    const clinicianStep = {
+      id: 'clinician',
+      title: 'Discuss Screening with a Healthcare Professional',
+      description:
+        'Review the tailored questions below and bring your symptom timeline to a general practitioner, gynecologist, or endocrinologist.',
+      cta: 'View Discussion Questions',
+      icon: Stethoscope,
+      accent: 'primary' as const,
+      action: () => {
+        setShowExtendedGuidance(true);
+      },
+    };
+
+    if (isLowerOrRoutine && isObeseBmi) {
+      return [nutritionStep, cycleStep, educationStep];
+    }
+    if (isElevatedScreening) {
+      return [clinicianStep, educationStep, nutritionStep];
+    }
+    return [cycleStep, nutritionStep, educationStep];
+  })();
+
   return (
-    <div className="min-h-[calc(100vh-80px)] p-4 sm:p-6 lg:p-10 bg-[#FAF7F5]">
-      <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in">
-        
+    <div className="px-4 sm:px-6 lg:px-8 py-6 lg:py-8 bg-[#FAF8F6]">
+      <div className="max-w-7xl mx-auto space-y-6">
         {/* TOP HEADER */}
-        <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#EFE8E6] text-xs font-semibold text-[#866F78] shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#8A3B4D]" />
-            <span>2023 International Clinical Guideline Framework · Screened on {timestamp}</span>
-          </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#2B1D22]">
-            Wellness Screening & Clinical Interpretation
-          </h1>
-          <p className="text-xs sm:text-sm text-[#533E46] max-w-2xl mx-auto leading-relaxed">
-            A transparent, evidence-informed summary separating reported symptoms, medical evaluation guidance, and supportive daily wellness habits.
-          </p>
-        </div>
-
-        {/* LAST UPDATED STATUS BANNER */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-[#EFE8E6] shadow-2xs text-xs">
-          <div className="flex items-center gap-2 text-[#533E46]">
-            <Clock className="w-4 h-4 text-[#8A3B4D]" />
-            <span>
-              <strong>Last Updated:</strong> {lastUpdatedTimestamp}
-            </span>
-            <span className="text-[#866F78]">·</span>
-            <span className="inline-flex items-center gap-1 text-[#204F43] font-semibold bg-[#E7F3EF] px-2 py-0.5 rounded-full text-[10px]">
-              <Check className="w-3 h-3" />
-              <span>Current Saved Responses</span>
-            </span>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E9E1E3]">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7E9EE] border border-[#E9E1E3] text-xs font-semibold text-[#6F2D45]">
+              <Sparkles className="w-3.5 h-3.5 text-[#8B3A56]" />
+              <span>2023 International Guideline Framework · {timestamp}</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#292329]">
+              Wellness Screening Summary
+            </h1>
+            <p className="text-sm text-[#6E6269] max-w-2xl leading-relaxed">
+              A clear overview of your screening indicator, separate BMI context, and recommended next steps.
+            </p>
           </div>
 
-          <button
-            onClick={() => setScreen('assessment')}
-            className="text-xs font-bold text-[#8A3B4D] hover:underline flex items-center gap-1 self-start sm:self-auto cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Update Answers</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setScreen('assessment')}
+              className="px-4 py-2 rounded-xl border border-[#E9E1E3] bg-[#FAF8F6] hover:bg-[#F4EFF1] text-xs font-semibold text-[#292329] flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5 text-[#8B3A56]" />
+              <span>Update Answers</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setScreen('dashboard')}
+              className="px-4 py-2 rounded-xl bg-[#8B3A56] hover:bg-[#6F2D45] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <span>Dashboard</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
 
-        {/* MANDATORY MEDICAL DISCLAIMER BANNER */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF8F9] border border-[#F4E3E6] flex items-start gap-3 shadow-2xs">
-          <ShieldCheck className="w-5 h-5 text-[#8A3B4D] shrink-0 mt-0.5" />
+        {/* VISIBLE NON-DIAGNOSTIC NOTICE */}
+        <div className="p-4 rounded-2xl bg-[#F7E9EE] border border-[#E9E1E3] flex items-start gap-3">
+          <ShieldCheck className="w-5 h-5 text-[#8B3A56] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <div className="text-xs font-bold text-[#2B1D22]">Important Educational Notice</div>
-            <p className="text-xs text-[#533E46] leading-relaxed">
+            <div className="text-xs font-semibold text-[#292329]">
+              Non-Diagnostic Educational Screening
+            </div>
+            <p className="text-xs text-[#6E6269] leading-relaxed">
               {disclaimer}
             </p>
           </div>
         </div>
 
-        {/* 1. PRIMARY NUMERIC SCREENING INDICATOR CARD */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#EFE8E6] shadow-xs space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F5EDEB] pb-5">
-            <div className="space-y-1">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-[#866F78]">
-                Screening Classification · Evidence-Informed
-              </span>
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#2B1D22]">
-                {categoryTitle || status.title}
-              </h2>
-              {categorySubtitle && (
-                <p className="text-xs text-[#866F78]">{categorySubtitle}</p>
-              )}
-            </div>
+        {/* CONCISE SUMMARY: SCREENING RESULT + SEPARATE BMI CONTEXT */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Primary Screening Score Card (7 cols) */}
+          <div className="lg:col-span-7 p-6 rounded-2xl bg-white border border-[#E9E1E3] space-y-5 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <span className="text-[11px] uppercase font-semibold tracking-wider text-[#6E6269]">
+                    PCOS Screening Category
+                  </span>
+                  <h2 className="text-xl font-semibold text-[#292329]">
+                    {categoryTitle || status.title}
+                  </h2>
+                  {categorySubtitle && (
+                    <p className="text-xs text-[#6E6269]">{categorySubtitle}</p>
+                  )}
+                </div>
 
-            <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border ${status.bg} ${status.border} ${status.text} self-start sm:self-auto`}>
-              <StatusIcon className="w-4 h-4 shrink-0" />
-              <span>{status.title}</span>
-            </div>
-          </div>
-
-          {/* NUMERIC SCREENING GAUGE CALLOUT */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#FAF7F5] via-[#FFFBFB] to-[#F9EBEF] border border-[#F4E3E6] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="space-y-1.5 max-w-lg">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#8A3B4D]">
-                Guideline-Informed Screening Index
-              </span>
-              <div className="flex items-baseline gap-2">
-                <span className="text-4xl sm:text-5xl font-bold tracking-tight text-[#2B1D22]">
-                  {numericScreeningScore}
-                </span>
-                <span className="text-sm font-bold text-[#866F78]">/ 100</span>
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#8A3B4D] border border-[#F4E3E6] ml-2">
-                  Criteria Scale
-                </span>
+                <div
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${status.bg} ${status.border} ${status.text}`}
+                >
+                  <StatusIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{status.title}</span>
+                </div>
               </div>
-              <p className="text-xs text-[#533E46] leading-relaxed">
-                This numeric indicator is calculated directly from your reported ovulatory patterns, physical signs, and metabolic context. It represents alignment with guideline screening criteria and is <strong>not a medical probability percentage or diagnosis</strong>.
+
+              {/* Plain-language score block */}
+              <div className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <span className={`text-[11px] font-semibold uppercase tracking-wider ${riskTone.accentText}`}>
+                    Risk Screening Score (0–100)
+                  </span>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-3xl sm:text-4xl font-bold text-[#292329] tabular-nums">
+                      {numericScreeningScore}
+                    </span>
+                    <span className="text-xs font-semibold text-[#6E6269]">
+                      / 100
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#6E6269] leading-relaxed max-w-md">
+                    {status.plainMeaning}
+                  </p>
+                </div>
+
+                <div className="w-full sm:w-44 space-y-1.5 shrink-0">
+                  <div className="flex justify-between text-[10px] font-semibold text-[#6E6269]">
+                    <span>Routine</span>
+                    <span>Discuss</span>
+                    <span>Consult</span>
+                  </div>
+                  <div className={`h-2 w-full ${riskTone.badgeBg} border ${riskTone.badgeBorder} rounded-full overflow-hidden`}>
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 ${riskTone.barColor}`}
+                      style={{
+                        width: `${Math.min(100, Math.max(8, numericScreeningScore))}%`,
+                      }}
+                    />
+                  </div>
+                  <p className="text-[10px] text-[#6E6269]">
+                    Indicator reflects guideline symptom alignment, not a medical probability or diagnosis.
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-sm text-[#292329] leading-relaxed">
+                {summary}
               </p>
             </div>
 
-            {/* Scale Spectrum Mini Bar */}
-            <div className="w-full md:w-56 space-y-2 bg-white p-3.5 rounded-xl border border-[#EFE8E6]">
-              <div className="flex justify-between text-[10px] font-bold text-[#866F78]">
-                <span>Routine (0-29)</span>
-                <span>Review (30-59)</span>
-                <span>Consult (60+)</span>
-              </div>
-              <div className="h-2 w-full bg-[#EFE8E6] rounded-full overflow-hidden">
-                <div 
-                  className={`h-full rounded-full transition-all duration-500 ${
-                    numericScreeningScore >= 60 
-                      ? 'bg-[#8A3B4D]' 
-                      : numericScreeningScore >= 30 
-                      ? 'bg-[#D97D8E]' 
-                      : 'bg-[#5B9F8E]'
-                  }`}
-                  style={{ width: `${Math.min(100, Math.max(10, numericScreeningScore))}%` }}
-                />
-              </div>
-              <div className="text-[10px] text-center font-medium text-[#866F78]">
-                Your score: {numericScreeningScore} / 100
-              </div>
+            <div className="pt-3 border-t border-[#E9E1E3] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6269]">
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#8B3A56]" />
+                <span>Saved: {lastUpdatedTimestamp}</span>
+              </span>
+              <span className="inline-flex items-center gap-1 text-[#6F2D45] font-medium">
+                <Check className="w-3.5 h-3.5" />
+                <span>Synced with your responses</span>
+              </span>
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#533E46] leading-relaxed">
-            {summary}
-          </p>
-
-          {/* Key Factor Tags */}
-          <div className="flex flex-wrap gap-2 pt-1">
-            {keyFactors.map((factor, idx) => (
-              <span key={idx} className="px-3 py-1 rounded-xl bg-[#FAF7F5] text-xs font-medium text-[#533E46] border border-[#EFE8E6]">
-                {factor}
-              </span>
-            ))}
-          </div>
-
-          {/* 2. WHY THIS RESULT APPEARED: TRANSPARENT SCORE BREAKDOWN AUDIT */}
-          {scoreBreakdown && (
-            <div className="pt-4 border-t border-[#F5EDEB] space-y-4">
+          {/* Separate BMI Context Card (5 cols) */}
+          <div className="lg:col-span-5 p-6 rounded-2xl bg-white border border-[#E9E1E3] space-y-4 flex flex-col justify-between">
+            <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Info className="w-4 h-4 text-[#8A3B4D]" />
-                  <span className="text-xs font-bold text-[#2B1D22]">
-                    Why This Result Appeared: Clinical Score Breakdown (0–100 Scale)
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowMethodologyAudit(!showMethodologyAudit)}
-                  className="text-xs text-[#8A3B4D] font-bold hover:underline cursor-pointer flex items-center gap-1"
-                >
-                  <span>{showMethodologyAudit ? 'Hide Audit' : 'Show Details'}</span>
-                  {showMethodologyAudit ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                </button>
+                <span className="text-[11px] uppercase font-semibold tracking-wider text-[#6E6269]">
+                  Separate Health Context
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F2ECF7] text-[#6F2D45] border border-[#E9E1E3]">
+                  Independent of PCOS Score
+                </span>
               </div>
 
+              <div className="space-y-1">
+                <h2 className="text-xl font-semibold text-[#292329]">
+                  BMI Context:{' '}
+                  <span className="tabular-nums">
+                    {bmi !== null ? `${bmi} kg/m²` : 'Not recorded'}
+                  </span>
+                </h2>
+                <p className="text-xs font-semibold text-[#8B3A56]">
+                  {getBmiLabel()}
+                </p>
+              </div>
+
+              <p className="text-xs text-[#6E6269] leading-relaxed">
+                {getBmiContextNote()}
+              </p>
+
+              {isLowerOrRoutine && isObeseBmi && (
+                <div className="p-3.5 rounded-xl bg-[#F7E9EE] border border-[#E9E1E3] text-xs text-[#292329] leading-relaxed">
+                  <strong>Why nutrition is prioritized here:</strong> Even when your PCOS screening score is in a lower or routine range, supportive low-glycemic nutrition can help steady energy and metabolic wellbeing.
+                </div>
+              )}
+            </div>
+
+            {!allergiesConfirmed && (
+              <div className="p-3 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] text-[11px] text-[#6E6269] flex items-start gap-2">
+                <Info className="w-4 h-4 text-[#8B3A56] shrink-0 mt-0.5" />
+                <span>
+                  Before viewing food or diet recommendations, you will be asked to confirm any food allergies or dietary restrictions.
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* PROMINENT CONTEXTUAL NEXT STEPS */}
+        <section aria-label="Recommended Next Steps" className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-[#292329]">
+              Recommended Next Steps
+            </h2>
+            <span className="text-xs text-[#6E6269]">
+              Tailored to your screening category and health context
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {nextSteps.map((step) => {
+              const Icon = step.icon;
+              const isPrimary = step.accent === 'primary';
+              return (
+                <div
+                  key={step.id}
+                  className={`p-5 rounded-2xl bg-white border flex flex-col justify-between gap-4 ${
+                    isPrimary ? 'border-[#8B3A56]' : 'border-[#E9E1E3]'
+                  }`}
+                >
+                  <div className="space-y-2">
+                    <div className="w-9 h-9 rounded-xl bg-[#F7E9EE] text-[#8B3A56] flex items-center justify-center">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <h3 className="text-sm font-semibold text-[#292329]">
+                      {step.title}
+                    </h3>
+                    <p className="text-xs text-[#6E6269] leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={step.action}
+                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                      isPrimary
+                        ? 'bg-[#8B3A56] hover:bg-[#6F2D45] text-white'
+                        : 'bg-[#FAF8F6] hover:bg-[#F7E9EE] text-[#292329] border border-[#E9E1E3]'
+                    }`}
+                  >
+                    <span>{step.cta}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* PROGRESSIVE DISCLOSURE: EXPANDABLE DETAIL SECTIONS */}
+        <section aria-label="Detailed Breakdown and Guidance" className="space-y-3">
+          {/* Expandable 1: Reported Answers & Contributing Factors */}
+          <div className="rounded-2xl bg-white border border-[#E9E1E3] overflow-hidden">
+            <button
+              type="button"
+              aria-expanded={showFindings}
+              onClick={() => setShowFindings(!showFindings)}
+              className="w-full p-5 flex items-center justify-between text-left hover:bg-[#FAF8F6] transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-3">
+                <FileText className="w-4 h-4 text-[#8B3A56] shrink-0" />
+                <div>
+                  <div className="text-sm font-semibold text-[#292329]">
+                    Reported Answers &amp; Contributing Factors
+                  </div>
+                  <div className="text-xs text-[#6E6269]">
+                    Cycle history, androgen observations, metabolic context, and key factors
+                  </div>
+                </div>
+              </div>
+              {showFindings ? (
+                <ChevronUp className="w-4 h-4 text-[#6E6269] shrink-0" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-[#6E6269] shrink-0" />
+              )}
+            </button>
+
+            {showFindings && (
+              <div className="p-5 pt-0 border-t border-[#E9E1E3] space-y-4">
+                {keyFactors.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-4">
+                    {keyFactors.map((factor, idx) => (
+                      <span
+                        key={idx}
+                        className="px-3 py-1 rounded-xl bg-[#FAF8F6] text-xs font-medium text-[#6E6269] border border-[#E9E1E3]"
+                      >
+                        {factor}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                  <div className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
+                      <Calendar className="w-4 h-4 text-[#8B3A56]" />
+                      <span>Menstrual Cycle Patterns</span>
+                    </div>
+                    <p className="text-xs text-[#6E6269] leading-relaxed">
+                      {reportedAnswersSummary?.cyclePatternSummary ||
+                        screeningSummary?.cyclePatternStatus}
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
+                      <Activity className="w-4 h-4 text-[#8B3A56]" />
+                      <span>Physical Androgen Observations</span>
+                    </div>
+                    <p className="text-xs text-[#6E6269] leading-relaxed">
+                      {reportedAnswersSummary?.androgenSymptomsSummary ||
+                        screeningSummary?.androgenStatus}
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
+                      <Heart className="w-4 h-4 text-[#8B3A56]" />
+                      <span>Metabolic Health Context &amp; BMI</span>
+                    </div>
+                    <div className="space-y-1 text-xs text-[#6E6269] leading-relaxed">
+                      {reportedAnswersSummary?.bmiSummary && (
+                        <p>{reportedAnswersSummary.bmiSummary}</p>
+                      )}
+                      <p>
+                        {reportedAnswersSummary?.medicalMetabolicSummary ||
+                          screeningSummary?.metabolicStatus}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
+                      <Sparkles className="w-4 h-4 text-[#8B3A56]" />
+                      <span>Developmental &amp; Age Nuances</span>
+                    </div>
+                    <p className="text-xs text-[#6E6269] leading-relaxed">
+                      {reportedAnswersSummary?.ageAndMenarche}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Expandable 2: Scoring Methodology & Domain Breakdown */}
+          {scoreBreakdown && (
+            <div className="rounded-2xl bg-white border border-[#E9E1E3] overflow-hidden">
+              <button
+                type="button"
+                aria-expanded={showMethodologyAudit}
+                onClick={() => setShowMethodologyAudit(!showMethodologyAudit)}
+                className="w-full p-5 flex items-center justify-between text-left hover:bg-[#FAF8F6] transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-3">
+                  <Info className="w-4 h-4 text-[#8B3A56] shrink-0" />
+                  <div>
+                    <div className="text-sm font-semibold text-[#292329]">
+                      Scoring Methodology &amp; Domain Breakdown (0–100 Scale)
+                    </div>
+                    <div className="text-xs text-[#6E6269]">
+                      How ovulatory, androgen, and metabolic points were weighted
+                    </div>
+                  </div>
+                </div>
+                {showMethodologyAudit ? (
+                  <ChevronUp className="w-4 h-4 text-[#6E6269] shrink-0" />
+                ) : (
+                  <ChevronDown className="w-4 h-4 text-[#6E6269] shrink-0" />
+                )}
+              </button>
+
               {showMethodologyAudit && (
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF7F5] border border-[#EFE8E6] space-y-4 text-xs text-[#533E46] animate-in fade-in">
+                <div className="p-5 pt-4 border-t border-[#E9E1E3] space-y-4 text-xs text-[#6E6269]">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    
-                    {/* Domain 1: Ovulatory */}
-                    <div className="p-3.5 rounded-xl bg-white border border-[#EFE8E6] space-y-1.5">
+                    <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <span className="font-bold text-[#2B1D22]">1. Ovulatory Criteria</span>
-                        <span className="font-bold text-[#8A3B4D]">{scoreBreakdown.ovulatory.score} / {scoreBreakdown.ovulatory.maxScore} pts</span>
+                        <span className="font-semibold text-[#292329]">
+                          1. Ovulatory Criteria
+                        </span>
+                        <span className="font-bold text-[#8B3A56]">
+                          {scoreBreakdown.ovulatory.score} /{' '}
+                          {scoreBreakdown.ovulatory.maxScore} pts
+                        </span>
                       </div>
-                      <p className="text-[11px] text-[#866F78] leading-relaxed">
+                      <p className="text-[11px] leading-relaxed">
                         {scoreBreakdown.ovulatory.rationale}
                       </p>
                       {scoreBreakdown.ovulatory.contributingFactors.length > 0 && (
-                        <div className="text-[11px] text-[#533E46] font-medium pt-1 border-t border-[#F5EDEB]">
+                        <div className="text-[11px] font-medium pt-1 border-t border-[#E9E1E3]">
                           {scoreBreakdown.ovulatory.contributingFactors.join('; ')}
                         </div>
                       )}
                     </div>
 
-                    {/* Domain 2: Androgen Signs */}
-                    <div className="p-3.5 rounded-xl bg-white border border-[#EFE8E6] space-y-1.5">
+                    <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <span className="font-bold text-[#2B1D22]">2. Androgen Signs</span>
-                        <span className="font-bold text-[#8A3B4D]">{scoreBreakdown.androgen.score} / {scoreBreakdown.androgen.maxScore} pts</span>
+                        <span className="font-semibold text-[#292329]">
+                          2. Androgen Signs
+                        </span>
+                        <span className="font-bold text-[#8B3A56]">
+                          {scoreBreakdown.androgen.score} /{' '}
+                          {scoreBreakdown.androgen.maxScore} pts
+                        </span>
                       </div>
-                      <p className="text-[11px] text-[#866F78] leading-relaxed">
+                      <p className="text-[11px] leading-relaxed">
                         {scoreBreakdown.androgen.rationale}
                       </p>
                       {scoreBreakdown.androgen.contributingFactors.length > 0 && (
-                        <div className="text-[11px] text-[#533E46] font-medium pt-1 border-t border-[#F5EDEB]">
+                        <div className="text-[11px] font-medium pt-1 border-t border-[#E9E1E3]">
                           {scoreBreakdown.androgen.contributingFactors.join('; ')}
                         </div>
                       )}
                     </div>
 
-                    {/* Domain 3: Metabolic Context */}
-                    <div className="p-3.5 rounded-xl bg-white border border-[#EFE8E6] space-y-1.5">
+                    <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <span className="font-bold text-[#2B1D22]">3. Metabolic Context</span>
-                        <span className="font-bold text-[#8A3B4D]">{scoreBreakdown.metabolic.score} / {scoreBreakdown.metabolic.maxScore} pts</span>
+                        <span className="font-semibold text-[#292329]">
+                          3. Metabolic Context
+                        </span>
+                        <span className="font-bold text-[#8B3A56]">
+                          {scoreBreakdown.metabolic.score} /{' '}
+                          {scoreBreakdown.metabolic.maxScore} pts
+                        </span>
                       </div>
-                      <p className="text-[11px] text-[#866F78] leading-relaxed">
+                      <p className="text-[11px] leading-relaxed">
                         {scoreBreakdown.metabolic.rationale}
                       </p>
                       {scoreBreakdown.metabolic.contributingFactors.length > 0 && (
-                        <div className="text-[11px] text-[#533E46] font-medium pt-1 border-t border-[#F5EDEB]">
+                        <div className="text-[11px] font-medium pt-1 border-t border-[#E9E1E3]">
                           {scoreBreakdown.metabolic.contributingFactors.join('; ')}
                         </div>
                       )}
                     </div>
                   </div>
 
-                  {/* Domain 4: Lifestyle Zero Score Callout */}
-                  <div className="p-3 rounded-xl bg-[#E7F3EF] border border-[#CDE5DE] text-[11px] text-[#204F43] flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#5B9F8E] shrink-0 mt-0.5" />
+                  <div className={`p-3 rounded-xl ${DOMAIN_STYLES.wellness.softBg} border ${DOMAIN_STYLES.wellness.border} text-[11px] ${DOMAIN_STYLES.wellness.text} flex items-start gap-2`}>
+                    <CheckCircle2 className={`w-4 h-4 ${DOMAIN_STYLES.wellness.iconText} shrink-0 mt-0.5`} />
                     <div>
-                      <strong>Lifestyle & Habits (0 Points): </strong>
-                      Sleep quality, perceived stress, exercise, and food choices are evaluated strictly for supportive wellness advice. Per international guidelines, lifestyle factors receive 0 points in the PCOS screening score.
+                      <strong>Lifestyle &amp; Habits (0 Points): </strong>
+                      Sleep quality, perceived stress, exercise, and food choices are evaluated strictly for supportive wellness guidance and receive 0 points in the PCOS screening score.
                     </div>
                   </div>
 
-                  {/* Missing Data & Uncertainty Notice */}
                   {scoringMethodology?.missingDataNote && (
-                    <div className="text-[11px] text-[#866F78]">
-                      <strong>Data Handling: </strong> {scoringMethodology.missingDataNote}
+                    <div className="text-[11px]">
+                      <strong>Data Handling: </strong>
+                      {scoringMethodology.missingDataNote}
                     </div>
                   )}
 
-                  {/* Confounders */}
-                  {scoringMethodology?.confounderNotes && scoringMethodology.confounderNotes.length > 0 && (
-                    <div className="p-3 rounded-xl bg-[#FFF8F9] border border-[#F4E3E6] text-[11px] text-[#8A3B4D] space-y-1">
-                      <span className="font-bold">Detected Clinical Confounders:</span>
-                      <ul className="list-disc list-inside space-y-0.5">
-                        {scoringMethodology.confounderNotes.map((c, i) => (
-                          <li key={i}>{c}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+                  {scoringMethodology?.confounderNotes &&
+                    scoringMethodology.confounderNotes.length > 0 && (
+                      <div className="p-3 rounded-xl bg-[#F7E9EE] border border-[#E9E1E3] text-[11px] text-[#8B3A56] space-y-1">
+                        <span className="font-semibold">
+                          Detected Clinical Confounders:
+                        </span>
+                        <ul className="list-disc list-inside space-y-0.5">
+                          {scoringMethodology.confounderNotes.map((c, i) => (
+                            <li key={i}>{c}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                 </div>
               )}
             </div>
           )}
-        </div>
 
-        {/* 3. REPORTED FINDINGS (Summary of actual reported responses) */}
-        <section aria-label="Reported Answers Summary" className="space-y-4">
-          <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-[#8A3B4D]" />
-            <h2 className="font-serif text-2xl font-bold text-[#2B1D22]">
-              Reported Findings
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            
-            {/* Cycle History */}
-            <div className="p-5 rounded-3xl bg-white border border-[#EFE8E6] shadow-2xs space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#2B1D22]">
-                <Calendar className="w-4 h-4 text-[#8A3B4D]" />
-                <span>Menstrual Cycle Patterns</span>
-              </div>
-              <p className="text-xs text-[#533E46] leading-relaxed">
-                {reportedAnswersSummary?.cyclePatternSummary || screeningSummary?.cyclePatternStatus}
-              </p>
-            </div>
-
-            {/* Androgen Observations */}
-            <div className="p-5 rounded-3xl bg-white border border-[#EFE8E6] shadow-2xs space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#2B1D22]">
-                <Activity className="w-4 h-4 text-[#8A3B4D]" />
-                <span>Physical Androgen Observations</span>
-              </div>
-              <p className="text-xs text-[#533E46] leading-relaxed">
-                {reportedAnswersSummary?.androgenSymptomsSummary || screeningSummary?.androgenStatus}
-              </p>
-            </div>
-
-            {/* Metabolic Background & BMI */}
-            <div className="p-5 rounded-3xl bg-white border border-[#EFE8E6] shadow-2xs space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#2B1D22]">
-                <Heart className="w-4 h-4 text-[#8A3B4D]" />
-                <span>Metabolic Health Context & BMI</span>
-              </div>
-              <div className="space-y-1 text-xs text-[#533E46] leading-relaxed">
-                <p>{reportedAnswersSummary?.bmiSummary}</p>
-                <p>{reportedAnswersSummary?.medicalMetabolicSummary || screeningSummary?.metabolicStatus}</p>
-              </div>
-            </div>
-
-            {/* Profile & Age Factors */}
-            <div className="p-5 rounded-3xl bg-white border border-[#EFE8E6] shadow-2xs space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#2B1D22]">
-                <Sparkles className="w-4 h-4 text-[#8A3B4D]" />
-                <span>Developmental & Age Nuances</span>
-              </div>
-              <p className="text-xs text-[#533E46] leading-relaxed">
-                {reportedAnswersSummary?.ageAndMenarche}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. FACTORS TO DISCUSS WITH A HEALTHCARE PROFESSIONAL */}
-        <section aria-label="Clinical Evaluation Guidance" className="space-y-4">
-          <div className="flex items-center gap-2">
-            <MessageSquare className="w-5 h-5 text-[#8A3B4D]" />
-            <h2 className="font-serif text-2xl font-bold text-[#2B1D22]">
-              Factors to Discuss with a Healthcare Professional
-            </h2>
-          </div>
-
-          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#EFE8E6] shadow-xs space-y-6">
-            <p className="text-xs sm:text-sm text-[#533E46] leading-relaxed">
-              When scheduling an evaluation with your general practitioner, gynecologist, or endocrinologist, these personalized discussion points can help guide your conversation:
-            </p>
-
-            <div className="space-y-4">
-              {factorsToDiscuss && factorsToDiscuss.length > 0 ? (
-                factorsToDiscuss.map((item, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-[#FAF7F5] border border-[#EFE8E6] space-y-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A3B4D]">
-                      {item.category}
-                    </span>
-                    <p className="text-xs text-[#533E46] leading-relaxed">
-                      {item.observation}
-                    </p>
-                    <div className="pt-2 border-t border-[#F5EDEB] space-y-1.5">
-                      <span className="text-[11px] font-semibold text-[#2B1D22]">Suggested Questions:</span>
-                      <ul className="space-y-1">
-                        {item.suggestedQuestions.map((q, qIdx) => (
-                          <li key={qIdx} className="text-xs text-[#533E46] flex items-start gap-2">
-                            <span className="text-[#8A3B4D] font-bold">·</span>
-                            <span>{q}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+          {/* Expandable 3: Extended Guidance, Lifestyle Overview & Doctor Questions */}
+          <div className="rounded-2xl bg-white border border-[#E9E1E3] overflow-hidden">
+            <button
+              type="button"
+              aria-expanded={showExtendedGuidance}
+              onClick={() => setShowExtendedGuidance(!showExtendedGuidance)}
+              className="w-full p-5 flex items-center justify-between text-left hover:bg-[#FAF8F6] transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-3">
+                <MessageSquare className="w-4 h-4 text-[#8B3A56] shrink-0" />
+                <div>
+                  <div className="text-sm font-semibold text-[#292329]">
+                    Extended Recommendations &amp; Questions for Your Doctor
                   </div>
-                ))
+                  <div className="text-xs text-[#6E6269]">
+                    Clinical discussion prompts, standard diagnostic tests, and lifestyle overview
+                  </div>
+                </div>
+              </div>
+              {showExtendedGuidance ? (
+                <ChevronUp className="w-4 h-4 text-[#6E6269] shrink-0" />
               ) : (
-                <div className="p-4 rounded-2xl bg-[#FAF7F5] border border-[#EFE8E6] space-y-2 text-xs text-[#533E46]">
-                  <p>Continue routine annual preventative gynecological and wellness visits.</p>
-                </div>
+                <ChevronDown className="w-4 h-4 text-[#6E6269] shrink-0" />
               )}
-            </div>
+            </button>
 
-            {/* Standard Clinical Tests Demystified */}
-            <div className="p-5 rounded-2xl bg-[#FAF7F5] border border-[#EFE8E6] space-y-3">
-              <span className="text-xs font-bold text-[#2B1D22]">Standard Clinical Diagnostics Demystified</span>
-              <p className="text-xs text-[#533E46] leading-relaxed">
-                Per the 2023 International Guideline, a formal diagnosis of PCOS requires in-person clinical assessment and at least 2 of 3 Rotterdam criteria (ovulatory dysfunction, clinical or biochemical hyperandrogenism, polycystic ovarian morphology on ultrasound) after excluding thyroid or prolactin conditions:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#533E46]">
-                <div className="p-2.5 rounded-xl bg-white border border-[#EFE8E6]">
-                  <strong>Biochemical Hormone Panel: </strong> Total & Free Testosterone, DHEAS, and LH/FSH ratio.
-                </div>
-                <div className="p-2.5 rounded-xl bg-white border border-[#EFE8E6]">
-                  <strong>Metabolic Assays: </strong> Fasting plasma glucose, HbA1c, and fasting lipid panel.
-                </div>
-                <div className="p-2.5 rounded-xl bg-white border border-[#EFE8E6]">
-                  <strong>Exclusion Assays: </strong> Serum TSH (thyroid) and prolactin to rule out mimicking disorders.
-                </div>
-                <div className="p-2.5 rounded-xl bg-white border border-[#EFE8E6]">
-                  <strong>Pelvic Ultrasound: </strong> Evaluates ovarian antral follicle count and endometrial thickness (not recommended in adolescents &lt;8 yrs post-menarche).
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. LIFESTYLE AND WELLNESS OVERVIEW (Strictly separated from PCOS score) */}
-        <section aria-label="Lifestyle & Wellness Overview" className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Heart className="w-5 h-5 text-[#8A3B4D]" />
-              <h2 className="font-serif text-2xl font-bold text-[#2B1D22]">
-                Lifestyle & Wellness Overview
-              </h2>
-            </div>
-            <span className="text-[11px] font-bold text-[#5B9F8E] bg-[#E7F3EF] px-3 py-1 rounded-full border border-[#CDE5DE]">
-              Zero Weight in PCOS Score
-            </span>
-          </div>
-
-          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#EFE8E6] shadow-xs space-y-5">
-            <p className="text-xs text-[#533E46] leading-relaxed">
-              {lifestyleWellnessOverview?.distinctionNote}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-[#FAF7F5] border border-[#EFE8E6] space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#2B1D22]">
-                  <Moon className="w-4 h-4 text-[#7056AD]" />
-                  <span>Sleep & Circadian Rhythm</span>
-                </div>
-                <p className="text-xs text-[#533E46]">
-                  {lifestyleWellnessOverview?.sleepSummary}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#FAF7F5] border border-[#EFE8E6] space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#2B1D22]">
-                  <Activity className="w-4 h-4 text-[#8A3B4D]" />
-                  <span>Physical Activity & Movement</span>
-                </div>
-                <p className="text-xs text-[#533E46]">
-                  {lifestyleWellnessOverview?.activitySummary}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#FAF7F5] border border-[#EFE8E6] space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#2B1D22]">
-                  <Utensils className="w-4 h-4 text-[#5B9F8E]" />
-                  <span>Nutrition & Eating Pattern</span>
-                </div>
-                <p className="text-xs text-[#533E46]">
-                  {lifestyleWellnessOverview?.nutritionSummary}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#FAF7F5] border border-[#EFE8E6] space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#2B1D22]">
-                  <Sparkles className="w-4 h-4 text-[#8A3B4D]" />
-                  <span>Stress Regulation & Nervous System</span>
-                </div>
-                <p className="text-xs text-[#533E46]">
-                  {lifestyleWellnessOverview?.stressSummary}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 6. CONNECT ASSESSMENT RESULTS TO EXISTING HERLYTICS FEATURES */}
-        <section aria-label="Connected App Features" className="space-y-4">
-          <div className="space-y-1">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-[#866F78]">
-              Personalized Feature Integration
-            </span>
-            <h2 className="font-serif text-2xl font-bold text-[#2B1D22]">
-              Recommended Next Steps & Interactive Tools
-            </h2>
-            <p className="text-xs text-[#533E46]">
-              Based on your reported responses, explore these tailored tools within HerLytics:
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            
-            {/* Connector 1: Cycle Tracker */}
-            {featureConnections?.cycleTracker && (
-              <div 
-                onClick={() => setScreen(featureConnections.cycleTracker.screenTarget)}
-                className="p-5 rounded-3xl bg-white border border-[#EFE8E6] shadow-2xs hover:border-[#8A3B4D] transition-all cursor-pointer space-y-3 flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-xl bg-[#F9EBEF] flex items-center justify-center text-[#8A3B4D]">
-                      <Calendar className="w-5 h-5" />
+            {showExtendedGuidance && (
+              <div className="p-5 pt-4 border-t border-[#E9E1E3] space-y-5">
+                {/* Factors to discuss */}
+                <div className="space-y-3">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6E6269]">
+                    Factors to Discuss with a Healthcare Professional
+                  </h3>
+                  {factorsToDiscuss && factorsToDiscuss.length > 0 ? (
+                    <div className="space-y-3">
+                      {factorsToDiscuss.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-2"
+                        >
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8B3A56]">
+                            {item.category}
+                          </span>
+                          <p className="text-xs text-[#6E6269] leading-relaxed">
+                            {item.observation}
+                          </p>
+                          <div className="pt-2 border-t border-[#E9E1E3] space-y-1">
+                            <span className="text-[11px] font-semibold text-[#292329]">
+                              Suggested Questions:
+                            </span>
+                            <ul className="space-y-1">
+                              {item.suggestedQuestions.map((q, qIdx) => (
+                                <li
+                                  key={qIdx}
+                                  className="text-xs text-[#6E6269] flex items-start gap-2"
+                                >
+                                  <span className="text-[#8B3A56] font-bold">·</span>
+                                  <span>{q}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      ))}
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF7F5] text-[#8A3B4D] border border-[#F4E3E6]">
-                      {featureConnections.cycleTracker.badge}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-bold text-[#2B1D22]">{featureConnections.cycleTracker.title}</h3>
-                  <p className="text-xs text-[#533E46] leading-relaxed">{featureConnections.cycleTracker.detail}</p>
+                  ) : (
+                    <p className="text-xs text-[#6E6269]">
+                      Continue routine annual preventative gynecological and wellness visits.
+                    </p>
+                  )}
                 </div>
-                <div className="pt-2 border-t border-[#F5EDEB] flex items-center justify-between text-xs font-bold text-[#8A3B4D]">
-                  <span>Open Cycle Tracker</span>
-                  <ArrowRight className="w-4 h-4" />
-                </div>
-              </div>
-            )}
 
-            {/* Connector 2: Nutrition Planner */}
-            {featureConnections?.nutritionPlanner && (
-              <div 
-                onClick={() => setScreen(featureConnections.nutritionPlanner.screenTarget)}
-                className="p-5 rounded-3xl bg-white border border-[#EFE8E6] shadow-2xs hover:border-[#5B9F8E] transition-all cursor-pointer space-y-3 flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-xl bg-[#E7F3EF] flex items-center justify-center text-[#204F43]">
-                      <Utensils className="w-5 h-5" />
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF7F5] text-[#204F43] border border-[#CDE5DE]">
-                      {featureConnections.nutritionPlanner.badge}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-bold text-[#2B1D22]">{featureConnections.nutritionPlanner.title}</h3>
-                  <p className="text-xs text-[#533E46] leading-relaxed">{featureConnections.nutritionPlanner.detail}</p>
-                </div>
-                <div className="pt-2 border-t border-[#F5EDEB] flex items-center justify-between text-xs font-bold text-[#204F43]">
-                  <span>Explore Meal Plans</span>
-                  <ArrowRight className="w-4 h-4" />
-                </div>
-              </div>
-            )}
-
-            {/* Connector 3: Education & Sleep */}
-            {featureConnections?.lifestyleEducation && (
-              <div 
-                onClick={() => setScreen(featureConnections.lifestyleEducation.screenTarget)}
-                className="p-5 rounded-3xl bg-white border border-[#EFE8E6] shadow-2xs hover:border-[#7056AD] transition-all cursor-pointer space-y-3 flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-xl bg-[#EDE8F5] flex items-center justify-center text-[#7056AD]">
-                      <BookOpen className="w-5 h-5" />
-                    </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF7F5] text-[#7056AD] border border-[#E4D9F0]">
-                      {featureConnections.lifestyleEducation.badge}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-bold text-[#2B1D22]">{featureConnections.lifestyleEducation.title}</h3>
-                  <p className="text-xs text-[#533E46] leading-relaxed">{featureConnections.lifestyleEducation.detail}</p>
-                </div>
-                <div className="pt-2 border-t border-[#F5EDEB] flex items-center justify-between text-xs font-bold text-[#7056AD]">
-                  <span>Read Education Hub</span>
-                  <ArrowRight className="w-4 h-4" />
-                </div>
-              </div>
-            )}
-
-            {/* Connector 4: Recipe Library */}
-            <div 
-              onClick={() => setScreen('recipes')}
-              className="p-5 rounded-3xl bg-white border border-[#EFE8E6] shadow-2xs hover:border-[#8A3B4D] transition-all cursor-pointer space-y-3 flex flex-col justify-between"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="w-9 h-9 rounded-xl bg-[#F9EBEF] flex items-center justify-center text-[#8A3B4D]">
-                    <Sparkles className="w-5 h-5" />
-                  </div>
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF7F5] text-[#8A3B4D] border border-[#F4E3E6]">
-                    Seed Cycling
+                {/* Standard diagnostics */}
+                <div className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-2.5">
+                  <span className="text-xs font-semibold text-[#292329]">
+                    Standard Clinical Diagnostics Demystified
                   </span>
+                  <p className="text-xs text-[#6E6269] leading-relaxed">
+                    Per the 2023 International Guideline, a formal diagnosis of PCOS requires in-person clinical assessment and at least 2 of 3 Rotterdam criteria after excluding thyroid or prolactin conditions:
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#6E6269]">
+                    <div className="p-2.5 rounded-xl bg-white border border-[#E9E1E3]">
+                      <strong>Biochemical Hormone Panel: </strong> Total &amp; Free Testosterone, DHEAS, and LH/FSH ratio.
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-white border border-[#E9E1E3]">
+                      <strong>Metabolic Assays: </strong> Fasting plasma glucose, HbA1c, and fasting lipid panel.
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-white border border-[#E9E1E3]">
+                      <strong>Exclusion Assays: </strong> Serum TSH (thyroid) and prolactin to rule out mimicking disorders.
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-white border border-[#E9E1E3]">
+                      <strong>Pelvic Ultrasound: </strong> Evaluates ovarian antral follicle count (not recommended in adolescents &lt;8 yrs post-menarche).
+                    </div>
+                  </div>
                 </div>
-                <h3 className="text-sm font-bold text-[#2B1D22]">Anti-Inflammatory Recipes</h3>
-                <p className="text-xs text-[#533E46] leading-relaxed">
-                  Browse hormone-balancing Buddha bowls, low-glycemic smoothies, and phase-matched snacks.
-                </p>
+
+                {/* Lifestyle & Wellness Overview */}
+                {lifestyleWellnessOverview && (
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6E6269]">
+                        Lifestyle &amp; Wellness Overview
+                      </h3>
+                      <span className="text-[11px] font-semibold text-[#6F2D45] bg-[#F7E9EE] px-2.5 py-0.5 rounded-full border border-[#E9E1E3]">
+                        Zero Weight in PCOS Score
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#6E6269]">
+                      {lifestyleWellnessOverview.distinctionNote}
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1">
+                        <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
+                          <Moon className="w-4 h-4 text-[#8E6EA8]" />
+                          <span>Sleep &amp; Circadian Rhythm</span>
+                        </div>
+                        <p className="text-xs text-[#6E6269]">
+                          {lifestyleWellnessOverview.sleepSummary}
+                        </p>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1">
+                        <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
+                          <Activity className="w-4 h-4 text-[#8B3A56]" />
+                          <span>Physical Activity &amp; Movement</span>
+                        </div>
+                        <p className="text-xs text-[#6E6269]">
+                          {lifestyleWellnessOverview.activitySummary}
+                        </p>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1">
+                        <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
+                          <Utensils className="w-4 h-4 text-[#8B3A56]" />
+                          <span>Nutrition &amp; Eating Pattern</span>
+                        </div>
+                        <p className="text-xs text-[#6E6269]">
+                          {lifestyleWellnessOverview.nutritionSummary}
+                        </p>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1">
+                        <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
+                          <Sparkles className="w-4 h-4 text-[#8B3A56]" />
+                          <span>Stress Regulation</span>
+                        </div>
+                        <p className="text-xs text-[#6E6269]">
+                          {lifestyleWellnessOverview.stressSummary}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {featureConnections && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setScreen('recipes')}
+                      className="px-3.5 py-2 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] text-xs font-semibold text-[#292329] hover:border-[#8B3A56] cursor-pointer"
+                    >
+                      Explore Recipes
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setScreen('food_finder')}
+                      className="px-3.5 py-2 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] text-xs font-semibold text-[#292329] hover:border-[#8B3A56] cursor-pointer"
+                    >
+                      Open Food Finder
+                    </button>
+                  </div>
+                )}
               </div>
-              <div className="pt-2 border-t border-[#F5EDEB] flex items-center justify-between text-xs font-bold text-[#8A3B4D]">
-                <span>Browse Recipes</span>
-                <ArrowRight className="w-4 h-4" />
-              </div>
-            </div>
+            )}
           </div>
         </section>
-
-        {/* BOTTOM ACTION BAR: REVIEW ASSESSMENT / RETAKE */}
-        <div className="p-6 rounded-3xl bg-white border border-[#EFE8E6] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="space-y-1 text-center sm:text-left">
-            <h4 className="text-xs font-bold text-[#2B1D22]">Need to update your responses?</h4>
-            <p className="text-[11px] text-[#866F78]">
-              You can review or adjust your assessment at any time as your cycle or symptoms evolve.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 w-full sm:w-auto">
-            <button
-              onClick={() => setScreen('assessment')}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#EFE8E6] text-xs font-bold text-[#533E46] hover:bg-[#FAF7F5] flex items-center justify-center gap-2 cursor-pointer transition-colors"
-            >
-              <RotateCcw className="w-4 h-4" />
-              <span>Review / Retake Assessment</span>
-            </button>
-
-            <button
-              onClick={() => setScreen('dashboard')}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#8A3B4D] text-white text-xs font-bold shadow-xs hover:bg-[#742E3F] flex items-center justify-center gap-2 cursor-pointer transition-colors"
-            >
-              <span>Back to Dashboard</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
       </div>
     </div>
   );

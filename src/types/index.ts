@@ -27,6 +27,9 @@ export interface UserProfile {
   onboarded: boolean;
   avatarUrl?: string;
   hasCompletedAssessment?: boolean;
+  allergies?: string[];
+  dietaryPreferencesConfirmed?: boolean;
+  dietPreference?: 'All' | 'Veg' | 'Non-veg' | 'Eggetarian';
 }
 
 export interface AssessmentData {

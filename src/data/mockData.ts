@@ -13,7 +13,103 @@ export const initialUserProfile: UserProfile = {
   wellnessScore: 84,
   onboarded: true,
   hasCompletedAssessment: false,
-  avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+  avatarUrl: undefined,
+};
+
+export const emptyAssessment: AssessmentData = {
+  age: 0,
+  ageGroup: undefined,
+  menarcheAge: 0,
+  menarcheStatus: undefined,
+  yearsSinceMenarche: undefined,
+  heightCm: 0,
+  weightKg: 0,
+  weightChangeRecentMonths: undefined as any,
+  bmi: 0,
+  bmiCategory: undefined,
+  bmiAdolescentNote: undefined,
+
+  cycleRegularity: undefined as any,
+  cycleLengthDays: 0,
+  cycleLengthCategory: undefined,
+  missedPeriodsGaps: undefined as any,
+  patternsChangedOverTime: undefined as any,
+  bleedingDurationDays: undefined,
+  bleedingFlow: undefined,
+  periodsPerYear: undefined,
+
+  acneExperience: undefined as any,
+  acneDuration: undefined,
+  facialBodyHair: undefined as any,
+  hairProgression: undefined,
+  scalpThinning: undefined as any,
+  scalpThinningDuration: undefined,
+  priorPCOSEvaluation: undefined as any,
+  pcosDiagnosisStatus: undefined,
+
+  symptoms: {
+    acne: false,
+    facialHair: false,
+    hairLoss: false,
+    weightGain: false,
+    moodSwings: false,
+    fatigue: false,
+    pelvicPain: false,
+    darkPatches: false,
+  },
+  androgenLevels: {
+    facialHairSeverity: 'none',
+    acneSeverity: 'none',
+    hairThinningSeverity: 'none',
+  },
+
+  bloodGlucoseMetabolic: undefined as any,
+  familyPCOSDiabetes: undefined as any,
+  medicalConditionsMedications: {
+    onHormonalBirthControl: false,
+    hasThyroidCondition: false,
+    hasElevatedProlactin: false,
+    hasRecentAcuteStressOrWeightLoss: false,
+    noneOfAbove: false,
+    notSureOrPreferNotToSay: false,
+  },
+
+  metabolicHealth: {
+    glucoseHistory: 'never_tested',
+    darkenedSkinFolds: 'no',
+    bloodPressureOrLipids: 'never_tested',
+  },
+  familyHistoryDetails: {
+    familyPCOS: 'not_sure',
+    familyType2Diabetes: 'not_sure',
+    familyCardiovascular: 'not_sure',
+  },
+  healthBackground: {
+    familyPCOS: false,
+    familyDiabetes: false,
+    familyThyroid: false,
+    previousClinicalCheck: false,
+  },
+  medicalHistory: {
+    onHormonalContraception: 'no',
+    thyroidCondition: 'none',
+    elevatedProlactin: 'no',
+    extremeStressOrWeightChange: false,
+  },
+
+  sleepHoursHabit: undefined as any,
+  sleepQualityHabit: undefined as any,
+  stressLevelCurrent: undefined as any,
+  physicalActivityLevel: undefined as any,
+  eatingPattern: undefined as any,
+
+  lifestyle: {
+    sleepHours: 0,
+    waterLiters: 0,
+    exerciseFrequency: 'never',
+    stressLevel: 'low',
+    sugarIntake: 'low',
+  },
 };
 
 export const defaultAssessment: AssessmentData = {

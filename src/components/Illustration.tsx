@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import symbolImg from '../assets/herlytics-symbol.png';
 
 interface IllustrationProps {
@@ -11,21 +11,21 @@ export const Illustration: React.FC<IllustrationProps> = ({ type, className = ''
     return (
       <div className={`relative flex items-center justify-center py-2 ${className}`}>
         {/* Soft Ambient Radiance */}
-        <div className="absolute w-56 h-56 rounded-full bg-gradient-to-tr from-[#F9EBEF] via-[#FDF0EB] to-[#EDE8F5] blur-2xl opacity-60 pointer-events-none" />
+        <div className="absolute w-56 h-56 rounded-full bg-gradient-to-tr from-[#F7E9EE] via-[#FDF0EB] to-[#EDE8F5] blur-2xl opacity-60 pointer-events-none" />
 
         {/* Refined Wellness Showcase Plate */}
-        <div className="relative z-10 w-full max-w-[280px] bg-white/90 backdrop-blur-md rounded-3xl border border-[#EFE8E6] p-5 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-[#F5EDEB] pb-3">
+        <div className="relative z-10 w-full max-w-[280px] bg-white/90 backdrop-blur-md rounded-3xl border border-[#E9E1E3] p-5 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-[#E9E1E3] pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#FFF8F9] border border-[#F4E3E6] p-1 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-[#F7E9EE] border border-[#E9E1E3] p-1 flex items-center justify-center shrink-0">
                 <img src={symbolImg} alt="HerLytics Mark" className="w-full h-full object-contain" />
               </div>
               <div>
-                <p className="text-xs font-semibold text-[#2B1D22]">Daily Harmony</p>
-                <p className="text-[10px] text-[#866F78]">Predictive Rhythm</p>
+                <p className="text-xs font-semibold text-[#292329]">Daily Harmony</p>
+                <p className="text-[10px] text-[#6E6269]">Predictive Rhythm</p>
               </div>
             </div>
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#E7F3EF] text-[#3D7A6C]">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#F7E9EE] text-[#6F2D45]">
               Balanced
             </span>
           </div>
@@ -33,29 +33,29 @@ export const Illustration: React.FC<IllustrationProps> = ({ type, className = ''
           {/* Gentle Vitality Curves */}
           <div className="space-y-2.5">
             <div className="space-y-1">
-              <div className="flex justify-between text-[11px] text-[#533E46]">
+              <div className="flex justify-between text-[11px] text-[#6E6269]">
                 <span>Hormonal Rhythm</span>
-                <span className="font-semibold text-[#8A3B4D]">Follicular Phase</span>
+                <span className="font-semibold text-[#8B3A56]">Follicular Phase</span>
               </div>
-              <div className="w-full h-1.5 rounded-full bg-[#FAF7F5] overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-[#F3D2D9] to-[#8A3B4D] w-3/4 rounded-full" />
+              <div className="w-full h-1.5 rounded-full bg-[#FAF8F6] overflow-hidden">
+                <div className="h-full bg-gradient-to-r from-[#F3D2D9] to-[#8B3A56] w-3/4 rounded-full" />
               </div>
             </div>
 
             <div className="space-y-1">
-              <div className="flex justify-between text-[11px] text-[#533E46]">
+              <div className="flex justify-between text-[11px] text-[#6E6269]">
                 <span>Energy & Vitality</span>
-                <span className="font-semibold text-[#5B9F8E]">Optimal</span>
+                <span className="font-semibold text-[#8B3A56]">Optimal</span>
               </div>
-              <div className="w-full h-1.5 rounded-full bg-[#FAF7F5] overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-[#E7F3EF] to-[#5B9F8E] w-4/5 rounded-full" />
+              <div className="w-full h-1.5 rounded-full bg-[#FAF8F6] overflow-hidden">
+                <div className="h-full bg-[#B98A9A] w-4/5 rounded-full" />
               </div>
             </div>
           </div>
 
-          <div className="pt-1 flex items-center justify-between text-[10px] text-[#866F78]">
+          <div className="pt-1 flex items-center justify-between text-[10px] text-[#6E6269]">
             <span>Empowered self-care</span>
-            <span className="text-[#8A3B4D] font-medium">Updated daily</span>
+            <span className="text-[#8B3A56] font-medium">Updated daily</span>
           </div>
         </div>
       </div>
@@ -66,7 +66,7 @@ export const Illustration: React.FC<IllustrationProps> = ({ type, className = ''
     return (
       <div className={`relative flex items-center justify-center ${className}`}>
         {/* Soft Organic Ambient Background Circles */}
-        <div className="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-[#F9EBEF] via-[#EDE8F5] to-[#FDF0EB] blur-2xl opacity-70 pointer-events-none" />
+        <div className="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-[#F7E9EE] via-[#EDE8F5] to-[#FDF0EB] blur-2xl opacity-70 pointer-events-none" />
 
         {/* Abstract Female Silhouette SVG */}
         <svg
@@ -82,7 +82,7 @@ export const Illustration: React.FC<IllustrationProps> = ({ type, className = ''
           />
           <path
             d="M190 120C190 105 200 95 215 95C230 95 240 105 240 120C240 135 228 145 215 145C200 145 190 135 190 120Z"
-            fill="#8A3B4D"
+            fill="#8B3A56"
             opacity="0.8"
           />
           <path
@@ -92,7 +92,7 @@ export const Illustration: React.FC<IllustrationProps> = ({ type, className = ''
           />
           <path
             d="M130 220C100 210 90 170 110 140C125 165 140 190 130 220Z"
-            fill="#5B9F8E"
+            fill="#B98A9A"
             opacity="0.75"
           />
           <path
@@ -102,13 +102,13 @@ export const Illustration: React.FC<IllustrationProps> = ({ type, className = ''
           />
           <circle cx="200" cy="70" r="5" fill="#EE9E86" />
           <circle cx="120" cy="110" r="4" fill="#A895D1" />
-          <circle cx="280" cy="110" r="4" fill="#5B9F8E" />
+          <circle cx="280" cy="110" r="4" fill="#B98A9A" />
           <circle cx="200" cy="310" r="6" fill="#C96677" />
 
           <defs>
             <linearGradient id="petalGrad" x1="70" y1="40" x2="330" y2="360" gradientUnits="userSpaceOnUse">
               <stop stopColor="#FFF2F4" />
-              <stop offset="0.5" stopColor="#F9EBEF" />
+              <stop offset="0.5" stopColor="#F7E9EE" />
               <stop offset="1" stopColor="#EDE8F5" />
             </linearGradient>
           </defs>
@@ -119,7 +119,7 @@ export const Illustration: React.FC<IllustrationProps> = ({ type, className = ''
 
   return (
     <div className={`relative flex items-center justify-center ${className}`}>
-      <div className="w-24 h-24 rounded-2xl bg-[#FFF8F9] border border-[#F4E3E6] p-3 flex items-center justify-center shadow-2xs">
+      <div className="w-24 h-24 rounded-2xl bg-[#F7E9EE] border border-[#E9E1E3] p-3 flex items-center justify-center shadow-2xs">
         <img src={symbolImg} alt="HerLytics Emblem" className="w-full h-full object-contain" />
       </div>
     </div>
