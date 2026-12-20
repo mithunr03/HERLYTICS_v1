@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { AppScreen } from '../types';
 import { BrandLogo } from './BrandLogo';
 import { Illustration } from './Illustration';
@@ -66,10 +66,10 @@ export const SignupPage: React.FC<SignupPageProps> = ({
   };
 
   return (
-    <div className="min-h-[calc(100vh-96px)] flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-[#FAF8F6]">
-      <div className="w-full max-w-5xl rounded-xl bg-white border border-[#E9E1E3] shadow-xs overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
+    <div className="min-h-[calc(100vh-96px)] flex items-center justify-center p-4 sm:p-6 bg-[#FAF8F5]">
+      <div className="w-full max-w-5xl rounded-[12px] bg-white border border-[#E4DCEB] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
         {/* Left Column Branding */}
-        <div className="lg:col-span-5 bg-[#FAF8F6] p-8 sm:p-10 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#E9E1E3]">
+        <div className="lg:col-span-5 bg-[#FAF8F5] p-8 sm:p-10 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#E4DCEB]">
           <div>
             <BrandLogo variant="horizontal" size="md" />
           </div>
@@ -81,21 +81,21 @@ export const SignupPage: React.FC<SignupPageProps> = ({
             />
           </div>
 
-          <div className="space-y-3 pt-4 border-t border-[#E9E1E3]">
-            <h2 className="text-xl font-semibold text-[#292329]">
+          <div className="space-y-3 pt-4 border-t border-[#E4DCEB]">
+            <h2 className="text-xl font-semibold text-[#30243D]">
               Welcome to HerLytics
             </h2>
-            <p className="text-xs sm:text-sm text-[#6E6269] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#675A72] leading-relaxed">
               We believe wellness begins by tuning in to your natural rhythm
               and receiving clear, personalized guidance.
             </p>
-            <div className="space-y-2 pt-1 text-xs text-[#292329]">
+            <div className="space-y-2 pt-1 text-xs text-[#30243D]">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#8B3A56] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#7654B5] shrink-0" />
                 <span>Personalized health baseline assessment</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#8B3A56] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#7654B5] shrink-0" />
                 <span>Private &amp; encrypted wellness journal</span>
               </div>
             </div>
@@ -106,27 +106,27 @@ export const SignupPage: React.FC<SignupPageProps> = ({
         <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-center bg-white">
           <div className="w-full max-w-md mx-auto space-y-6">
             <div className="space-y-1.5">
-              <h1 className="text-2xl font-semibold tracking-tight text-[#292329]">
+              <h1 className="text-2xl font-semibold tracking-tight text-[#30243D]">
                 Begin your wellness journey
               </h1>
-              <p className="text-sm text-[#6E6269]">
+              <p className="text-sm text-[#675A72]">
                 A few quick details help us personalize your daily insights.
               </p>
             </div>
 
             {errorMessage && (
-              <div className="p-3.5 rounded-lg bg-[#F7E9EE] border border-[#E9E1E3] text-xs font-medium text-[#6F2D45]">
+              <div className="p-3.5 rounded-lg bg-[#EDE4FA] border border-[#E4DCEB] text-xs font-medium text-[#65449F]">
                 {errorMessage}
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#292329] block">
+                <label className="text-xs font-semibold text-[#30243D] block">
                   Your Preferred Name
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E6269]" />
+                  <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#675A72]" />
                   <input
                     type="text"
                     value={name}
@@ -134,17 +134,17 @@ export const SignupPage: React.FC<SignupPageProps> = ({
                     placeholder="e.g. Anya Patel"
                     required
                     autoComplete="name"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E9E1E3] bg-[#FAF8F6] text-sm text-[#292329] placeholder:text-[#6E6269]/60 focus:outline-none focus:border-[#8B3A56] focus:bg-white transition-colors"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E4DCEB] bg-[#FAF8F5] text-sm text-[#30243D] placeholder:text-[#675A72]/60 focus:outline-none focus:border-[#7654B5] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[#292329] block">
+                <label className="text-xs font-semibold text-[#30243D] block">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E6269]" />
+                  <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#675A72]" />
                   <input
                     type="email"
                     value={email}
@@ -152,18 +152,18 @@ export const SignupPage: React.FC<SignupPageProps> = ({
                     placeholder="name@example.com"
                     required
                     autoComplete="email"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E9E1E3] bg-[#FAF8F6] text-sm text-[#292329] placeholder:text-[#6E6269]/60 focus:outline-none focus:border-[#8B3A56] focus:bg-white transition-colors"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E4DCEB] bg-[#FAF8F5] text-sm text-[#30243D] placeholder:text-[#675A72]/60 focus:outline-none focus:border-[#7654B5] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#292329] block">
+                  <label className="text-xs font-semibold text-[#30243D] block">
                     Password
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E6269]" />
+                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#675A72]" />
                     <input
                       type="password"
                       value={password}
@@ -171,17 +171,17 @@ export const SignupPage: React.FC<SignupPageProps> = ({
                       placeholder="Min 8 characters"
                       required
                       autoComplete="new-password"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E9E1E3] bg-[#FAF8F6] text-sm text-[#292329] placeholder:text-[#6E6269]/60 focus:outline-none focus:border-[#8B3A56] focus:bg-white transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E4DCEB] bg-[#FAF8F5] text-sm text-[#30243D] placeholder:text-[#675A72]/60 focus:outline-none focus:border-[#7654B5] focus:bg-white transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#292329] block">
+                  <label className="text-xs font-semibold text-[#30243D] block">
                     Confirm Password
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E6269]" />
+                    <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#675A72]" />
                     <input
                       type="password"
                       value={confirmPassword}
@@ -189,7 +189,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({
                       placeholder="Repeat password"
                       required
                       autoComplete="new-password"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E9E1E3] bg-[#FAF8F6] text-sm text-[#292329] placeholder:text-[#6E6269]/60 focus:outline-none focus:border-[#8B3A56] focus:bg-white transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E4DCEB] bg-[#FAF8F5] text-sm text-[#30243D] placeholder:text-[#675A72]/60 focus:outline-none focus:border-[#7654B5] focus:bg-white transition-colors"
                     />
                   </div>
                 </div>
@@ -198,7 +198,7 @@ export const SignupPage: React.FC<SignupPageProps> = ({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3 rounded-lg bg-[#8B3A56] text-white font-semibold text-sm hover:bg-[#6F2D45] transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full py-3 rounded-lg bg-[#7654B5] text-white font-semibold text-sm hover:bg-[#65449F] transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 {isLoading ? (
                   <span>Creating your account...</span>
@@ -211,11 +211,11 @@ export const SignupPage: React.FC<SignupPageProps> = ({
               </button>
             </form>
 
-            <p className="text-center text-xs text-[#6E6269]">
+            <p className="text-center text-xs text-[#675A72]">
               Already have an account?{' '}
               <button
                 onClick={() => setScreen('login')}
-                className="font-semibold text-[#8B3A56] hover:text-[#6F2D45] hover:underline cursor-pointer"
+                className="font-semibold text-[#7654B5] hover:text-[#65449F] hover:underline cursor-pointer"
               >
                 Sign In
               </button>

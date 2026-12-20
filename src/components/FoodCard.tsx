@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { IndianFoodItem } from '../data/foodsData';
 import { getOrderingLinks, openProviderLink } from '../utils/orderingLinks';
-import { Flame, Clock, Leaf, AlertTriangle, ChevronDown, ChevronUp, ShoppingBag, ExternalLink, Info } from 'lucide-react';
+import { Flame, Leaf, AlertTriangle, ChevronRight, ShoppingBag, ExternalLink, Info } from 'lucide-react';
+import { FoodPreparationDialog } from './FoodPreparationDialog';
 
 interface FoodCardProps {
   food: IndianFoodItem;
@@ -20,8 +21,16 @@ export const FoodCard: React.FC<FoodCardProps> = ({
   onAddToMealPlan,
   userCity
 }) => {
-  const [showIngredients, setShowIngredients] = useState(false);
+  const [showRecipe, setShowRecipe] = useState(false);
   const [showDisclaimer, setShowDisclaimer] = useState(false);
+  const recipeTriggerRef = useRef<HTMLButtonElement>(null);
+
+  const handleCloseRecipe = () => {
+    setShowRecipe(false);
+    requestAnimationFrame(() => {
+      recipeTriggerRef.current?.focus();
+    });
+  };
 
   const ordering = getOrderingLinks(food.name, food.cleanSearchName, userCity);
 
@@ -37,29 +46,29 @@ export const FoodCard: React.FC<FoodCardProps> = ({
   const hasAllergies = food.allergens.length > 0 && !food.allergens.includes('no-allergies');
 
   return (
-    <div className="bg-white rounded-3xl border border-[#E9E1E3] p-5 sm:p-6 space-y-4 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+    <div className="bg-white rounded-[10px] border border-[#E4DCEB] p-5 space-y-4 flex flex-col justify-between">
       <div className="space-y-3">
         {/* TOP BADGES */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <span
               className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${food.category === 'Veg'
-                  ? 'bg-[#F7E9EE] text-[#6F2D45] border border-[#E9E1E3]'
-                  : food.category === 'Non-veg'
-                    ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                    : 'bg-amber-50 text-amber-700 border border-amber-200'
+                ? 'bg-[#EDE4FA] text-[#65449F] border border-[#E4DCEB]'
+                : food.category === 'Non-veg'
+                  ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                  : 'bg-amber-50 text-amber-700 border border-amber-200'
                 }`}
             >
               {food.category}
             </span>
 
             {food.region.map((r, i) => (
-              <span key={i} className="px-2.5 py-0.5 rounded-full bg-[#FAF8F6] text-[#6E6269] text-[10px] font-medium border border-[#E9E1E3]">
+              <span key={i} className="px-2.5 py-0.5 rounded-full bg-[#FAF8F5] text-[#675A72] text-[10px] font-medium border border-[#E4DCEB]">
                 {r}
               </span>
             ))}
 
-            <span className="px-2.5 py-0.5 rounded-full bg-[#F4EBE8] text-[#6E6269] text-[10px] font-medium">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#F4EBE8] text-[#675A72] text-[10px] font-medium">
               {food.associativityCategory}
             </span>
           </div>
@@ -68,9 +77,9 @@ export const FoodCard: React.FC<FoodCardProps> = ({
           {food.carbonFootprintKgCO2e > 0 && (
             <span
               title="Carbon footprint in kg CO2 equivalent"
-              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF8F6] text-[#6E6269] text-[10px] font-semibold border border-[#E9E1E3]"
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF8F5] text-[#675A72] text-[10px] font-semibold border border-[#E4DCEB]"
             >
-              <Leaf className="w-3 h-3 text-[#8B3A56]" />
+              <Leaf className="w-3 h-3 text-[#7654B5]" />
               <span>{currentCarbon} kg CO₂e</span>
             </span>
           )}
@@ -78,11 +87,11 @@ export const FoodCard: React.FC<FoodCardProps> = ({
 
         {/* FOOD TITLE & SERVING */}
         <div>
-          <h3 className="text-lg font-bold text-[#292329] leading-tight">
+          <h3 className="text-lg font-bold text-[#30243D] leading-tight">
             {food.name}
           </h3>
-          <p className="text-xs text-[#6E6269] mt-0.5">
-            Listed serving: <strong className="text-[#6E6269]">{food.serving}</strong> ({currentWeight}g)
+          <p className="text-xs text-[#675A72] mt-0.5">
+            Listed serving: <strong className="text-[#675A72]">{food.serving}</strong> ({currentWeight}g)
           </p>
         </div>
 
@@ -95,36 +104,36 @@ export const FoodCard: React.FC<FoodCardProps> = ({
         )}
 
         {/* NUTRITION METRICS GRID */}
-        <div className="grid grid-cols-5 gap-2 p-3 rounded-2xl bg-[#FAF8F6] text-center">
+        <div className="grid grid-cols-5 gap-2 p-3 rounded-2xl bg-[#FAF8F5] text-center">
           <div>
-            <span className="block text-[10px] text-[#6E6269] uppercase tracking-wider font-semibold">Energy</span>
-            <span className="font-bold text-xs text-[#8B3A56] flex items-center justify-center gap-0.5">
+            <span className="block text-[10px] text-[#675A72] uppercase tracking-wider font-semibold">Energy</span>
+            <span className="font-bold text-xs text-[#7654B5] flex items-center justify-center gap-0.5">
               <Flame className="w-3 h-3" />
               {currentCalories}
             </span>
-            <span className="text-[9px] text-[#6E6269]">kcal</span>
+            <span className="text-[9px] text-[#675A72]">kcal</span>
           </div>
           <div>
-            <span className="block text-[10px] text-[#6E6269] uppercase tracking-wider font-semibold">Protein</span>
-            <span className="font-bold text-xs text-[#292329]">{currentProtein}g</span>
+            <span className="block text-[10px] text-[#675A72] uppercase tracking-wider font-semibold">Protein</span>
+            <span className="font-bold text-xs text-[#30243D]">{currentProtein}g</span>
           </div>
           <div>
-            <span className="block text-[10px] text-[#6E6269] uppercase tracking-wider font-semibold">Carbs</span>
-            <span className="font-bold text-xs text-[#292329]">{currentCarbs}g</span>
+            <span className="block text-[10px] text-[#675A72] uppercase tracking-wider font-semibold">Carbs</span>
+            <span className="font-bold text-xs text-[#30243D]">{currentCarbs}g</span>
           </div>
           <div>
-            <span className="block text-[10px] text-[#6E6269] uppercase tracking-wider font-semibold">Fat</span>
-            <span className="font-bold text-xs text-[#292329]">{currentFat}g</span>
+            <span className="block text-[10px] text-[#675A72] uppercase tracking-wider font-semibold">Fat</span>
+            <span className="font-bold text-xs text-[#30243D]">{currentFat}g</span>
           </div>
           <div>
-            <span className="block text-[10px] text-[#6E6269] uppercase tracking-wider font-semibold">Fiber</span>
-            <span className="font-bold text-xs text-[#6F2D45]">{currentFiber}g</span>
+            <span className="block text-[10px] text-[#675A72] uppercase tracking-wider font-semibold">Fiber</span>
+            <span className="font-bold text-xs text-[#65449F]">{currentFiber}g</span>
           </div>
         </div>
 
         {/* ALLERGENS BAR */}
         <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-          <span className="font-semibold text-[#6E6269]">Allergy Info:</span>
+          <span className="font-semibold text-[#675A72]">Allergy Info:</span>
           {hasAllergies ? (
             food.allergens.map((alg, idx) => (
               <span
@@ -136,7 +145,7 @@ export const FoodCard: React.FC<FoodCardProps> = ({
               </span>
             ))
           ) : food.allergens && food.allergens.length > 0 ? (
-            <span className="px-2 py-0.5 rounded-md bg-[#FAF8F6] text-[#6E6269] border border-[#E9E1E3] text-[10px] font-semibold">
+            <span className="px-2 py-0.5 rounded-md bg-[#FAF8F5] text-[#675A72] border border-[#E4DCEB] text-[10px] font-semibold">
               No listed allergens (verify ingredients below)
             </span>
           ) : (
@@ -146,50 +155,47 @@ export const FoodCard: React.FC<FoodCardProps> = ({
           )}
         </div>
 
-        {/* INGREDIENTS ACCORDION */}
+        {/* INDIVIDUAL RECIPE POPUP TRIGGER */}
         <div>
           <button
-            onClick={() => setShowIngredients(!showIngredients)}
-            className="flex items-center justify-between w-full text-xs text-[#6E6269] hover:text-[#8B3A56] py-1 border-t border-[#E9E1E3] transition-colors"
+            ref={recipeTriggerRef}
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={showRecipe}
+            onClick={() => setShowRecipe(true)}
+            className="flex items-center justify-between w-full text-xs text-[#675A72] hover:text-[#7654B5] py-2 border-t border-[#E4DCEB] transition-colors cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:outline-[#7654B5]"
           >
-            <span className="font-semibold">
-              {showIngredients ? 'Hide Recipe Ingredients' : 'View Recipe Ingredients'}
-            </span>
-            {showIngredients ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            <span className="font-semibold">View recipe &amp; steps</span>
+            <ChevronRight className="w-3.5 h-3.5 text-[#7654B5]" />
           </button>
-          {showIngredients && (
-            <div className="mt-2 p-3 rounded-2xl bg-[#FCFAF9] border border-[#E9E1E3] text-[11px] text-[#6E6269] space-y-1 animate-in fade-in">
-              <p className="font-semibold text-[#292329]">Ingredients Breakdown:</p>
-              <div className="flex flex-wrap gap-1">
-                {food.parsedIngredients.map((ing, i) => (
-                  <span key={i} className="px-2 py-0.5 rounded-md bg-white border border-[#E8DCD9] text-[10px]">
-                    {ing}
-                  </span>
-                ))}
-              </div>
-            </div>
+          {showRecipe && (
+            <FoodPreparationDialog
+              food={food}
+              portionMultiplier={portionMultiplier}
+              onClose={handleCloseRecipe}
+            />
           )}
         </div>
       </div>
 
       {/* PORTION ADJUSTER & ORDERING BUTTONS */}
-      <div className="pt-3 border-t border-[#E9E1E3] space-y-3">
+      <div className="pt-3 border-t border-[#E4DCEB] space-y-3">
         {onPortionChange && (
-          <div className="flex items-center justify-between text-xs bg-[#FAF8F6] p-2 rounded-xl">
-            <span className="font-semibold text-[#6E6269]">Adjust Portion:</span>
+          <div className="flex items-center justify-between text-xs bg-[#FAF8F5] p-2 rounded-xl">
+            <span className="font-semibold text-[#675A72]">Adjust Portion:</span>
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => onPortionChange(Math.max(0.5, portionMultiplier - 0.5))}
-                className="w-6 h-6 rounded-lg bg-white border border-[#E8DCD9] font-bold text-[#6E6269] hover:bg-[#E9E1E3]"
+                className="w-6 h-6 rounded-lg bg-white border border-[#E4DCEB] font-bold text-[#675A72] hover:bg-[#E4DCEB]"
               >
                 -
               </button>
-              <span className="w-10 text-center font-bold text-[#292329]">
+              <span className="w-10 text-center font-bold text-[#30243D]">
                 {portionMultiplier}x
               </span>
               <button
                 onClick={() => onPortionChange(portionMultiplier + 0.5)}
-                className="w-6 h-6 rounded-lg bg-white border border-[#E8DCD9] font-bold text-[#6E6269] hover:bg-[#E9E1E3]"
+                className="w-6 h-6 rounded-lg bg-white border border-[#E4DCEB] font-bold text-[#675A72] hover:bg-[#E4DCEB]"
               >
                 +
               </button>
@@ -199,11 +205,11 @@ export const FoodCard: React.FC<FoodCardProps> = ({
 
         {/* SWIGGY & ZOMATO DIRECT BUYING BUTTONS */}
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-[11px] text-[#6E6269]">
+          <div className="flex items-center justify-between text-[11px] text-[#675A72]">
             <span className="font-bold uppercase tracking-wider text-[10px]">Order Comparable Dish:</span>
             <button
               onClick={() => setShowDisclaimer(!showDisclaimer)}
-              className="text-[#8B3A56] hover:underline flex items-center gap-0.5 text-[10px]"
+              className="text-[#7654B5] hover:underline flex items-center gap-0.5 text-[10px]"
             >
               <Info className="w-3 h-3" />
               <span>Nutrition note</span>
@@ -222,7 +228,7 @@ export const FoodCard: React.FC<FoodCardProps> = ({
               type="button"
               onClick={() => openProviderLink(ordering.swiggyUrl, 'Swiggy')}
               title={`Find "${ordering.searchQuery}" on Swiggy`}
-              className="w-full py-2.5 px-3 rounded-2xl bg-[#FC8019] hover:bg-[#E86E08] text-white font-bold text-xs shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-1.5 active:scale-98"
+              className="w-full py-2 px-3 rounded-lg bg-[#FC8019] hover:bg-[#E86E08] text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">Buy on Swiggy</span>
@@ -234,7 +240,7 @@ export const FoodCard: React.FC<FoodCardProps> = ({
               type="button"
               onClick={() => openProviderLink(ordering.zomatoUrl, 'Zomato')}
               title={`Find "${ordering.searchQuery}" on Zomato`}
-              className="w-full py-2.5 px-3 rounded-2xl bg-[#E23744] hover:bg-[#CB202D] text-white font-bold text-xs shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-1.5 active:scale-98"
+              className="w-full py-2 px-3 rounded-lg bg-[#E23744] hover:bg-[#CB202D] text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">Buy on Zomato</span>
@@ -245,14 +251,14 @@ export const FoodCard: React.FC<FoodCardProps> = ({
 
         {/* MEAL SLOT SELECTOR (if in Food Finder or Recipe Library mode) */}
         {showMealControls && onAddToMealPlan && (
-          <div className="pt-2 flex items-center justify-between gap-1 border-t border-[#E9E1E3]">
-            <span className="text-[10px] font-semibold text-[#6E6269]">Add to Plan:</span>
+          <div className="pt-2 flex items-center justify-between gap-1 border-t border-[#E4DCEB]">
+            <span className="text-[10px] font-semibold text-[#675A72]">Add to Plan:</span>
             <div className="flex gap-1">
               {(['breakfast', 'lunch', 'dinner', 'evening_snack'] as const).map((slot) => (
                 <button
                   key={slot}
                   onClick={() => onAddToMealPlan(slot)}
-                  className="px-2 py-1 rounded-lg bg-[#FAF8F6] text-[#6E6269] text-[10px] font-semibold hover:bg-[#8B3A56] hover:text-white transition-colors"
+                  className="px-2 py-1 rounded-lg bg-[#FAF8F5] text-[#675A72] text-[10px] font-semibold hover:bg-[#7654B5] hover:text-white transition-colors"
                 >
                   {slot === 'evening_snack' ? 'Snack' : slot.charAt(0).toUpperCase() + slot.slice(1)}
                 </button>

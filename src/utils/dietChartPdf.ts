@@ -41,14 +41,14 @@ export async function downloadDietChartPdf(
   const userWeight = plan.profileSnapshot.weightKg || userProfile?.weightKg || 60;
   const userBMI = plan.energyRequirement.bmi || 22.8;
 
-  // Palette RGB tuples
-  const BERRY: [number, number, number] = [139, 58, 86];       // #8B3A56
-  const BERRY_DEEP: [number, number, number] = [111, 45, 69];  // #6F2D45
-  const BLUSH: [number, number, number] = [247, 233, 238];     // #F7E9EE
-  const IVORY: [number, number, number] = [250, 248, 246];     // #FAF8F6
-  const INK: [number, number, number] = [41, 35, 41];          // #292329
-  const MUTED: [number, number, number] = [110, 98, 105];      // #6E6269
-  const BORDER: [number, number, number] = [233, 225, 227];    // #E9E1E3
+  // Palette RGB tuples (Calm Lavender Theme)
+  const BERRY: [number, number, number] = [118, 84, 181];      // #7654B5
+  const BERRY_DEEP: [number, number, number] = [101, 68, 159]; // #65449F
+  const BLUSH: [number, number, number] = [237, 228, 250];     // #EDE4FA
+  const IVORY: [number, number, number] = [250, 248, 245];     // #FAF8F5
+  const INK: [number, number, number] = [48, 36, 61];          // #30243D
+  const MUTED: [number, number, number] = [103, 90, 114];      // #675A72
+  const BORDER: [number, number, number] = [228, 220, 235];    // #E4DCEB
 
   let cursorY = 15;
 
@@ -360,57 +360,57 @@ export function openPrintableDietChart(plan: DailyMealPlan, userProfile?: Partia
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #292329;
+      color: #30243D;
       background: #FFFFFF;
       font-size: 11pt;
       line-height: 1.45;
     }
     .header {
-      border-bottom: 2px solid #8B3A56;
+      border-bottom: 2px solid #7654B5;
       padding-bottom: 12px;
       margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
     }
-    .brand-title { font-size: 22pt; font-weight: 800; color: #8B3A56; letter-spacing: -0.5px; }
-    .brand-subtitle { font-size: 9pt; color: #6E6269; text-transform: uppercase; letter-spacing: 1px; }
-    .meta-box { text-align: right; font-size: 9pt; color: #6E6269; }
+    .brand-title { font-size: 22pt; font-weight: 800; color: #7654B5; letter-spacing: -0.5px; }
+    .brand-subtitle { font-size: 9pt; color: #675A72; text-transform: uppercase; letter-spacing: 1px; }
+    .meta-box { text-align: right; font-size: 9pt; color: #675A72; }
     .section-title {
-      font-size: 13pt; font-weight: 700; color: #292329;
-      margin: 14px 0 8px 0; border-left: 4px solid #8B3A56; padding-left: 8px;
+      font-size: 13pt; font-weight: 700; color: #30243D;
+      margin: 14px 0 8px 0; border-left: 4px solid #7654B5; padding-left: 8px;
     }
     .profile-card {
-      background: #FAF8F6; border: 1px solid #E9E1E3; border-radius: 8px;
+      background: #FAF8F5; border: 1px solid #E4DCEB; border-radius: 8px;
       padding: 10px 14px; margin-bottom: 14px;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-size: 9.5pt;
     }
-    .profile-card div strong { display: block; color: #6E6269; font-size: 8pt; text-transform: uppercase; }
+    .profile-card div strong { display: block; color: #675A72; font-size: 8pt; text-transform: uppercase; }
     .targets-summary {
-      background: #F7E9EE; border: 1px solid #E9E1E3; border-radius: 8px;
+      background: #EDE4FA; border: 1px solid #E4DCEB; border-radius: 8px;
       padding: 10px 14px; margin-bottom: 16px;
       display: flex; justify-content: space-between; align-items: center; font-size: 10pt;
     }
     .targets-summary .target-badge {
-      background: #8B3A56; color: #fff; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 11pt;
+      background: #7654B5; color: #fff; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 11pt;
     }
     table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 9pt; }
-    th, td { border: 1px solid #E9E1E3; padding: 6px 8px; text-align: left; }
-    th { background: #FAF8F6; color: #292329; font-weight: 700; }
-    .meal-header-row td { background: #F7E9EE; font-weight: 700; color: #6F2D45; }
-    .totals-row td { background: #FAF8F6; font-weight: 700; border-top: 2px solid #8B3A56; }
+    th, td { border: 1px solid #E4DCEB; padding: 6px 8px; text-align: left; }
+    th { background: #FAF8F5; color: #30243D; font-weight: 700; }
+    .meal-header-row td { background: #EDE4FA; font-weight: 700; color: #65449F; }
+    .totals-row td { background: #FAF8F5; font-weight: 700; border-top: 2px solid #7654B5; }
     .notes-box {
-      background: #FAF8F6; border: 1px solid #E9E1E3; border-radius: 8px;
-      padding: 10px 14px; font-size: 8.5pt; margin-top: 14px; color: #6E6269;
+      background: #FAF8F5; border: 1px solid #E4DCEB; border-radius: 8px;
+      padding: 10px 14px; font-size: 8.5pt; margin-top: 14px; color: #675A72;
     }
-    .notes-box h4 { font-size: 9.5pt; color: #292329; margin-bottom: 4px; }
+    .notes-box h4 { font-size: 9.5pt; color: #30243D; margin-bottom: 4px; }
     .disclaimer {
-      font-size: 7.5pt; color: #6E6269; border-top: 1px solid #E9E1E3;
+      font-size: 7.5pt; color: #675A72; border-top: 1px solid #E4DCEB;
       padding-top: 10px; margin-top: 16px; line-height: 1.35;
     }
     .print-actions { margin-bottom: 16px; text-align: right; }
     .btn-print {
-      background: #8B3A56; color: #fff; border: none; padding: 8px 16px;
+      background: #7654B5; color: #fff; border: none; padding: 8px 16px;
       border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 10pt;
     }
     @media print { .print-actions { display: none; } }
@@ -440,7 +440,7 @@ export function openPrintableDietChart(plan: DailyMealPlan, userProfile?: Partia
   <div class="targets-summary">
     <div>
       <strong>Estimated Daily Energy Needs:</strong> ${plan.energyRequirement.tdee} kcal
-      <span style="display:block; font-size:8.5pt; color:#6E6269;">Calculated via Mifflin-St Jeor Energy Equation</span>
+      <span style="display:block; font-size:8.5pt; color:#675A72;">Calculated via Mifflin-St Jeor Energy Equation</span>
     </div>
     <div class="target-badge">Meal Plan Target: ${plan.energyRequirement.mealPlanTargetCalories} kcal</div>
   </div>
@@ -471,7 +471,7 @@ export function openPrintableDietChart(plan: DailyMealPlan, userProfile?: Partia
           <tr>
             <td>
               <strong>${item.food.name}</strong>
-              <div style="font-size: 7.5pt; color: #6E6269;">
+              <div style="font-size: 7.5pt; color: #675A72;">
                 ${item.food.region.join(', ')} • ${item.food.category}
                 ${
                   item.food.allergens.length > 0 && !item.food.allergens.includes('no-allergies')
@@ -486,7 +486,7 @@ export function openPrintableDietChart(plan: DailyMealPlan, userProfile?: Partia
             <td>${item.calculatedProtein}g</td>
             <td>${item.calculatedCarbs}g</td>
             <td>${item.calculatedFat}g</td>
-            <td><strong style="color:#6F2D45;">${item.calculatedFiber}g</strong></td>
+            <td><strong style="color:#65449F;">${item.calculatedFiber}g</strong></td>
           </tr>
         `
           )
@@ -500,7 +500,7 @@ export function openPrintableDietChart(plan: DailyMealPlan, userProfile?: Partia
         <td><strong>${plan.dailyTotals.proteinGrams}g</strong></td>
         <td><strong>${plan.dailyTotals.carbsGrams}g</strong></td>
         <td><strong>${plan.dailyTotals.fatGrams}g</strong></td>
-        <td><strong style="color:#6F2D45;">${plan.dailyTotals.fiberGrams}g</strong></td>
+        <td><strong style="color:#65449F;">${plan.dailyTotals.fiberGrams}g</strong></td>
       </tr>
     </tbody>
   </table>

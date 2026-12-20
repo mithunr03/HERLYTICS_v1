@@ -23,24 +23,24 @@ export interface DomainStyle {
 
 export const DOMAIN_STYLES: Record<DomainKey, DomainStyle> = {
   dashboard: {
-    text: 'text-[#612F40]',
-    softBg: 'bg-[#F7EEF1]',
-    border: 'border-[#E5CED6]',
-    solidBg: 'bg-[#7A3E52]',
-    solidHover: 'hover:bg-[#612F40]',
-    iconText: 'text-[#7A3E52]',
-    mutedIconText: 'text-[#9A7481]',
-    ring: 'focus-visible:outline-[#7A3E52]',
+    text: 'text-[#503080]',
+    softBg: 'bg-[#EDE4FA]',
+    border: 'border-[#C8B8D8]',
+    solidBg: 'bg-[#7654B5]',
+    solidHover: 'hover:bg-[#65449F]',
+    iconText: 'text-[#7654B5]',
+    mutedIconText: 'text-[#756A7E]',
+    ring: 'focus-visible:outline-[#7654B5]',
   },
   wellness: {
-    text: 'text-[#225447]',
-    softBg: 'bg-[#EEF5F2]',
-    border: 'border-[#CFE0D8]',
-    solidBg: 'bg-[#2E6F5E]',
-    solidHover: 'hover:bg-[#225447]',
-    iconText: 'text-[#2E6F5E]',
-    mutedIconText: 'text-[#6D9B8E]',
-    ring: 'focus-visible:outline-[#2E6F5E]',
+    text: 'text-[#23645F]',
+    softBg: 'bg-[#DAF5F2]',
+    border: 'border-[#B8E5DF]',
+    solidBg: 'bg-[#23645F]',
+    solidHover: 'hover:bg-[#1B4E4A]',
+    iconText: 'text-[#23645F]',
+    mutedIconText: 'text-[#4C8A84]',
+    ring: 'focus-visible:outline-[#23645F]',
   },
   risk: {
     text: 'text-[#92400E]',
@@ -54,53 +54,53 @@ export const DOMAIN_STYLES: Record<DomainKey, DomainStyle> = {
   },
   hydration: {
     text: 'text-[#1E4E8C]',
-    softBg: 'bg-[#EDF5FC]',
-    border: 'border-[#CBE0F5]',
+    softBg: 'bg-[#EDF6FF]',
+    border: 'border-[#C8E7FF]',
     solidBg: 'bg-[#2B6CB0]',
     solidHover: 'hover:bg-[#1E4E8C]',
     iconText: 'text-[#2B6CB0]',
-    mutedIconText: 'text-[#6C99C9]',
-    ring: 'focus-visible:outline-[#2B6CB0]',
+    mutedIconText: 'text-[#5A93CC]',
+    ring: 'focus-visible:outline-[#7654B5]',
   },
   cycle: {
-    text: 'text-[#8F3550]',
-    softBg: 'bg-[#FDF0F4]',
-    border: 'border-[#F2D5DF]',
-    solidBg: 'bg-[#B84A6A]',
-    solidHover: 'hover:bg-[#8F3550]',
-    iconText: 'text-[#B84A6A]',
-    mutedIconText: 'text-[#C48296]',
-    ring: 'focus-visible:outline-[#B84A6A]',
+    text: 'text-[#833655]',
+    softBg: 'bg-[#FCE2ED]',
+    border: 'border-[#F2C3D7]',
+    solidBg: 'bg-[#833655]',
+    solidHover: 'hover:bg-[#6B2A44]',
+    iconText: 'text-[#833655]',
+    mutedIconText: 'text-[#B06C88]',
+    ring: 'focus-visible:outline-[#7654B5]',
   },
   nutrition: {
-    text: 'text-[#8F4F14]',
-    softBg: 'bg-[#FDF4EA]',
-    border: 'border-[#F3DEC5]',
-    solidBg: 'bg-[#B4691E]',
-    solidHover: 'hover:bg-[#8F4F14]',
-    iconText: 'text-[#B4691E]',
-    mutedIconText: 'text-[#C59360]',
-    ring: 'focus-visible:outline-[#B4691E]',
+    text: 'text-[#503080]',
+    softBg: 'bg-[#F5F0FA]',
+    border: 'border-[#D8BBFF]',
+    solidBg: 'bg-[#7654B5]',
+    solidHover: 'hover:bg-[#65449F]',
+    iconText: 'text-[#7654B5]',
+    mutedIconText: 'text-[#756A7E]',
+    ring: 'focus-visible:outline-[#7654B5]',
   },
   education: {
-    text: 'text-[#48386E]',
-    softBg: 'bg-[#F3F0FA]',
-    border: 'border-[#DED7F0]',
-    solidBg: 'bg-[#5E4B8B]',
-    solidHover: 'hover:bg-[#48386E]',
-    iconText: 'text-[#5E4B8B]',
-    mutedIconText: 'text-[#9184B3]',
-    ring: 'focus-visible:outline-[#5E4B8B]',
+    text: 'text-[#45458B]',
+    softBg: 'bg-[#E7E7FF]',
+    border: 'border-[#D0D1FF]',
+    solidBg: 'bg-[#45458B]',
+    solidHover: 'hover:bg-[#363670]',
+    iconText: 'text-[#45458B]',
+    mutedIconText: 'text-[#7272B5]',
+    ring: 'focus-visible:outline-[#7654B5]',
   },
   account: {
-    text: 'text-[#3F373B]',
-    softBg: 'bg-[#F4F1F2]',
-    border: 'border-[#E3DDE0]',
-    solidBg: 'bg-[#5E5459]',
-    solidHover: 'hover:bg-[#3F373B]',
-    iconText: 'text-[#5E5459]',
-    mutedIconText: 'text-[#8A8085]',
-    ring: 'focus-visible:outline-[#5E5459]',
+    text: 'text-[#30243D]',
+    softBg: 'bg-[#F5F0FA]',
+    border: 'border-[#E4DCEB]',
+    solidBg: 'bg-[#7654B5]',
+    solidHover: 'hover:bg-[#65449F]',
+    iconText: 'text-[#675A72]',
+    mutedIconText: 'text-[#756A7E]',
+    ring: 'focus-visible:outline-[#7654B5]',
   },
 };
 
@@ -135,21 +135,17 @@ export interface RiskVisualTone {
   label: string;
 }
 
-/**
- * Maps real screening category / score to a calm, non-alarming visual tone.
- * Red is strictly reserved for elevated / clinical consultation recommended states.
- */
 export function getRiskVisualTone(
   riskResult?: Partial<RiskPredictionResult>,
   hasCompletedAssessment?: boolean
 ): RiskVisualTone {
   if (!hasCompletedAssessment) {
     return {
-      badgeBg: 'bg-[#F4F1EE]',
-      badgeBorder: 'border-[#E8E2DE]',
-      badgeText: 'text-[#635B60]',
-      barColor: 'bg-[#9E9599]',
-      accentText: 'text-[#635B60]',
+      badgeBg: 'bg-[#F5F0FA]',
+      badgeBorder: 'border-[#E4DCEB]',
+      badgeText: 'text-[#675A72]',
+      barColor: 'bg-[#C8B8D8]',
+      accentText: 'text-[#675A72]',
       label: 'Pending',
     };
   }
@@ -159,11 +155,11 @@ export function getRiskVisualTone(
 
   if (category === 'clinical_evaluation_recommended' || score >= 60) {
     return {
-      badgeBg: 'bg-[#FDF1F1]',
-      badgeBorder: 'border-[#EED2D2]',
-      badgeText: 'text-[#8A2C2C]',
-      barColor: 'bg-[#B84242]',
-      accentText: 'text-[#A63A3A]',
+      badgeBg: 'bg-[#FDF0F0]',
+      badgeBorder: 'border-[#F0C8C8]',
+      badgeText: 'text-[#992B2B]',
+      barColor: 'bg-[#B83B3B]',
+      accentText: 'text-[#992B2B]',
       label: 'Clinical Consultation Recommended',
     };
   }
@@ -181,21 +177,21 @@ export function getRiskVisualTone(
 
   if (category === 'established_diagnosis') {
     return {
-      badgeBg: 'bg-[#F3F0FA]',
-      badgeBorder: 'border-[#DED7F0]',
-      badgeText: 'text-[#48386E]',
-      barColor: 'bg-[#5E4B8B]',
-      accentText: 'text-[#5E4B8B]',
+      badgeBg: 'bg-[#E7E7FF]',
+      badgeBorder: 'border-[#D0D1FF]',
+      badgeText: 'text-[#45458B]',
+      barColor: 'bg-[#45458B]',
+      accentText: 'text-[#45458B]',
       label: 'Established Diagnosis — Active Care',
     };
   }
 
   return {
-    badgeBg: 'bg-[#EEF5F2]',
-    badgeBorder: 'border-[#CFE0D8]',
-    badgeText: 'text-[#225447]',
-    barColor: 'bg-[#3B8470]',
-    accentText: 'text-[#2E6F5E]',
+    badgeBg: 'bg-[#DAF5F2]',
+    badgeBorder: 'border-[#B8E5DF]',
+    badgeText: 'text-[#23645F]',
+    barColor: 'bg-[#23645F]',
+    accentText: 'text-[#23645F]',
     label: 'Routine / Lower Screening Range',
   };
 }

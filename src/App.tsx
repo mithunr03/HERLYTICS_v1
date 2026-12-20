@@ -27,7 +27,11 @@ export function App() {
   const [currentScreen, setScreen] = useState<AppScreen>('landing');
   const [userProfile, setProfile] = useState<UserProfile>({
     ...initialUserProfile,
+    name: '',
+    email: '',
+    wellnessScore: 0,
     onboarded: false,
+    hasCompletedAssessment: false,
   });
   const [assessmentData, setAssessmentData] = useState<AssessmentData>(emptyAssessment);
   const [riskResult, setRiskResult] = useState<RiskPredictionResult>(defaultRiskResult);
@@ -108,18 +112,9 @@ export function App() {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   }, [currentScreen]);
 
-  const handleLoginSuccess = async (email: string) => {
-    try {
-      const profile = await hydrateSessionData();
-      setScreen(profile.onboarded ? 'dashboard' : 'onboarding');
-    } catch {
-      setProfile((prev) => ({
-        ...prev,
-        email,
-        onboarded: true,
-      }));
-      setScreen('dashboard');
-    }
+  const handleLoginSuccess = async (_email: string) => {
+    const profile = await hydrateSessionData();
+    setScreen(profile.onboarded ? 'dashboard' : 'onboarding');
   };
 
   const handleSignupSuccess = (name: string, email: string) => {
@@ -147,8 +142,8 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex bg-[#FAF8F6] text-[#292329] font-sans antialiased selection:bg-[#F7E9EE] selection:text-[#6F2D45] overflow-x-clip">
-      
+    <div className="min-h-screen flex bg-[#FAF8F5] text-[#30243D] font-sans antialiased selection:bg-[#EDE4FA] selection:text-[#65449F] overflow-x-clip">
+
       {/* Persistent Collapsible Left Sidebar for Desktop & Laptop (in-app screens) */}
       {!isAuthOrLanding && (
         <Sidebar
@@ -163,7 +158,7 @@ export function App() {
 
       {/* Main Content Column */}
       <div className="flex-1 flex flex-col min-w-0 min-h-screen">
-        
+
         {/* Responsive Header Bar */}
         <Navbar
           currentScreen={currentScreen}

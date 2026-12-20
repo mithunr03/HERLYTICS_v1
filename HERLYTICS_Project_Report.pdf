@@ -1,238 +1,1220 @@
-%PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
-1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 6 0 R /F5 8 0 R /F6 9 0 R 
-  /F7 10 0 R
->>
-endobj
-2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
-endobj
+%PDF-1.3
+%ºß¬à
 3 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
 >>
 endobj
 4 0 obj
 <<
-/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+/Length 3017
 >>
+stream
+0.5670000000000001 w
+0 G
+0.98 0.97 0.96 rg
+0. 841.8899999999999864 595.2799999999999727 -841.8899999999999864 re
+f
+0.48 0.24 0.32 rg
+0. 841.8899999999999864 595.2799999999999727 -22.677165354330711 re
+f
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.18 0.435 0.369 rg
+106.9549999999999841 722.8348818897637784 Td
+(BACHELOR OF SCIENCE IN COMPUTER SCIENCE — PROJECT REPORT) Tj
+ET
+BT
+/F2 28 Tf
+32.1999999999999957 TL
+0.478 0.243 0.322 rg
+218.67999999999995 666.1419685039369369 Td
+(HERLYTICS) Tj
+ET
+BT
+/F2 15 Tf
+17.25 TL
+0.149 0.129 0.141 rg
+64.0149999999999011 632.1262204724408775 Td
+(Preventive Women’s Health & PCOS Wellness Screening Platform) Tj
+ET
+0.48 0.24 0.32 RG
+1.984251968503937 w
+136.0629921259842661 598.1104724409448181 m
+459.2170078740156782 598.1104724409448181 l
+S
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.388 0.357 0.376 rg
+79.3975000000000932 564.0947244094487587 Td
+(A full-stack React, TypeScript, NestJS, Prisma, and PostgreSQL application for non-diagnostic) Tj
+0.3149999999999633 -12.0749999999999993 Td
+(PCOS symptom screening, cycle tracking, lifestyle monitoring, and allergy-safe Indian nutrition) Tj
+196.8224999999999056 -12.0749999999999993 Td
+(planning.) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+93.5433070866141776 479.0553543307086102 m
+501.7366929133857525 479.0553543307086102 l
+506.4332876363562264 479.0553543307086102 510.2406299212597673 475.2480120458050692 510.2406299212597673 470.5514173228345953 c
+510.2406299212597673 311.8112598425196325 l
+510.2406299212597673 307.1146651195491017 505.5440351982892935 303.3073228346455608 501.7366929133857525 303.3073228346455608 c
+93.5433070866141776 303.3073228346455608 l
+88.8467123636436611 303.3073228346455608 85.0393700787401627 308.0039175576160915 85.0393700787401627 311.8112598425196325 c
+85.0393700787401627 470.5514173228345953 l
+85.0393700787401627 475.2480120458050692 89.7359648017106935 479.0553543307086102 93.5433070866141776 479.0553543307086102 c
+h
+B
+BT
+/F2 10 Tf
+11.5 TL
+0.478 0.243 0.322 rg
+260.2899999999999636 445.0396062992125508 Td
+(SUBMITTED BY) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.388 0.357 0.376 rg
+119.0551181102362364 411.0238582677164914 Td
+(Student Name:) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.149 0.129 0.141 rg
+249.4488188976378069 411.0238582677164914 Td
+(MITHUN R) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.388 0.357 0.376 rg
+119.0551181102362364 377.0081102362204319 Td
+(Register Number:) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.149 0.129 0.141 rg
+249.4488188976378069 377.0081102362204319 Td
+(2422K1293) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.388 0.357 0.376 rg
+119.0551181102362364 342.9923622047243725 Td
+(Department:) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.149 0.129 0.141 rg
+249.4488188976378069 342.9923622047243725 Td
+(III BSc CS) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.388 0.357 0.376 rg
+227.5774999999999579 147.4018110236219172 Td
+(Department of Computer Science) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.388 0.357 0.376 rg
+253.8924999999999841 127.559291338582625 Td
+(Academic Year 2026) Tj
+ET
+endstream
 endobj
 5 0 obj
-<<
-/Contents 20 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 19 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 6 0 R
 >>
 endobj
 6 0 obj
 <<
-/BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+/Length 10337
 >>
+stream
+1.1338582677165356 w
+0.91 0.89 0.87 RG
+0.48 0.24 0.32 rg
+51.0236220472441033 796.5356692913385359 4.2519685039370083 -17.0078740157480333 re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.149 0.129 0.141 rg
+62.3622047244094517 785.1970866141732586 Td
+(0. Abstract) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.149 0.129 0.141 rg
+51.0236220472441033 765.3545669291338527 Td
+(HerLytics is a full-stack preventive women’s health and Polycystic Ovary Syndrome \(PCOS\) wellness screening) Tj
+T* (web application designed to provide accessible, non-diagnostic health literacy, cycle tracking, lifestyle monitoring,) Tj
+T* (and allergy-safe personalized Indian nutrition planning. Built with a React 19 + TypeScript + Vite + Tailwind CSS) Tj
+T* (v4 frontend and a NestJS 10 + Prisma 5 + PostgreSQL + Redis backend \(herlytics-api\), the system separates) Tj
+T* (clinical symptom screening from supportive lifestyle habits in alignment with the 2023 International) Tj
+T* (Evidence-Based Guideline for the Assessment and Management of PCOS.) Tj
+ET
+0.48 0.24 0.32 rg
+51.0236220472441033 685.1340944881889072 4.2519685039370083 -17.0078740157480333 re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.149 0.129 0.141 rg
+62.3622047244094517 673.7955118110236299 Td
+(1. Introduction & Problem Statement) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.149 0.129 0.141 rg
+51.0236220472441033 653.952992125984224 Td
+(Polycystic Ovary Syndrome \(PCOS\) is a prevalent endocrine condition where individuals frequently face delayed) Tj
+T* (awareness, fragmented symptom tracking, and confusing or alarmist health tools. Existing consumer apps often) Tj
+T* (suffer from opaque scoring, disconnected cycle and nutrition workflows, unsafe meal suggestions without allergy) Tj
+T* (checks, and weak privacy controls.) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.149 0.129 0.141 rg
+51.0236220472441033 589.6065354330708033 Td
+(HerLytics solves these gaps by unifying a 20-question guideline-informed screening assessment, menstrual cycle) Tj
+T* (tracking, hydration/sleep/activity logging, and an allergy-gated Indian diet planner with direct PDF report export) Tj
+T* (inside a secure full-stack architecture.) Tj
+ET
+0.48 0.24 0.32 rg
+51.0236220472441033 550.2049606299211746 4.2519685039370083 -17.0078740157480333 re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.149 0.129 0.141 rg
+62.3622047244094517 538.8663779527557836 Td
+(2. Objectives of the Project) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 519.0238582677164914 Td
+(• Transparent Non-Diagnostic Screening: Implement a 20-question assessment across five domains \(Areas) Tj
+T* (A–E\) with server-side scoring and progressive-disclosure results.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 487.2758267716534419 Td
+(• Cycle & Habit Continuity: Provide cycle tracking that separates user-recorded period dates from) Tj
+T* (estimated ovulation/fertile windows, alongside hydration, sleep, and activity logs.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 455.5277952755904494 Td
+(• Allergy-Safe Indian Nutrition & PDF Export: Require explicit allergy confirmation before food) Tj
+T* (recommendations, enforce hard-exclusion filtering across ingredients, and export A4 PDF diet charts) Tj
+T* (directly.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 410.7403937007872514 Td
+(• Secure Full-Stack Persistence: Protect health records using JWT authentication, httpOnly refresh) Tj
+T* (cookies, Redis rate limiting, audit logs, and GDPR export/delete controls.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 378.9923622047243157 Td
+(• Accessible Domain-Coded Interface: Deliver a responsive desktop-first UI using Plus Jakarta Sans) Tj
+T* (typography and calm domain-specific color accents.) Tj
+ET
+0.48 0.24 0.32 rg
+51.0236220472441033 358.5829133858267141 4.2519685039370083 -17.0078740157480333 re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.149 0.129 0.141 rg
+62.3622047244094517 347.24433070866138 Td
+(3. System Architecture & Technology Stack) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.149 0.129 0.141 rg
+51.0236220472441033 327.4018110236220309 Td
+(HerLytics uses a decoupled Client–Server REST architecture separating the React/TypeScript SPA from the) Tj
+T* (NestJS backend \(herlytics-api\).) Tj
+ET
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+0.97 0.93 0.95 rg
+0.91 0.89 0.87 RG
+0. w
+0.97 0.93 0.95 rg
+51.0236220472441033 290.2679527559054691 99.2476644716040539 -23.9482283464566947 re
+f
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.478 0.243 0.322 rg
+58.1102362204724443 275.9563385826771764 Td
+(Layer) Tj
+ET
+0.97 0.93 0.95 rg
+0.91 0.89 0.87 RG
+0. w
+0.97 0.93 0.95 rg
+150.271286518848143 290.2679527559054691 170.0301402498805885 -23.9482283464566947 re
+f
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.478 0.243 0.322 rg
+157.3579006920764982 275.9563385826771764 Td
+(Frontend \(herlytics\)) Tj
+ET
+0.97 0.93 0.95 rg
+0.91 0.89 0.87 RG
+0. w
+0.97 0.93 0.95 rg
+320.3014267687287315 290.2679527559054691 223.9549511840270952 -23.9482283464566947 re
+f
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.478 0.243 0.322 rg
+327.3880409419571151 275.9563385826771764 Td
+(Backend \(herlytics-api\)) Tj
+ET
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+51.0236220472441033 266.3197244094487814 99.2476644716040539 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+58.1102362204724443 252.0081102362204319 Td
+(Framework) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+150.271286518848143 266.3197244094487814 170.0301402498805885 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+157.3579006920764982 252.0081102362204319 Td
+(React 19 + TypeScript) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+320.3014267687287315 266.3197244094487814 223.9549511840270952 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+327.3880409419571151 252.0081102362204319 Td
+(NestJS 10 \(TypeScript\)) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+51.0236220472441033 242.3714960629920938 99.2476644716040539 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+58.1102362204724443 228.0598818897638012 Td
+(Build / Runtime) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+150.271286518848143 242.3714960629920938 170.0301402498805885 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+157.3579006920764982 228.0598818897638012 Td
+(Vite 8 + Tailwind CSS v4) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+320.3014267687287315 242.3714960629920938 223.9549511840270952 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+327.3880409419571151 228.0598818897638012 Td
+(Node.js + Nest CLI) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+51.0236220472441033 218.4232677165354062 99.2476644716040539 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+58.1102362204724443 204.1116535433070567 Td
+(Data / Persistence) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+150.271286518848143 218.4232677165354062 170.0301402498805885 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+157.3579006920764982 204.1116535433070567 Td
+(REST API client + scoped prefs) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+320.3014267687287315 218.4232677165354062 223.9549511840270952 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+327.3880409419571151 204.1116535433070567 Td
+(PostgreSQL + Prisma 5 ORM) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+51.0236220472441033 194.4750393700787185 99.2476644716040539 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+58.1102362204724443 180.1634251968504259 Td
+(Auth & Security) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+150.271286518848143 194.4750393700787185 170.0301402498805885 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+157.3579006920764982 180.1634251968504259 Td
+(In-memory JWT + httpOnly cookies) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+320.3014267687287315 194.4750393700787185 223.9549511840270952 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+327.3880409419571151 180.1634251968504259 Td
+(Passport JWT, bcrypt, Helmet, Throttler + Redis) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+51.0236220472441033 170.5268110236220309 99.2476644716040539 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+58.1102362204724443 156.2151968503936814 Td
+(Visualization / PDF) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+150.271286518848143 170.5268110236220309 170.0301402498805885 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+157.3579006920764982 156.2151968503936814 Td
+(Recharts, jsPDF, jsPDF-AutoTable) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+320.3014267687287315 170.5268110236220309 223.9549511840270952 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+327.3880409419571151 156.2151968503936814 Td
+(pdfkit, AWS S3 SDK, Pino, Sentry) Tj
+ET
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+0.78 G
+0. w
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.478 0.243 0.322 rg
+51.0236220472441033 126.7360629921259942 Td
+(Backend Modules \(herlytics-api/src\)) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.149 0.129 0.141 rg
+51.0236220472441033 111.1455118110237663 Td
+(auth, profile, assessment, cycle, nutrition, gdpr, audit, common, config, email, observability, prisma, storage, and) Tj
+T* (admin.) Tj
+ET
+0.91 0.89 0.87 RG
+51.0236220472441033 39.6850393700787407 m
+544.2563779527558836 39.6850393700787407 l
+S
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.388 0.357 0.376 rg
+51.0236220472441033 25.5118110236220446 Td
+(HerLytics Project Report · MITHUN R \(2422K1293\) · III BSc CS) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.388 0.357 0.376 rg
+503.6163779527558404 25.5118110236220446 Td
+(Page 2 of 4) Tj
+ET
+endstream
 endobj
 7 0 obj
-<<
-/Contents 21 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 19 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 8 0 R
 >>
 endobj
 8 0 obj
 <<
-/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F5 /Subtype /Type1 /Type /Font
+/Length 9408
 >>
+stream
+1.1338582677165356 w
+0.91 0.89 0.87 RG
+0.48 0.24 0.32 rg
+51.0236220472441033 796.5356692913385359 4.2519685039370083 -17.0078740157480333 re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.149 0.129 0.141 rg
+62.3622047244094517 785.1970866141732586 Td
+(4. Database Design \(Prisma & PostgreSQL\)) Tj
+ET
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+0.97 0.93 0.95 rg
+0.91 0.89 0.87 RG
+0. w
+0.97 0.93 0.95 rg
+51.0236220472441033 765.3545669291338527 148.5410184133019982 -23.9482283464566947 re
+f
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.478 0.243 0.322 rg
+58.1102362204724443 751.0429527559055032 Td
+(Prisma Model) Tj
+ET
+0.97 0.93 0.95 rg
+0.91 0.89 0.87 RG
+0. w
+0.97 0.93 0.95 rg
+199.5646404605461157 765.3545669291338527 344.6917374922097679 -23.9482283464566947 re
+f
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.478 0.243 0.322 rg
+206.6512546337744425 751.0429527559055032 Td
+(Responsibility) Tj
+ET
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+51.0236220472441033 741.4063385826771082 148.5410184133019982 -33.7232283464567004 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+58.1102362204724443 727.0947244094487587 Td
+(User & UserProfile) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+199.5646404605461157 741.4063385826771082 344.6917374922097679 -33.7232283464567004 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+206.6512546337744425 727.0947244094487587 Td
+(Account credentials, age, height, weight, cycle length, period duration, goals, wellness) Tj
+T* (score) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+51.0236220472441033 707.6831102362203865 148.5410184133019982 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+58.1102362204724443 693.371496062992037 Td
+(RefreshToken / Verification / Reset) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+199.5646404605461157 707.6831102362203865 344.6917374922097679 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+206.6512546337744425 693.371496062992037 Td
+(Hashed refresh tokens for rotation, email verification, and password recovery) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+51.0236220472441033 683.7348818897637557 148.5410184133019982 -33.7232283464567004 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+58.1102362204724443 669.4232677165354062 Td
+(AssessmentSubmission &) Tj
+T* (RiskResult) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+199.5646404605461157 683.7348818897637557 344.6917374922097679 -33.7232283464567004 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+206.6512546337744425 669.4232677165354062 Td
+(Persisted 20-question screening answers and server-computed scores/breakdowns) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+51.0236220472441033 650.0116535433070339 148.5410184133019982 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+58.1102362204724443 635.7000393700786844 Td
+(CycleLog) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+199.5646404605461157 650.0116535433070339 344.6917374922097679 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+206.6512546337744425 635.7000393700786844 Td
+(Period start/end dates, flow intensity, mood, and symptoms) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+51.0236220472441033 626.0634251968504032 148.5410184133019982 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+58.1102362204724443 611.7518110236220537 Td
+(Recipe & RecipeFavorite) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+199.5646404605461157 626.0634251968504032 344.6917374922097679 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+206.6512546337744425 611.7518110236220537 Td
+(Curated PCOS recipes and user-saved favorites) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+51.0236220472441033 602.1151968503936587 148.5410184133019982 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+58.1102362204724443 587.8035826771653092 Td
+(AuditLog) Tj
+ET
+1. g
+0.91 0.89 0.87 RG
+0.2834645669291339 w
+1. g
+199.5646404605461157 602.1151968503936587 344.6917374922097679 -23.9482283464566947 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.149 0.129 0.141 rg
+206.6512546337744425 587.8035826771653092 Td
+(Immutable audit trail of sensitive user and account actions) Tj
+ET
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+0.78 G
+0. w
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+0.91 0.89 0.87 RG
+1.1338582677165356 w
+0.48 0.24 0.32 rg
+51.0236220472441033 566.8283858267716369 4.2519685039370083 -17.0078740157480333 re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.149 0.129 0.141 rg
+62.3622047244094517 555.4898031496063595 Td
+(5. Core Modules & Functional Description) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 535.6472834645669536 Td
+(• Authentication & Onboarding: JWT login/signup, password reset, email verification, and 4-step) Tj
+T* (onboarding.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 503.8992519685039042 Td
+(• Wellness Assessment & Results: 20-question flow with accessible step scroll/focus management,) Tj
+T* (progressive-disclosure results, separate BMI context card, and contextual next steps.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 472.1512204724409116 Td
+(• Menstrual Cycle Tracker: Period logging, flow intensity, mood/symptoms, request deduplication to) Tj
+T* (prevent 429 errors, and clear distinction between recorded dates and estimated windows.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 440.4031889763779759 Td
+(• Lifestyle & Vitality Tracker: Hydration goal tracker, sleep duration chart, step tracking, and weight-neutral) Tj
+T* (trend chart.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 408.6551574803149833 Td
+(• Allergy-Gated Nutrition & PDF Export: Mandatory AllergyGatePanel covering 8 common allergens plus) Tj
+T* (custom restrictions, hard-exclusion filtering across 753 Indian dishes, and direct A4 PDF download via) Tj
+T* (jsPDF.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 363.8677559055118422 Td
+(• Education Hub & GDPR Profile: Searchable evidence-informed articles, initials avatar \(UserAvatar\), data) Tj
+T* (export, and account deletion.) Tj
+ET
+0.48 0.24 0.32 rg
+51.0236220472441033 343.4583070866141838 4.2519685039370083 -17.0078740157480333 re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.149 0.129 0.141 rg
+62.3622047244094517 332.1197244094488497 Td
+(6. Security, Privacy & Non-Diagnostic Safeguards) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 312.2772047244094438 Td
+(• Session Security: Short-lived in-memory access tokens paired with httpOnly refresh cookies and bcrypt) Tj
+T* (password hashing.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 280.529173228346508 Td
+(• Rate Limiting: Redis-backed NestJS ThrottlerModule protecting auth, assessment, and API routes.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 261.8205118110237208 Td
+(• Non-Diagnostic Framing: Clear notices across dashboard, assessment results, cycle estimates, and diet) Tj
+T* (reports.) Tj
+ET
+0.48 0.24 0.32 rg
+51.0236220472441033 241.4110629921260909 4.2519685039370083 -17.0078740157480333 re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.149 0.129 0.141 rg
+62.3622047244094517 230.0724803149607851 Td
+(7. User Interface & Domain Visual System) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.149 0.129 0.141 rg
+51.0236220472441033 210.2299606299213792 Td
+(The UI uses Plus Jakarta Sans typography on a calm warm-ivory \(#FAF8F6\) and white \(#FFFFFF\) foundation with) Tj
+T* (domain-specific accents: Sage \(#2E6F5E\) for wellness, Amber/Restrained Red \(#B45309 / #A63A3A\) for risk) Tj
+T* (screening, Soft Blue \(#2B6CB0\) for hydration, Rose & Lavender \(#B84A6A / #6F5B9E\) for cycle tracking,) Tj
+T* (Peach/Gold \(#B4691E\) for nutrition, Muted Purple \(#5E4B8B\) for education, and Neutral Slate \(#5E5459\) for) Tj
+T* (profile settings.) Tj
+ET
+0.48 0.24 0.32 rg
+51.0236220472441033 143.6157874015748916 4.2519685039370083 -17.0078740157480333 re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.149 0.129 0.141 rg
+62.3622047244094517 132.2772047244095575 Td
+(8. Testing & Verification) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 112.4346850393701516 Td
+(• Production Build: Verified frontend compilation via tsc -b && vite build \(npm run build\) with zero errors.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 93.7260236220472507 Td
+(• Direct PDF Generation: Verified jsPDF + jspdf-autotable vector PDF generation producing valid A4) Tj
+T* (%PDF-1.3 documents.) Tj
+ET
+0.91 0.89 0.87 RG
+51.0236220472441033 39.6850393700787407 m
+544.2563779527558836 39.6850393700787407 l
+S
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.388 0.357 0.376 rg
+51.0236220472441033 25.5118110236220446 Td
+(HerLytics Project Report · MITHUN R \(2422K1293\) · III BSc CS) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.388 0.357 0.376 rg
+503.6163779527558404 25.5118110236220446 Td
+(Page 3 of 4) Tj
+ET
+endstream
 endobj
 9 0 obj
-<<
-/BaseFont /ZapfDingbats /Name /F6 /Subtype /Type1 /Type /Font
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 10 0 R
 >>
 endobj
 10 0 obj
 <<
-/BaseFont /Symbol /Name /F7 /Subtype /Type1 /Type /Font
+/Length 1295
+>>
+stream
+1.1338582677165356 w
+0.91 0.89 0.87 RG
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.149 0.129 0.141 rg
+56.6929133858267775 785.1970866141732586 Td
+(• Cycle API Deduplication: Implemented in-flight request deduplication and cache invalidation to eliminate) Tj
+T* (duplicate fetches.) Tj
+ET
+0.48 0.24 0.32 rg
+51.0236220472441033 764.7876377952756002 4.2519685039370083 -17.0078740157480333 re
+f
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.149 0.129 0.141 rg
+62.3622047244094517 753.4490551181102092 Td
+(9. Conclusion & Future Enhancements) Tj
+ET
+BT
+/F1 9.8 Tf
+11.2699999999999996 TL
+0.149 0.129 0.141 rg
+51.0236220472441033 733.6065354330708033 Td
+(HerLytics demonstrates a cohesive, privacy-conscious full-stack architecture for preventive women’s health) Tj
+T* (literacy. Future enhancements include regional Indian language localization, lab report parsing, and wearable) Tj
+T* (health-kit synchronization.) Tj
+ET
+0.91 0.89 0.87 RG
+51.0236220472441033 39.6850393700787407 m
+544.2563779527558836 39.6850393700787407 l
+S
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.388 0.357 0.376 rg
+51.0236220472441033 25.5118110236220446 Td
+(HerLytics Project Report · MITHUN R \(2422K1293\) · III BSc CS) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.388 0.357 0.376 rg
+503.6163779527558404 25.5118110236220446 Td
+(Page 4 of 4) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R 5 0 R 7 0 R 9 0 R ]
+/Count 4
 >>
 endobj
 11 0 obj
 <<
-/Contents 22 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 19 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 12 0 obj
 <<
-/Contents 23 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 19 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 13 0 obj
 <<
-/Contents 24 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 19 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 14 0 obj
 <<
-/Contents 25 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 19 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 15 0 obj
 <<
-/Contents 26 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 19 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 16 0 obj
 <<
-/Contents 27 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 19 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 17 0 obj
 <<
-/PageMode /UseNone /Pages 19 0 R /Type /Catalog
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 18 0 obj
 <<
-/Author (MITHUN R) /CreationDate (D:20261125122425+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261125122425+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (HERLYTICS \205 Project Report) /Trapped /False
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 19 0 obj
 <<
-/Count 8 /Kids [ 5 0 R 7 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R ] /Type /Pages
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
 endobj
 20 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1110
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
-stream
-GatU29lK#^&A@sBe7k0g.5bE0h+,>D`$:RY^tI71F!7>&6oGO8Z_RHq<?'\C6>&/;)uru]=1rqQWb__@%&iu.'EApeI(gjK%bVIcU4d=kUFb(FXiI(A0%\fSP1.VV$Djj?JAOoE&unr`N]TfPcnT1$%):j[_=T3C#sXR^BT#QG!iaQadL$=Xg`VrHp9krQ+nlHjoll'YX-djf'l\=ZRZ@EndbtVKF)KpE.\HX5L8fYTX87%]SfmnEclU,&9V=4G*s]BJY<:1JNGlosl)kl695U%b+ddgLERM&8hS2c]8Kso1\KG;^6TZ3deKGn:1'%)saarbCY[E#jOq+$Z!Z5GY#Bb1qc]8SnJ58NFBR<:'$@X6'?_cPV=37<G;1Ol83H5M0Bgj;]eju6?PS-EuIs[o-X3`9J<^A4"hT1c['lf5L=h:S\T!)4E;o;sRiA]XSk:^fAkB["3^VP0.oIolAmU<>fkAU$>nH-2q]O$n(d?Ag>4jG2W,cTY.]i1_i](^+VF@JnjJ<#iA%aYO"PmV@=b\@5X\K.s<g-Fb.q'cUN=f[LYIb'H$mt\-j8JY'a),sN7)2lZ1FGc)RpKq_H:5r"9O`SU>;lpOBYP6#IY5JI(2t/r5lLd8pj_MS8k=+T&\V0h,6fke\lcKI]$S9K$0g>A4jZSjO5.D<JKP4kN$#":L?-F+G4tirJD73RDc,,6X_m4N9XaSaQp7oD`.V%AFnS:J\oT@YN2X@=+9!RiC2N?_n60R\%aP>S))%KES&+_@s.n'Z%F$)?AMTO_irFk)[g*U[_G7l$2:rlBI#>Mj\gQQl(-9;Nl0m$Ua(hdW/n)#H_g1kL*M8Bf(OpI]T$7+;t[LI!;:cR%"rZf[jmj9aE,<kZg&PL;D8J@q'C=E'0O_3uW=^bOMBpumBc5-2+EfY+V99=g#W9BD0_P1fDiORG)q"Sq*Vfo`6m@oN8VtSI:HgJ/PY'K!QKN_7)nioV^Um"rIAp;o6DD#?Oc"8YsI"Bs)*DM85(uCdD^>'/&=aDlTiQZU0\f18.*X.Icb:FRlU=BRJHN-e,6QD.1TlQm.DGpJoMgJe3B3ZP&iSgIYC1.QlUS;fXX@1P6Ip!DGr!RG+3d1~>endstream
 endobj
 21 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2931
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
-stream
-Gau0Fh/h=/&qAM?Ytm;N7n*gSqqb5k8^hB$Br((=c1hGh=#(C":]\qCqJ^r]%3UP&CajBVfpQj">[VdGgM`/f,)Cc(hc0dJdgU\Q:Ot9gc%.2eJ_@5G1E69Ql6nYa4fRe>PD#6);uhd(XN4inEKS0r!OEW*P*H>b5g$#VU;[(-bDa<)%jR7QC8;t&8/0MeP)SH^bu/3tAN=0j6?ga$9YKePMR;7SB;A(n\:duej.C8(r;,=(a6P2017#gjUVC:"i!V0FEGo7Y'kT[TD$PI:-mhNWAc%EMo*#17m.c#$k@hIR:H"s=N"K6*,ui.QcOi_^9(NGsMeS]."?+:WMkRWd&hi1`pC(^TYg#=_iu,Uq#^R!4=ufR-m`@X@4Y92_O:J<'KjVQL[L*um8<TJsatebSW;Gqj\>FW>.JSC)&U;[.J0Z^*4K`>u#%@MKLm31Nj:k/,BUY2OauF$Jg@$Mc6bE%PBC$q7PN4Q5QG%rm<1N#S7PA/>Z]fdcj99qklnf?1NV?`Io`8E;1-qN;q>^S#Yg*Ph<b*`d6E/QD#`\f/P7U8D+gB".9Z\NGrslN/oXH.Y:%M",Z-=,X*md"T>Wl-P3(eOJAB>!s@:oX^&LBWsGs'"Ig)!)<A/ET:4qig3-o&X)?>6ATCR@.hI=!+[XLNd5adIZa7#C0^3c*`VWU>JXb-_F\L^B%nTMBe[-<hdf9%jR7jW3Llj54t79!n(@G`UW)o"qmc09OMbo+8Hg%e$pfn=-RX^(?/!&nrm]%uH5.E%QbV'pnF@>-t_(jkrT[KR.(VUmFVe`Hf7(7#,sf*IO/X.A7Mi5n[NKXd/'8EY0>#IE9p+p5Hr4/s04LF<2P@;;rTK;:VTpn^<ABOWO2>-M8!4>\d?]edAONN/54j)&:UW+\@iM=mdu7qI+_4lOgRr-''2Ggf^rGc]S>/o*/bui'`cX8:EttJc#n8aut*?P*/;N\;09>(AIGkm6qYCrdppLUF_/Q.NI%6)XMRLdGK*M!.$jIK<W.blH7B%_XJHkd-)C-JsC4Mh(lu$XADNCecJo1g`r0R*k:3Mm6p'8GJKP<.4Xb=<WkTI=;q,\l<ON^?=OToEUKs8K(79&*l`mc5G>/\gcIRu]5Ep02rG+J^'V37^qDXc<Z&bJ0un$78_e#6$%sTCWtgu\Dlc74c3UT_/A#r-V[4S)c'+M!<Pf3,?",,B*X900\ZT+o2/!/Y<cqe\@;54^94*WHLX$$=>MTCjciMnS@f6&udhH]?T=%p*C[4@lT,tLF_fW"qUDpjoo>hQ.4nZfRWn%V?,IA2/!jhd3d@uA!=D_e0h21#=C]o6XBF_NeUW;.>NkARN6F4`pc+pHQdDF2sdDP;4g,.ZOmTLd)7tX%G@k,tp,)".F[l[ZBg[Xq-gF$AoCOLX2K"Q-_TX4;(Vj.ie2h;mDGX1:*E1"+4Y4nTaK]Q'7,QUAeG,^c"?KToHjj8*Uf31"]IkB%R<#*8B\9h$jmWeC6<=SW0N3!>uPnNkp'pEqeWX7<MHS'gup8qu3dS5@o%YqF,%76n\Aa?Q)<)+9pC[YNr*e![+VH22kglhUVB#+\;r$PQ.ERrt'G_XW([Y@6pB<io:2$IMd*2W_)Kfg'8s7ed/+um]l4'gaMfh-;4T_WeEk'44H%(f/7T8++gh/<.Bb@%M;m4;F<F)NA&[1)l-en@?`kMt#PiED#PTtre^c*cI;j[1EJDN!e)S*3*c^WpQ"Yt^3Y//6[n1t[!9YCJ!O\\Y-''i'-;S"oYQPfk[f<?%tggIersHO$YHbD=$e&]qX%9&c#]$qRtAf?V7HFtct'1KU*#.af-"mIP#[ES.[E0Ndk0c*;"*k68uU,!K%fi]JMY7t6M5+",$Xs*<.d&NG(=F\$O>b(8U]fD.C_#\A"3T7_6So^q<)H'F#X%bnXXWNQZ$F_VcNdQG1`n9&qRSi00"/)XFh^%Y:]"OPUtKi`KRQT0nDIPjZ65/L^19ilDJ88QZC4"WnO3WBlQX__2Z6sjM$(F)skYB9K!bu/"1"S]T^Z:f(3\Ht[5N+Fi'qG%9AI<VXj2L'=HR7/Z]O1nr!D+;+i"7@lF+'RVRPJR<+=9$$KkKq_knLnZ/.bi\32p["&V_<TL3Jl+p:$p_SQ"klqpEnbBIG;^%0'W)FGcVrSh/WgG69!\I6aPAXqD9WHgAZo!o]%;nZe%5%N=)l2C+eR.[#ES<-2&o:glAL)>Y\\G*?*fQn8CKMr^'Ni)k(/?:LJmj-bXr7M51AbrRmb3%798BI>N7C=d)pmlDOFtNUPn3_gR;KYS'S3.IPF2Y&g^\QjZohfc7uh6>1KVLg3P/$WL2Tj_NRT8/M-'kF[^QY8#F6f$&F$]/R7Q2@&_mHac#R2OrkI$qbp*54jgJQ+pDN$5ump)/lg?Ini=8:3KsXBqqddB`"7'Q/?Q"(Eo?>%TlmMY@H8sW6cIuC;!MCo@eQ!Db#J$<sEr`hW6R-hHeltIp.b,\"QA7F=Z0DB(jrEk;t@L.4P2mG,2.cU**T/IuSW&Aotig]QPGFE8iIo!VpFqkWo-$Rg,>$,`\Lk)j)>fBED<Z8+aTDp@+5)->=+5c[Q$:?5l,^[)Y+!&H@u5G]!A#drBI%n&CD='4qs``TC*^ITRJ:SH4#/2DDl-%N!jkF5d*blG"!h=hItRF+hFmi["3K"To'\TQtX]pALBQ1&bJ7Z`)p^T9&Kun-2tJHon$O^F.7I-WKONdulC_*;RGT'%SZ3Q)d?s(O/9%If4.N5G:W_j*qr'#Wnmh9=e\![6iFudor>>V;LfuE-O^+IVhA[&foFElP<4N=q30HNgXC8";c))<"7I.kp`BL>7qR4Gd)?F3M--m.YLR'$_HqZLtFrUQ[E`M@+"[fcA'Ydee?JB84\r9d*8j:@5,mQ@S!.\8"^1E@-BK3s6)<Je!.nrPP[R*nn,=adJj5=J0!5~>endstream
 endobj
 22 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2409
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
 >>
-stream
-Gau`VgMZ%2&q0LUeC22hfJ"L<h&`oe:A6<f3uQ)nfELh49=2s(,Ut(19`BK,l=)c^Ui^)bNe%=B<KX2:-!'Oq(d.9f]AI<'nBWCchI+,%Q>=8M;-;\la5uZ%ejpu!=AdM*,Dq]3MZNW>(l(9t5GgWATJeTjOG%'E..NJQU\6?964AcJ1IU25<^IWJcc6(5&4I0@""597&L*J!rE'R(G3p1lmVMe4`I[2"YUj2]q;^K.J'6`Qn)8hZ#k!rT`_usI?:e^WL#k6qrasROjp=-ld3oD6-b<e,%Xua`ce6dK22OF0LEWN+#!TmqQp=h7Z2LWGXL)/;$oIHN5^a_,E"%WAqR7>7U6%h]:dT+4-@c^n,!jRZ-/L)GK8CiD"7l_=EaD!.JU-d"-Nf6G'ETIBp*6%7onKqF,TK85&r](\-^`/ogUDM6(fMq;@"-?/hamEdH?ZVg+.r<kK-a=&V9J%5^r3,O_El[Yj""27aKh_)E#=?U!edff#U&KgT+4%+LS'5OqCPW8Pa`!OSc45=ej<.tn+;$]4bO%q+!LrqJGE1o$>+rBo`UB%i^U2)/,1<jeHD>d#ZKe-D[9)$2/9n(dm,tUgKc9a%L^Q[1P)=-_'gGD3%/K"8![q.N.=R2q<nHXc7!8c1Xd.S@lj^j1W(V,F9iIm'Cf+fn&UeirK"^6;,0QVe&EfU,J2E<h6HV"*faT0aYmBuD,XqE<lNSN1n+-rm]"oMoj9K`hqh4"lD(3.+"m97QAtT'/fL!ubc=7H\/Es=3oq%HF@4XO5eTBp:[;uq',Htpk(Ianqo<SKT6eb5j>?Rk4\q5nAX!)(&a9ZIdKp!/(Bh)Yp]hu7HP&C4i5bp,iP:pAn?)W((G#O7I<r;den%"?0hNj:V=h2X5Z&bURUJVB`F[1gm9+hjmgb<gZ,*K91pB0(Hh3:tZsGA35]$k_ie;f)pdb&IT2PmeYM/IIY#MtIL8SX]pd&t@)F@h9TFO<SiUD3`SK<*5@ZLpd3/D8rIl_]#qGl2%(C)[Kjbn3Ses3qeqE8((q^pN*k.,le^qbZ@L<WlIFfIDS031d<llVl01]/FqigH-PIs2(_D%O=%k6RAX%SB=q=&fF'/1Ofnd_JoGR0Ju?YfZ!aj_aKMMgk)[!*3\S<P%;G-t]uD)@%ZsAmC15"4)Q"K64"*0?nnse]*Feq(!B=d=&40&,F]47Q,)r+W+mSe/N[ATB\V^:?hEi%I>,-)>dED+C:O"U[:ZtC4"mjVsreBco1Y9],\9<I$cR'A?Xad55[J*E==f5s/*1WDo+G@b.?Um7LAf5j"%"b>37iGZrlE0.bhXNA(.)]cXPoQSbdr"EW'Q]F_TJXk@Vr-fKY!Is(9U.RAI"]aB)&p+cX-U`4^U;(@G2]U\KH)%/=^CR>GroYB=@--p7en\Ik[ME*gDpfTa!_$Drm1!:u7l-(2&9]ZK9Y(d&e1!T%J7EjNI-RVQ3]GJ-k4hC(RLJ.BioAX=?UTae2UGSa.;Y2'JpQDtenf*fm^mm?6Y42j"<>)WilGPMdFI%?0nUaubA8ls-qc;_E\ZS3P8E;'I`>F0ga^nTlu^oh%nS1bUM+%MC*n/U!J<iihiYOB:DS>3fH&DZ(&X=Ql8d;p#/"]%S+DoG>R")d?T3-($oFsCRA,Aa>"/S8W\p+b<uY"ST'>E*&Q"11-9f-9Bb"[=VG6aolVTI?OW(O]3LP>;*`GP\d:li75"i$W_'JU;SWH'iMqSq/<W4U)f&f1<+$hC]*,H=2b)j7Xtm?)7"Qd4oA5^%4;5pt08M1j7+<0UVTR`Z5LkL\NAu_RBCF$l4kc*s_>mCAD$Bk`U`GP2IBCHFHh<eGSb[N'$=qi:8l/]ed7"W\K,9s5"kUigG!,@(@4g*IAdg:34suAJ<-GPQ+=EFP%'s+QJ12-rt1RWnkYmL$*a'[>'ZOq#G]qj#U>p-[oHX9q^mTY23U;!Ud&cX^p./>C-@c9)ZWW+Qet,<C/q$D;NdN\).pjkRaX)TOY]oC1heBA:SM)<S_)dPq77>mG0'W#N&%!+(O%:Qd)#U,;'MH%u6]UbK"cEVl+8(cUMltIl;mgrj*1Vo:M"Mc[TE=Nk==9gP67?$'REY<nohpih<qNr".8#Yj;qY7jS(JgaDX/rUe-qX(F6`/EcNE%J'S9(RaZ2Y2L2,iQQ=crF?cI5Yr0p/E.<j&P<,i)W$\K.-T_>rHIp\?baY6c2cghHN89/rroQKB$3gll98o;(-(r4B\qDsOg`;DLs_Z`]s'N.b[CF#UBn#1V-'/U%.XU1AH@\:.%0I#4(,K:WgjrR!UeUbAs-T<2#'(]*DbZ)qjJgNGW!,>ZaJsG0?o3Z?NjW?nB>p8\Hoql\Gqa:]k:)JS]_g'&lP.\p-03Y.?%Xpf[;c[e6p8Ide5gjBk&_!4G2>e!R!UB;Z~>endstream
 endobj
 23 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2686
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
 >>
-stream
-Gb!ku>Ar9+&q9SYR&@f,\;I5cQ+&Sa[X4,(k$juCJ6uu(/@2$@LSX9_J,KBs=gek#aR.Qo!DW\A&r.IP2k1gW"FT]i\A*:mn8SLG[ff5%P<"`GMdUQ1T-f2W5tae_fTNO`gl"^hpg`g13#O(eGi:Uh8Hc%5GZg+s,QKLhZ`tV*s!15C4T7P6,$5?Y,\,.28ISJUV("uFW#uRJ08LgX)rpEupMNAEh3p%f`j$Ut0WAITq:"B[^F+M95J]/^;Rfg!)s.>GE@I/u&!Locq9;ODa!^RJ01qGhOO63C&YcrR%tg4bG"ET0>Gk'ROY"TsY6HW^O!Na28AQMr9S40E'&"G.J\CGuM!P<^[fI'"F;nEn%V%/BcUbTL^m3KLFbR]JFP)Q>L-26G:Z!6"p8Ve'p@G!jH`D-0Tp+gM2#I8<)dJDrXBC)XjI?OB;[tH<C;ZhYPUV8jY#$iM6K!&%%5_-aCRDFC!o6/;$E:a%$=nLrM')'b+^fe"3=p@3O?aLm?=4j=O>//:q/6?g99UbMi+2qGP75+J@ZJ'#rqNm$#FmUM-Q&aI0Aebc$,5B!-kA3*.O6[-#Y>^!JrkYbFihYl[YpmD9ubK)!uNtGD?I`2J%H2P0X0UFL//#?Y<,iS>//cc^/@L/T1lQ?9B18Hnj@%]f@I[?fN\0[@9ZBR>C7'kS+qE;G;K717`hCMX[qpkI^^B7R6]R5W8hj7FNu>9:r,5$66"Ho42N.q/881K*\"^X<l&b*"Mp-uZeU;P3TCD6i1hh]n-,eo'j=E"'>.iO5c-i/`0YFCiWq"J<94JjC>TfJb(U_LqVXU!$S"b2L+@D%;o(0O_:;8%\3;g\^7\CFj`""T5pcAXFBfk"$RE?;lV5Y:'UCVSMOD]p3/Z-87SkhAZ%+,M-4;tgA[=f5kibSaI_/&$K;b:'&7%5N*g,K?$3O(nC2%5/#H2/'5^\KGKU6YC$QR!Qk)AkhR6Bg=ASM?/VgJe__1Z3j*5PN-WSmdPY:%+#jYaF]GRRW[ou3j7<]AFB]%J-(iKD/A\>9r#)u.XaO_W?tY2f1?,)7e]KTBB\!_Qe^;EL8+hkK'7e"Oa%0aV`pn#_/pD;TH:@-`tq&$BfE_tC"FFiWXCc,Mco=6+a`9U%]53^sW*[@dU$&tV):go??#D,"lPd8"%*2f.TW&ui-M[5Ggr`n.LkqJ<@+pP:>SCO7U+:_$:obZasB1YA+$]Dbu799'4-$GAn4Wo5nS\TGeU[B,qO$?aT(_Mh4Mru)IDG!^&u,cYUGWpHdg"YIjR-hmqac+7LtDorY]p3iPI,Wh/R4s9[]Ng(RRbB<r__*0"O3^S2o-/Jq>*pb!:D1B(mG4Vk?[3B]G4%LV)Ra\S7mU]%@3)VZS=ltE0&D1a`<Ve]>kV'-hN_RXJ<KP8M1CX#Xgd9E!Z"C;+6DLuc+jera&"9Z*!$f>5cGaYQYT7bP;uU='U2=r8Fr]5h98+n:QPp4d(8"L?dT5uIk6gn!l`Hf>,h`@s:J:Qr*gqJ3HY#R-.i]V$:V_'c$+o_>pr"(8Ncp3N%r;(^VO*fj1ml85F8*k*SL[*t2aGr+=W:`mkB4U/H.ai^)#gb(,^<>5%qG*;;S[6DdM2\^.o\(W'2I^Kn4\U31A$!]oPjXJf$#[KC/,5(2He7;;.=/D/a).BaS7kG-Ai/DUrqD,,N2<>I4jSa^ha+,X=+aKnCO]&e0VX5\.XLY,mq/4050QCEgE=-`';^j4RJ0&Xt$G05fK<$$#*5jHE)[@ZG=l_9U^I2b7_4joA*^&85PObCb1=X_VMqI)j$@XY#p8?FMZE^Bt>f.46:KDPH$>JKA&.Ad(qbKh"XQhhN^[`+P+WE5T>kfW,0.d\q&1roQeKq1G.!gc.rXPMWW6`7W?8lgiFruI<ic$/Q%QKN))mue<Z`mg$&bDndCXR"?0:5As0.qVShit`8hO+aa(8hFaLnu1pb>NWEK5uJ`aK`Y%1CN"N*4aP;O.gjBP!DM,cQ9Knd.F<GZP_EUKuag/(`6&b+)#\L^qu&@GBZ-1dsrV6/QLLQe<$q1$g-/"Kst?:\Yu\d8S*F/\:]WF3iIR7gPfkO8R/a1no(MVGaelY8*omX*fI2B7J)H.;UX$FA[A.QE<;.W?1CCE6ZGV7VVq`dkH-AM-dn[at?gAHpP-,em\_NPGl8L<\K=n)^]P14i`P3Ql9SA$da97W;EJV#5?1rA/0eL>!$KDYbGZD-oUUAMJcsQYU!GT[<+1]L9JC3>>0MZC4Et7XtP?\N(NtOIbVUDGf'm#AYXn\T[LPfi7cLJ96+H:0Q#((#RU!VotS7^X*RV^&5Na`bt.`*&<?!?ZdT]d+Ji0>?Q;,<XS/9qqi#ebYZU/"tDHejX5FK+OPYjrBKZDpO)fsV;pHUK-tbaUeg&AD*MPmonto)f"?H?qn?k0I\d6KO#5\R4'@kOfJl3i&X\*+2s#KuCSdi>bNN=uBD"00>m%9Cqekt;=Y&<o7?.8GVRu#%=<g!kK=<ie?Voj1"R)F6f^@e-I6@#<f3>YT^8&i=`ZD[6*S\$W#\LE]&JVVf98]UtRCh4,a>Z"&pNBKM]&nLg`nfu.jL63>\82o-@CG&">CET?[OV1Oc!GO*FA`m&B6#,GbqTH9JX-/Q5U4>)8EKKjFIJ[\f7>,pYbUG)D(33TdHi2$l"L'7oHpn-fs]42d@/?*%/p?\nH_M~>endstream
 endobj
 24 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2519
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
 >>
-stream
-Gau0EgN)%.&q/A5o[B*]75G(M@br)3igI21Nie_OXnC6Z7(+?d+<UcZ*UVGWqc8?49W+s_Sr*AQ)/'XBh7u&,C,:Yg!p4u6%D_iq]KKoC@MhmlV-s_k9/mk$mKY78&S>Q'=7]kCaugS.Qt6"@:EW>#Bu3b%ZU%^5A]eHfbGZCL.=JKWB5mHN&>nqV:lpaT-t+!hGutb3c_,h?0#BSBg!cIE>M?]Aa>WK4GrWs@UkE^i_i(jjbC>P%5.QBZ3%j.Ckg*?k\A<kWmL>+>_tYTGgKQ%`Ot\KYr:r\2I"maUhY8q;+08fudVe@p:IA1F,ui.IILrf4PfEr\N$Uo_6-']8Ta:;!M]ei*hO_d'R#c)R&KGCk!N,u>>YD46)Rpa7E&@unrHe5#)4VKD-2FSBYo$Tj6"4r);d]nT3Z:9eiu3YrX=3!FNR`nZnK4j+k!C\o5qZRh\Uk\K1u&D>@)=MHTG=gL%Ib5>0Lmje])WmRT3ToC$Zt/T@:=,4#$$@r2uF\/n943ZHM<J(*I.aWc"?U2i9K`)\2tBZq_Op:G=LQrB0rYocI&VQ%ZO;kGOSHK2\4hI\+F[[XUF&/BH@#PC;EmM-X&O(:cU-en5h,YpEI`jj2J9fBP+3'p`h^';ltDlljYU$%i"*RmY:8SB[o-g:cWLKEG=BL=E1="5T@MUBSSnX:iS;=o4;dKU\Q?_]fWOKMrHuf51P]dC0pLg7"=<lRWILS.(DH(LT*0@GOQ`b2kH,u\t4Z%mLMHFciIBgaDJ.ODrRpbg)W<`Mk'og\ho:+nURgYSWl?83Ce%@Puo/6MMWKZ\Jo]*X7;eHRBq>r?]rKQN4Og^!k99N.[h_:?-F4G7qJCR%VOL?1$/*L>bCq?$g2WVCUjl36CUFpK_J_l<FGmJb)%@:VNNkIGM:D"@Q(.^f%p@%Xf/tLhnBiO1N&PkV(ru9#Kdrt]UH$o#,*O"enEs'kV'`.#)Tg\b#%>'\Y(00;>_<:f7XW!W0tJjeA-6Q`&_-C9pS<Aq5s6T=_HHGm]G:i#l3[<9Y*JAh&Ic?E%2jWBIb;CSkTSLlfaEd;uWGLE'dF1RqVbsiT:N-VQKE,E%0R_DiSCCrW>/]_E$_6F.m>USC"2Rm)cC]3KR4r+ue'-CTL<A20YRr1K`J%MNY?oNAoNhmWdrsO1+Olq2`'NT&h'N*`huCs7il%V2]PgLFl2cSO4p8=9b8#aXn=]&YLX,8>Lr?qa6DSF;CJ;/'s$n4M-]&Bu)1emL"S`RtdFUpg*O.TYq(u]"L6tM]\?P=9N8Z>BMsoU7K*UE&54A-[X_>1jaXMUR,OK$);TAjop\c@<`42.XuEt6mWH+.aM,k_&$oOJHTqG?LkU2M9\/GoHlc)%jHP1Y@oCo0n<J@d+YmWOl,eg.mCiT8XAV:cI"WA9RjLk+o\0J_^Nc(Kgb]Ai$7"d=$mnnHSR-8:kcBmi"R@fV1,e%Ff42Eg3j:-Z-bAF(NWGNC/^W8+#[BFi2&(tY:*Y>Z945EcH22=PZ"3_0[j!G>Ei7;/Z`0+kHp[kDX,i$?V!Wk3ep@:SV;b0g&SStXehKpQ#7?M4fb^FY2-iX9o:,Ge'oUjfq*r;b'lQ_@182!#/:S`/7kp(+cI)#'\!??oK&4DU4G-Q_O/;&7)#M&AcK.$XhS`'m2S`GU^GGA49S9(E2@?7)k(\h4\_pIZIsQkg%I&DlT@h_0P++o26q59Z/<=ShCE@0@k","#(=4=)Q,oImB](8H#'K,2b926pn1IAr0fugWjhV\I7k=#f?eY;gMAq+/V6QYp>#FY,5@WrZP'sBqo2&hI"*jW,peI>V9]D$AF$$o$eO9K!E@67i[(TBjdH>kU$GY">s@4l)>Vn!K8m+jdbt=E+i-3aSq?_>GMN+.A,p[g:HC+<ID"P5mU0QimLYtuojkWQ`mN1^Mq4qe:lEmj6Nm9]3a0!D=k\YM8E:$ZdAW!Hc,u&87r/=XS,$b0Q:7A\%)Oc3=^FEsOosD6V':BQV.]++l(;':a`jo27PCpV?*F0!dHJ1Mq[RZUUTVL./a1ArS$l/UA8P_!CllEefe&sQ9$3rSHM1U:XSWA"r@:0]pb%A3e,o`l4()lrp@N&qdJ"D=hSuD[YELtJ1VCO2Q+PJec27"&J]XZNR.i\XCnC?b]tmi%\Ii`TN5MQ@B`i%%[9-d_2VSai6&dhkW9[qTFS2gJBZ?d_D:$_@&+*m4[*@(4;L%o#A;!"^e-2cRQg](1]\pX0?n3iGj1.uYW#9^[Kf2m:T07/HHI:CM-r0Yi:3Q]l4?\g1f,nO-Bo?'Vpd@bP&["UE-1-(0p]Q!QZGB^D>b5Utje,ZJb"qdss80R5B@qu^[d+3#%pOn#\Bq@_(ORE3!.Np+le;U/.:;(AiWI>eeehcF0BPo#(lp0p*e[aDCB2GTI(erC\-ISLlB_O(c[5RWVrN$n`,Zbo9s?&]eqU>,=AO/0FYg^$[ObBAZ]n6Y'li,-`#D(0p'k090dM&%OQ7>_Hg\n"o22qW"G3iqXML%cIi?,\s-EfH;#~>endstream
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 11 0 R
+/F2 12 0 R
+/F3 13 0 R
+/F4 14 0 R
+/F5 15 0 R
+/F6 16 0 R
+/F7 17 0 R
+/F8 18 0 R
+/F9 19 0 R
+/F10 20 0 R
+/F11 21 0 R
+/F12 22 0 R
+/F13 23 0 R
+/F14 24 0 R
+>>
+/XObject <<
+>>
+>>
 endobj
 25 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2812
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20261210161034+05'30')
 >>
-stream
-Gb"/(D/\/g')q<+0cus?UPO6(%`JK`RV]TLg,/?fic%'qN&6jR8>JjUc?_GHh[cMhCq"TSoMXTWfR/K$;B.kV*'Q.u&obYj@fN>P^rm%S>S&#!9P-Nk-\0<C31gUC&)*W-#u+LL[Q=L],'OHU+%G;3#KInk4paL:""3W%J9]utDDHA;o1P7&_"CJ*-\2'pLM6%a4p`BgS2_im#UP.1m!(f]<c&#qR(4/lU`\Vec8]qE"=>E'?_:]?rTE7dfaUV<08:u+5%1JM)Cm!(&PPC)j9L<\9hspK:(TqCVP#H.,=H;l4q'Uc\fl(?9H?WS6]rjKZlFH73$]D4?47;eIdDdH&E!C'$`m(c6=;-"\aY+\CYR3<E-TXWh3Gp;V4%^>NN+V^!Ir`3+@r(4J9W(9@MWkd`&@[Va5Ff[KAi'51%;bBajQYX,'(]pRoDq3l-PuI?:8%BH8G]FeD2"mQj^GEJa,GdRQBr?gtb$d_=u>C)9a`[d^r3.F8-EeU+WA[EnT^i=>_MQUr\[:1mY*)XXI<*[X,Bi?o(c.=l=D#Zt--gQJbN!i3.cU-->o1Q1=bboiu%%&G^>LdQ0O'Vd/&Q<&\r&;R97WRVF"r7(ctYXd/b7^CQ(fI]'%-%Jq(["\5EG02O8<hN)'!<7_c/"QsI-L)L(FBMh_"nl*dgb#:E%K4t1R(8+!n"K)G#"1)c:79Lh\/4B.Yn6/IsShEK8X#3+VhmK9E*TQrq5rnj#JrH\9TWCP,Y[13)CeSqS<R&75l0o^!YhZ5Z2k"J\e"aUP'SYH&,qes>SesFq(Kq6I[kK?]cPY!e!=FrF%M,47cKbfY5k%uDA_TkC6D[<8)BLFiI?^$diF+t3^jB,')-(a9$m$NsV?In-h4hg)arq0k9Nd&V*ag<_p2S)sL(YO-ZT;qSrrA;u1KNF_4oEAmK#$ZV^#+%n[f>rL3$-ic#lHf(_LR_-!lsnh+.M3E7qcd/PRmu&it3pGf*:4To=ND=r*<3E]:j.[(g@s!%\+8mZ]l5E\m!g/ShkhG-!]?'%m?(NdG:eCP8"IiYnI]#gL]Sf*;9?'[qOMmLsam2b&38mi<:b$+'.9jJ;0_-HBM-":KC6j<obfS[+];a0T:0`1SuhA$%jpgI$i\R"m7bg:a/[I/gN%=?HBa^@!f'>_],aUEpMGdJF`rfbc'Q+W\=NBkZBO!0G>)k*7rf6ndI-"V`EI41$`q(%G'Lgg&!\r]+gd83W-bI!i9@P#q'\@oD8;':>kd,qJnHQEq\82&(^+?hf3Gu&4gMtRR@9cQL(X)f[Jd[]GcsoaZ'cf?"]n5C5iR,?G:to))hH\om<@"+]"p`c`#&%9S`A`o""aEQbs-RS*+hW7Gd[X3AaQdm^b-^+RPhESk&L$SlOdWWX=IfBI4'cWUZ$KE/hVJ?o'Lir!OVR#RO/";F)Un4t_srREeO!J$99rpcGUq2<n@c"h,fTPnl6;+RRWnVG;KWCsEB%7um@k<R>>B*NhaD5GM#$>t0R8aH`&K/Zu$1]A,AhZR+LQaZ$jF-"SF6B_-)>oODT(J'JGR+VS?b"45D<i^+2'%;R&L0h?uN%g+29UECoA,T[8e"J!CY(NtF?Dqgoo\RFt:ErB[T>Vb.cGB^R(KA?!lK'fhuK5mB:GjW%hrM0fme7:,J1Vkl:J8@F`qgRToTt`MD8hdsk>9<MVj6)IIM/@0F_F@iJ<&SHR+W6=X\*uc+kYdgI(Di1^9'npu$ZpS4o-&//0.pCiJS(`%\lhn.\iEF!FSK?^k"a.M:^XAga''J;#?XgElt79?\d_4q%gdGG$,#tq2c>+(s,X;IL8nR)`'05)0Yk]jR))1f:(2pF"k(`Vn$IofFR(GG+aB"bck<mNEfSY"8_b)sMr8<5pQC0b$dsLo>0,.S!f!p*9sM"I5uZ#D\Big`WWPqM9eqA>E3-IC7BtWuBisEY!J+#O<2>u]<j$V9Gr>D*T-e_%mRD7RY%_&9A;?ggUF03$MS8\Cf]tW9@(dcnq@5_nn*m*dK5@R8:%%nSZ(QZp^NABtm"cUp+$O2inGB_8g(n+7=O,GHBQVMV)Df%Ah\@rUe,LJ,h]<=ejDLmq4`\:d+Dd*b:PoB?Bc\0'q>nn_%slZO-g^ApbudT-PeZ_ge#<,3etEejPC%Un[)%8A@1r,>Pa6CtWM!-4bUJaAL.h+I9fJ*'NtUkuk3m$S;Ih2T7POX]@=E7Whk0,G4oLc$huqIgitdDqQDTV?kDYlcler!5m0(n#k@Iq4<ja'O`X3M1^VlEjQ"F_8D1.]39WD8P<ULBXgS2R6Lj:@^5"a#sGM?9rIt2lM#eR%eo>i^cDm5P5\#&LkSmB^+(!@?lp3g9ZY]hJr'6!iNoJZgNIh6R#bVi-KZS&Mo&:li?jr!i?%",med`36f'![qOQ?%Y3ag+8&i"`#rBIX^O9toWGrJC!B+gALR9YifV9>bBh$X[;H5eVi0aueZ21>FSo1Jq]JE9>ss#!*ZM-.:MsZ7ppR>lHTqNkX"iA8IC'dTtD)qsm"\p&8RX-aG=DT<gcqp2'W7]*11URCV[q72*jk_X4s>_VJS^DJH_uQ=@#cg0uZXM&44u`S:PfC+C:kD';T.W^*XT-:L7t7Sq?rb1<3O3K<:bBQ^F34T[+<]og.TeoKA\aPaeGkC^F\^k9'pg_Q?6JeuZan)<t_?I)3;3$NpUq:\H.3B"1t>(7i0F\<+mMD*QgdTY9AF'hT+Dm>edit3td%S_Xn5i+:[#I[LE2GCM]L,LNh[:P`LR5,OfW<S%kPte*KP.3c[e_6j]dO[%#bbQY<nQA/c6"-q$)CSr-WaYB=_#704~>endstream
 endobj
 26 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2706
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
 >>
-stream
-Gb!;f?#SIW(4Gq\\<$':UPSc>Uj5UsVUIuFc,<)&"UkeVMO)rBUe4N[rU1PujKCC@dd1M.Ud.iJMW?pUpQC<`7M%llaT&+FJG0^:5"C,IR*5OV5m!5Xpb3S5+*<f"8=caDg4KMC36WP%;k2kbJiHP8P^on@5nOh<MBF=a+qG@](DRe'e]0t;_!OAgc@[f?.3pmo15&S.5T43"PU'qs-=H3&DI#Z"4u!Q<1lMg0/7A89LT?@59Ko#-@2_QP>\`qk;%$I,<nb9?aZ#Ubk.KLf-Oo)YaY;Qnk`SmRZCN%d%DEA(?*^8s3l=O>$=!R:%)*5RKQA,E&0M[";$m>]h2c&RB=\We2o5$0":09j;odfM$SYC$BHr=E*ueNA_'M/tL)I=*dU"ZW#Wj&%hmLfp'4[Gb&$k2XmJ2%2Vb-E#:Q\lB)5,VDH;[b3<Q$Wp6jP3kJoD$N.a8AqLL6>WJ^Q(D*DU.E<Q-6]%\K.8f1L!CI0We=X]=%N#'S:"`[)49`QcZ(AgO@@/(pX+%cUYF5#1VX/d1U7Xp,M*a<F1',)B'Ki<\P<)9dOK"@\'/$pd]X.)c>mKju62G=n(r3phnGj!TeDnp<Hp#soMa+Gs$d\X[@IU[(m4^!?C8N$*'1cm@trh9^o#>8Ju`-qa]%h(%6Q##U6ZN07l/AP=skP042-M.Mt#X.>j\+lm+0f.S+ePCtQW0grt_?>V`.WQ&u#i&reY6f>;6ga^Q[FWeFBM7UE@2d?.*CmuJYgsF%XXsDeC4,6$<&U$p+Ao;Ninrd]H.@8hoo$H`#dZ/HtT'^SSS45L3]mc\k#WMsS%[@6u,]0o#dR*]rY7))"Ya^_M(a2L1Bfph<!,ZMM_c+AtVaS>"OtMlRbA"Iq<%SkZQA<T!h#Ne1.h+;2(IUO18L9Y\#.3:.%s?b69/juuA').:B$O#Y4T.$iZcu$i%m?VP0,^:C]qfWEaM.ob^-1K6nk$FFVJ-Y=A',\_g@q(bYI7m&NVeLQU0U,%D%(-aCIjYK+i_-K(iKg2h_h(>1IMOeBlbnC*]b,:3cLbM'Eppgpl5#SH]eV:BE(.\5m4ZgejEZue]07U8[_:GJb^Ot1OdY>HJn"HI>hf&`q'2U34!QQM"LT#,7de5E[O^B5-,nKNga=-LuKOC@<@Uj0\k<qhh/6uY8perHlq4M@<g'$qdZr7pt(:/1d*IJ--%<E[\Y7Rk!<%r4P=`?EDcm-pM,\_*($$W0V"l]ALh?"2:*2;5rMbb^T5jfc+%/sA_gJ[#EXh&@*X!S[j/EMr]1<QYFsH_`\`mDNI](_1on-,nq/jU\C5!c_FAop:)jIsMrt+g\s@sQ9#AQiksM:-"\WsVX9YsP<%Cb!4!@9L\:s1Of#fa#7mMpF<qB=jh'aM8&NbF8G[TblXlMu!RJ-smbShXb9!X$P,6DUG,WJ?7^jF>Ic&<K$Jr<+Hq$>!'d$o4;cFB*4K+Z7p`rh4g;ZO@FiW2H>Uh*O6l'!YYOZu@%9-os>[FcfApTOQZpS)-ipIqR7"Oo!W'r9%j<l1#`48=PbC0k+c>SCu,\aT49GZr[aWaj[#c\Nn8"YQp/fqu`WSQIkq)+)Z6c?1^`H\l.a>nYd#.N0tJKW7"cRVAD[7tq=>/M"<6cFC)P5CVRT!^@3OEDnqf@XK$%dApD?^-go2Uim<&Z>G8a>>j'X<fcu<J#3DE]M:HH>Vt4qMQHrR-kTsi[(?Am3<;L5be<Aga,*u(N^5'kY1q:1>'-(N,K%j7.[Of2^j`eIJQX5rKou^Zh=g:p]2'oKL5k<3p]Kr+::.\cB>H7f-OC7bPihM0'08^):iuEo&4&lem#:tZM4c'F<(k532q0a4UA0fP3(S34pkKS\&to:q0ttj"qY$Q%hRj>k"1,0!mIBTbgc`(>BfBS4F)OM+hR.JfCCY?;IjnDcLt?jcFBpP@7@sr)cC#FubGdKc89,1pMZ9CGNmI59#GdTTi4J:neBPDZoGD1Naf1GS=]S9pFUfK"<N2XW5IDM79r+bF];p7)+0mSJ5%KFfD;@(M`O->&6+!aa7L<D02@&,!r&mlN4F;oR>+bG8Sn6%DTB*0R=2JfM`GA-\qeo3(1c[D.l1f$ULp%Ys"dg)e??Pp<K[F"sk[$:D"K&WEHWLE[Wq:E2[?%73Iuu/2Zo>k^oIVU90nrhPr0.qCYFU>_#OlJk01a%lhnjGjU?F1J6Ihf2P0!s;Ycr@8@!^Gg_OZS8r#!97M@)8hK\eE=[[[pc^K*ahh'6R`f:"aI%t7L9f8or!fhd1Sq6RVL&\<DUFG&1.ST@r:l"H"=gQ/ca,[hoO?SMkZKP6<]YC/"H$R/4r/,)VEf>)%Cf[ZPN\53p,S!WtbaMQP)_nX=aRWQWb80@J/<p)g*[V_@J[I,PX?,IDP]OhuX=qeSqOFf<9r=n&a8Z'NhjsAcd1Zjs=lLi$gJPP'TN:Rdd4rEf?P$38]Fh9*5[%r71D=)RHrZ:GUVqtNEq<Q(JVueu2Kq^LHb!(pGRh/tN<AW[XXmChl]2-d^-UPUZ<O8sFG.CL#dka=;Q!!Q'KNMF[l[b23!=<qIJi<b-9BNr%E5CXql&T83hnh.>e9+$9)>X=-"/HB=hr_Y)o=uf<^.9]Pol4jcU;s\&)0JY\fn&"i_tTWtZF>Y\'$aWIQ(7BeHT0YBP.JB^,ZXX_#aDt)LaBM]ke-7H7:*jC5lD7!>#"H5YPmG_%/pWu^u=S~>endstream
-endobj
-27 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2737
->>
-stream
-Gb"/(>Ar7W&q9SYR)b_LQk:d)P2=oiBq(j]l&"3t$PZaj&oFt?8=--9c$@t!^*"`FE_dC[C%l%eD:+8)_r3Njc?s.V6kBA/IhsuXM`I<@_LMs:Q[gNZ0Rj<Do?"I5.nNUt7="bnU,Zd_"t35K`aV2Q7Uo-.X<o>C3Q2+t*p$NmrP(=)(p74A&;@`Q!g]N.`X,IrdM0"jC.LmQ#c2eG>m3%!G68G$CLW%(,`6Z1f5U<CiqhIqk*P6epe43c+,p1C$4#0lUQ,-[k$MNq]1:V^P=..".:\-f54FhfXLI38ag]B08P5JSe!-SsdN"-j5`S^qb.gY),&fKWn90BrMK-c=OVl-<O&Zu-'hm+BBo30C%&2\ST+B\SZtFm0W`f#NNIZ<[cX%4!EQE"^1O+Kr">@_`W)BQ\$@C_-_jb/.TPj@lDo9]r1#HGp.#uAVCjf$dno#1p=iNu>#idlj#p:5b?]XuBKC;D$rHbN7XMo2Yn*2OIp&MeUs#-q9,`XXQ8_uEe`>KKnbMOZq:Dlk]TUaqnja_B42;,+SUPBU*(f&0dlm?i(DTn\[(I.9IE#"*rKKY2>1`$3rdp.:pH2%8_"cTDsLJqB(jX]lj_8a31`$Fd8IhKanXWH%@1hf^+ci2L3[-cUt][2%5Hk^nP>0BD)_N!LAP](N$#g,VEGO"AF#l&WN9>bObVp3hE`Wp5/7l)`>4bBV:E#bTIrT,,&@/SD-;QX?+%9sG@T)ad1>fE-NB1H?PqDU.G&],cs3q\ipEO_9Wb:EB)G>]sdI+%A+$I/a^T77d]8P*\DK\9%7m1#!sm2"McMBWao+RR[N.p3+-(:Yj1)6U%LT82?e>n'li6C)),9YkjeDD4](.(W1PZHrq.\M2go&*C7L/\&CRG$8Re'[Fh*bjGMnLlUS>=9#!-$cAMnpYcqp;(d+`'uY,AMM#C/IJ`C7_j;T-9%1E;IJ<;^r;>j"g.i2"I,1l>^?MU*)"OGs08d&1PTMI!pUd5s01\Y^88)@lcqY,o3"kto5MU[r3Ms=.LPO6)f]+;8C/X!Oh1qQVcd.A9Gf"pc#_+:@7AVrN;!uBDG^KMNE/\GW;oU#.E(D'SVXu='7qUraWQ4&K,L:h1H=ZB_W(3b8,k]gEs4,U$Ze[IPQ#7:[VgO]%G]XSbeR*-(<J&]2$A5AF*D7p,XY<-6!@PLYm-ZgL(.N2]`moO[^DVn?)$AQkcQ%/7!-c2?C,H8Fh@3i4AT]A#=kGGQZ<qZ?;2jKh7%O0E-S+HLVb:a*KCdc4S@n5llE_PIZX]0QXZR))V`o%nJPX]#ONNEFBkYtmg90L%EVET(1QUs^4_rQF5=U5B_P>V`dgl9g??,9as%=U']#>N=VoM"oMY4_6WSI$&(hIsaTQKI;q(84m,)7tAhetp[_/D>]835o0/0'hZ@fj.fa+:SW1"+qC2^.Nro6WeQQ;Tk@4Zh6K7sW&?U.:5,de$X^g]7"kN$j/C88JZ7ku&KqP6jZ;+"bW1s1L#gqI6&uP9$Cq#o5[)U'!g^HdFuCU[pj9R:f%<kY?,J7e[=:l?5F'pVo<[l\jDe07-mR(XYBUIY@Uu:Jpg<7K\mgPn-acQph9.=Zl=+(FKXQXo,s(iYdrmBE'>d4>DG/Xbplj*AJMeRN^D>qA6nj`WRMU@Q"p'P*&Lgr+.=;)V;6DVdBZ.hZ8VpSG45^ocMDS"V-6h2b'm&ZLV%d6;^<#$XQPe=:-9P+f;o8.j[fte$W#E#pC)8Jlch!>k.+9ahkolibk_i%?%?i*!kZ%&_0$`$[`cRaD[,ASrg<F;X73t"\YVU'<6`=LZ\pqSVOS68luY6dU2:XFMY(-TbaJ[#.?3P.0$GLl'3gX::`<!$nkis=)oak]<?m;1b$.b4g)p0'IOi.XB,<48<fdUc@fNjh,(ql<)*N#/(LX4Vne3W==Y1f_h$$p(BTTIO$@-h."MN[,c*4*i9+m\%sTO<XfO>6#n(W&J8[?2//j\KQd>rIR@'_qp>.i-#JTUH%6l]621"SI/4.+<C3=h61lNUs-W(X5GWsZT`M^AUVpKEP:M*7.j[qhFRluJkp0I.Vna//<).&$[1q3n=Bu'HR?NH\GLT.Vk\eW#s#[X(=eitmDHUc[hA\j?+,t&&;Kn/g\p.eSP'%VZj*0ig[B>"^;O=#jj,Y_AH:InHO\)DEf$/?OXi786N_gP+TPuQ`W<^qGN3Y)9ehp$c7',$EEY-d23I<I>lF+&'%I!0oAQbG4T#T^,,_tbC\n'X^iPi=$<YICeOPs8f]m2#B:.;Xt:a3HS=NZ2juZK>c.oNf<UK)H"?b+D8'NJ5!PX995@=_XF'Y.=j8Dq<^d^V$FJEsK@X%^W.DDR4I$I*tEnD<f\B7?sOQ"1qi@-f*?T\**9#UR1s.#,PTm-m`4LD5BB>UFAJhA][ct`@UK=?M\Gm),>3?.J_`d];MWe"EF;qj^h<XZJXsQ/Hook_a=UmX0RJ=Te&fUiko&F2;2*Zn5"#^jQ^dbk2Ufu5-,8:gM'>X6s+6qjRVjS?D(H[7r,fk3alDs8Dgknd]e<m-m<-1imYjd/leBAhkQe?`o&Z0/qe:/^"=(;/u<9B8D[N0f2X+t]aZY_Bp,mPp\Iq?$XnQRK^G($;hi^_g-t">"[_2OZ&$@agY<kRe'H;X;M$+HH2dbnIjCDbV0fOSKHEfjl!LD#6:7-DRX#4Wlip3cd]Ktd<9X1[pA\,>MU/k:rm0?e8huA\8lN/cff@at4IH$O8l)ZR~>endstream
 endobj
 xref
-0 28
+0 27
 0000000000 65535 f 
-0000000061 00000 n 
-0000000156 00000 n 
-0000000263 00000 n 
-0000000375 00000 n 
-0000000490 00000 n 
-0000000695 00000 n 
-0000000814 00000 n 
-0000001019 00000 n 
-0000001124 00000 n 
-0000001207 00000 n 
-0000001285 00000 n 
-0000001491 00000 n 
-0000001697 00000 n 
-0000001903 00000 n 
-0000002109 00000 n 
-0000002315 00000 n 
-0000002521 00000 n 
-0000002591 00000 n 
-0000002883 00000 n 
-0000002991 00000 n 
-0000004193 00000 n 
-0000007216 00000 n 
-0000009717 00000 n 
-0000012495 00000 n 
-0000015106 00000 n 
-0000018010 00000 n 
-0000020808 00000 n 
+0000024831 00000 n 
+0000026671 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000003221 00000 n 
+0000003358 00000 n 
+0000013748 00000 n 
+0000013885 00000 n 
+0000023345 00000 n 
+0000023483 00000 n 
+0000024906 00000 n 
+0000025032 00000 n 
+0000025163 00000 n 
+0000025297 00000 n 
+0000025435 00000 n 
+0000025559 00000 n 
+0000025688 00000 n 
+0000025820 00000 n 
+0000025956 00000 n 
+0000026084 00000 n 
+0000026211 00000 n 
+0000026340 00000 n 
+0000026473 00000 n 
+0000026575 00000 n 
+0000026924 00000 n 
+0000027010 00000 n 
 trailer
 <<
-/ID 
-[<d50cbf0dda36a905fa9535a946d048bf><d50cbf0dda36a905fa9535a946d048bf>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 18 0 R
-/Root 17 0 R
-/Size 28
+/Size 27
+/Root 26 0 R
+/Info 25 0 R
+/ID [ <4427315AB1C53493F429EA73338C04B2> <4427315AB1C53493F429EA73338C04B2> ]
 >>
 startxref
-23637
+27114
 %%EOF

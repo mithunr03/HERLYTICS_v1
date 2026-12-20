@@ -81,26 +81,29 @@ import { StorageModule } from './storage/storage.module';
     }),
     ThrottlerModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        throttlers: [
-          {
-            name: 'default',
-            ttl: 60_000,
-            limit: 60,
-          },
-          {
-            name: 'auth',
-            ttl: 900_000,
-            limit: 10,
-          },
-          {
-            name: 'assessment',
-            ttl: 3_600_000,
-            limit: 5,
-          },
-        ],
-        storage: new RedisThrottlerStorage(config.get<string>('REDIS_URL')),
-      }),
+      useFactory: (config: ConfigService) => {
+        const isProd = config.get<string>('NODE_ENV') === 'production';
+        return {
+          throttlers: [
+            {
+              name: 'default',
+              ttl: 60_000,
+              limit: isProd ? 60 : 300,
+            },
+            {
+              name: 'auth',
+              ttl: 900_000,
+              limit: isProd ? 10 : 60,
+            },
+            {
+              name: 'assessment',
+              ttl: 3_600_000,
+              limit: isProd ? 5 : 30,
+            },
+          ],
+          storage: new RedisThrottlerStorage(config.get<string>('REDIS_URL')),
+        };
+      },
     }),
     PrismaModule,
     PhiEncryptionModule,

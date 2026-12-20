@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AppScreen, UserProfile } from '../types';
 import { BrandLogo } from './BrandLogo';
-import { DOMAIN_STYLES, getScreenDomain } from '../utils/domainTheme';
+import { UserAvatar } from './UserAvatar';
 import {
   Home,
   ClipboardCheck,
@@ -11,7 +11,6 @@ import {
   ChefHat,
   Search,
   BookOpen,
-  User,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -30,8 +29,8 @@ interface NavGroup {
   items: {
     id: AppScreen;
     label: string;
-    icon: React.ComponentType<{ className?: string }>;
-    badge?: string;
+    icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+    pending?: boolean;
   }[];
 }
 
@@ -56,10 +55,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           id: 'assessment',
           label: 'Wellness Assessment',
           icon: ClipboardCheck,
-          badge: userProfile.hasCompletedAssessment ? undefined : 'Pending',
+          pending: !userProfile.hasCompletedAssessment,
         },
         { id: 'cycle', label: 'Cycle Tracker', icon: Calendar },
-        { id: 'lifestyle', label: 'Insights & Vitality', icon: Activity },
+        { id: 'lifestyle', label: 'Insights', icon: Activity },
       ],
     },
     {
@@ -74,96 +73,92 @@ export const Sidebar: React.FC<SidebarProps> = ({
       title: 'Learn',
       items: [{ id: 'education', label: 'Education Hub', icon: BookOpen }],
     },
-    {
-      title: 'Account',
-      items: [{ id: 'profile', label: 'Profile & Settings', icon: User }],
-    },
   ];
+
+  const displayName = userProfile.name?.trim() || 'Account';
+  const isProfileActive = currentScreen === 'profile';
 
   return (
     <aside
       aria-label="Main Navigation Sidebar"
-      className={`hidden lg:flex flex-col bg-white border-r border-[#E9E1E3] transition-all duration-200 shrink-0 sticky top-0 h-screen select-none z-30 ${
-        isCollapsed ? 'w-[72px]' : 'w-60'
-      }`}
+      className={`hidden lg:flex flex-col bg-[var(--surface)] border-r border-[var(--border)] transition-[width] duration-150 shrink-0 sticky top-0 h-screen select-none z-30 ${isCollapsed ? 'w-[72px]' : 'w-60'
+        }`}
     >
-      {/* Top Sidebar Header with Brand Logo */}
-      <div className="h-16 flex items-center justify-between px-4 border-b border-[#E9E1E3] shrink-0">
-        <button
-          onClick={() => setScreen('dashboard')}
-          className="flex items-center text-left overflow-hidden cursor-pointer rounded-lg"
-          title="HerLytics Dashboard"
-        >
-          {isCollapsed ? (
-            <div className="mx-auto">
-              <BrandLogo variant="mark" size="sm" />
-            </div>
-          ) : (
+      {/* Top Sidebar Header matching 56px slim bar */}
+      <div
+        className={`h-14 flex items-center border-b border-[var(--border)] shrink-0 ${isCollapsed ? 'justify-center px-2' : 'justify-between px-4'
+          }`}
+      >
+        {!isCollapsed && (
+          <button
+            type="button"
+            onClick={() => setScreen('dashboard')}
+            className="flex items-center text-left overflow-hidden cursor-pointer rounded-[8px]"
+            title="HerLytics Dashboard"
+          >
             <BrandLogo variant="horizontal" size="sm" showTagline={false} />
-          )}
-        </button>
+          </button>
+        )}
 
         <button
           type="button"
           onClick={toggleCollapse}
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="p-1.5 rounded-lg text-[#6E6269] hover:text-[#292329] hover:bg-[#FAF8F6] border border-[#E9E1E3] transition-colors cursor-pointer"
           title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          className="p-1.5 rounded-[8px] text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg)] transition-colors duration-150 cursor-pointer"
         >
           {isCollapsed ? (
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-[18px] h-[18px]" strokeWidth={1.5} />
           ) : (
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-[18px] h-[18px]" strokeWidth={1.5} />
           )}
         </button>
       </div>
 
       {/* Grouped Navigation Links */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
+      <nav className="flex-1 overflow-y-auto px-3 py-6 space-y-6">
         {navigationGroups.map((group) => (
-          <div key={group.title} className="space-y-1">
+          <div key={group.title} className="space-y-2">
             {!isCollapsed && (
-              <h4 className="px-3 text-[11px] uppercase font-semibold tracking-wider text-[#6E6269]">
+              <h4 className="px-3 text-[11px] uppercase font-medium tracking-[0.08em] text-[var(--text-muted)]">
                 {group.title}
               </h4>
             )}
-            <div className="space-y-0.5">
+            <div className="space-y-1">
               {group.items.map((item) => {
                 const Icon = item.icon;
                 const isActive =
                   currentScreen === item.id ||
                   (item.id === 'assessment' && currentScreen === 'risk_result');
-                const domainStyle = DOMAIN_STYLES[getScreenDomain(item.id)];
 
                 return (
                   <button
                     key={item.id}
+                    type="button"
                     onClick={() => setScreen(item.id)}
                     title={isCollapsed ? item.label : undefined}
-                    className={`w-full flex items-center rounded-lg transition-colors duration-150 cursor-pointer ${
-                      isCollapsed
-                        ? 'justify-center p-2.5'
-                        : 'justify-between px-3 py-2 text-[13px] font-medium'
-                    } ${
-                      isActive
-                        ? `${domainStyle.softBg} ${domainStyle.text} font-semibold`
-                        : 'text-[#635B60] hover:bg-[#FAF8F6] hover:text-[#262124]'
-                    }`}
+                    className={`w-full flex items-center transition-colors duration-150 cursor-pointer ${isCollapsed
+                      ? 'justify-center py-2.5 px-2 rounded-[8px]'
+                      : 'justify-between px-3 py-2 text-[14px] rounded-r-[8px]'
+                      } ${isActive
+                        ? 'border-l-2 border-[var(--primary)] bg-[var(--tint)]/45 text-[var(--primary)] font-medium'
+                        : 'border-l-2 border-transparent text-[var(--text-muted)] font-normal hover:bg-[var(--bg)] hover:text-[var(--text)]'
+                      }`}
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex items-center gap-3 min-w-0">
                       <Icon
-                        className={`w-4 h-4 shrink-0 ${
-                          isActive ? domainStyle.iconText : domainStyle.mutedIconText
-                        }`}
+                        strokeWidth={1.5}
+                        className={`w-[18px] h-[18px] shrink-0 ${isActive ? 'text-[var(--primary)]' : 'text-[var(--text-muted)]'
+                          }`}
                       />
                       {!isCollapsed && (
                         <span className="truncate">{item.label}</span>
                       )}
                     </div>
 
-                    {!isCollapsed && item.badge && (
-                      <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border ${domainStyle.softBg} ${domainStyle.text} ${domainStyle.border}`}>
-                        {item.badge}
+                    {!isCollapsed && item.pending && (
+                      <span className="text-[11px] text-[var(--text-muted)] shrink-0">
+                        Pending
                       </span>
                     )}
                   </button>
@@ -173,6 +168,41 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         ))}
       </nav>
+
+      {/* Bottom Profile & Settings Row */}
+      <div className="border-t border-[var(--border)] p-3 shrink-0">
+        <button
+          type="button"
+          onClick={() => setScreen('profile')}
+          title={isCollapsed ? 'Profile & Settings' : undefined}
+          className={`w-full flex items-center rounded-[8px] transition-colors duration-150 cursor-pointer ${isCollapsed ? 'justify-center p-2' : 'gap-3 px-2.5 py-2 text-left'
+            } ${isProfileActive
+              ? 'border-l-2 border-[var(--primary)] bg-[var(--tint)]/45 rounded-l-none'
+              : 'border-l-2 border-transparent hover:bg-[var(--bg)]'
+            }`}
+        >
+          <UserAvatar
+            name={userProfile.name}
+            avatarUrl={userProfile.avatarUrl}
+            size="sm"
+          />
+          {!isCollapsed && (
+            <div className="min-w-0 flex-1">
+              <div
+                className={`text-[13px] truncate ${isProfileActive
+                  ? 'font-medium text-[var(--primary)]'
+                  : 'font-medium text-[var(--text)]'
+                  }`}
+              >
+                {displayName}
+              </div>
+              <div className="text-[12px] text-[var(--text-muted)] truncate">
+                Profile &amp; Settings
+              </div>
+            </div>
+          )}
+        </button>
+      </div>
     </aside>
   );
 };

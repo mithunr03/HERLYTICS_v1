@@ -76,12 +76,48 @@ describe('CycleService', () => {
 
   it('falls back to profile baseline when no cycles are logged', async () => {
     prismaMock.cycleLog.findMany.mockResolvedValue([]);
-    prismaMock.userProfile.findUnique.mockResolvedValue({ cycleLength: 31 });
+    prismaMock.userProfile.findUnique.mockResolvedValue({
+      cycleLength: 31,
+      periodDuration: 4,
+    });
 
     const predictions = await service.getPredictions('user-1');
     expect(predictions.confidence).toBe('baseline_estimate');
     expect(predictions.averageCycleLength).toBe(31);
+    expect(predictions.averagePeriodDuration).toBe(4);
+    expect(predictions.periodDurationSource).toBe('baseline_estimate');
     expect(predictions.loggedCyclesCount).toBe(0);
     expect(predictions.predictedNextPeriodStart).toBeNull();
+  });
+
+  it('prevents duplicate period logs on the same periodStart date', async () => {
+    prismaMock.cycleLog.findFirst.mockResolvedValue({ id: 'existing-log' });
+
+    await expect(
+      service.createLog(
+        'user-1',
+        { periodStart: '2026-12-20', flowIntensity: 'moderate' },
+        {},
+      ),
+    ).rejects.toThrow(BadRequestException);
+  });
+
+  it('uses logged periodEnd to compute activePeriodDuration instead of hardcoding 5 days', async () => {
+    prismaMock.cycleLog.findMany.mockResolvedValue([
+      {
+        id: '1',
+        periodStart: new Date('2026-12-20T00:00:00.000Z'),
+        periodEnd: new Date('2026-12-26T00:00:00.000Z'),
+        cycleLength: null,
+      },
+    ]);
+    prismaMock.userProfile.findUnique.mockResolvedValue({
+      cycleLength: 29,
+      periodDuration: 5,
+    });
+
+    const predictions = await service.getPredictions('user-1');
+    expect(predictions.activePeriodDuration).toBe(7);
+    expect(predictions.periodDurationSource).toBe('logged');
   });
 });

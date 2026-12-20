@@ -1,85 +1,108 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-editorial: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Core Neutral & Brand Tokens */
-  --color-canvas: #FAF8F6;
+  /* Calm Lavender Theme Tokens (Preserved) */
+  --color-canvas: #FAF8F5;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #F4F1EE;
-  --color-border: #E8E2DE;
-  --color-border-subtle: #EFEAE6;
+  --color-surface-subtle: #F5F0FA;
+  --color-border: #E4DCEB;
+  --color-border-strong: #C8B8D8;
 
-  --color-ink: #262124;
-  --color-ink-secondary: #635B60;
-  --color-ink-muted: #847B80;
+  --color-ink: #30243D;
+  --color-ink-secondary: #675A72;
+  --color-ink-muted: #756A7E;
 
-  --color-berry: #7A3E52;
-  --color-berry-deep: #612F40;
-  --color-blush: #F7EEF1;
-
-  /* Domain-Specific Tokens */
-  --color-wellness: #2E6F5E;
-  --color-wellness-soft: #EEF5F2;
-  --color-wellness-border: #CFE0D8;
-
-  --color-caution: #B45309;
-  --color-caution-soft: #FEF5EA;
-  --color-caution-border: #F5D9B8;
-
-  --color-alert: #A63A3A;
-  --color-alert-soft: #FDF1F1;
-  --color-alert-border: #EED2D2;
-
-  --color-hydration: #2B6CB0;
-  --color-hydration-soft: #EDF5FC;
-  --color-hydration-border: #CBE0F5;
-
-  --color-cycle: #B84A6A;
-  --color-cycle-soft: #FDF0F4;
-  --color-cycle-border: #F2D5DF;
-  --color-cycle-lavender: #6F5B9E;
-  --color-cycle-lavender-soft: #F3F0FA;
-
-  --color-nutrition: #B4691E;
-  --color-nutrition-soft: #FDF4EA;
-  --color-nutrition-border: #F3DEC5;
-
-  --color-education: #5E4B8B;
-  --color-education-soft: #F3F0FA;
-  --color-education-border: #DED7F0;
-
-  --color-account: #5E5459;
-  --color-account-soft: #F4F1F2;
-  --color-account-border: #E3DDE0;
+  --color-brand: #7654B5;
+  --color-brand-hover: #65449F;
+  --color-brand-active: #56388A;
+  --color-brand-soft: #EDE4FA;
 }
 
 @layer base {
   :root {
-    --bg-canvas: #FAF8F6;
-    --bg-surface: #FFFFFF;
-    --bg-subtle: #F4F1EE;
-    --border-default: #E8E2DE;
-    --text-primary: #262124;
-    --text-secondary: #635B60;
-    --brand-berry: #7A3E52;
-    --brand-berry-deep: #612F40;
-    --brand-blush: #F7EEF1;
+    --font-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    /* Calm Lavender Palette */
+    --brand-primary: #7654B5;
+    --brand-primary-hover: #65449F;
+    --brand-primary-active: #56388A;
+
+    --background: #FAF8F5;
+    --surface: #FFFFFF;
+    --surface-secondary: #F5F0FA;
+
+    --text-primary: #30243D;
+    --text-secondary: #675A72;
+
+    --border: #E4DCEB;
+    --soft-lavender: #D8BBFF;
+    --blush-pink: #FFCBF2;
+    --periwinkle: #D0D1FF;
+    --pale-sky: #C8E7FF;
+    --icy-aqua: #C0FDFF;
+
+    /* Semantic aliases */
+    --bg: var(--background);
+    --text: var(--text-primary);
+    --text-muted: var(--text-secondary);
+    --primary: var(--brand-primary);
+    --primary-hover: var(--brand-primary-hover);
+    --tint: #EDE4FA;
+
+    /* Spacing Scale */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+
+    /* Icon Sizes */
+    --icon-small: 14px;
+    --icon-standard: 18px;
+    --icon-navigation: 20px;
+
+    /* Corner Radii */
+    --radius-small: 6px;
+    --radius-control: 8px;
+    --radius-card: 12px;
+    --radius-modal: 16px;
   }
 
   body {
-    font-family: var(--font-sans);
-    background-color: var(--bg-canvas);
+    font-family: var(--font-primary);
+    font-size: 14px;
+    line-height: 1.55;
+    background-color: var(--background);
     color: var(--text-primary);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  input,
+  select,
+  textarea {
+    border-radius: var(--radius-control);
+  }
+
   ::selection {
-    background-color: #F7E9EE;
-    color: #6F2D45;
+    background-color: #EDE4FA;
+    color: #503080;
   }
 
   button:focus-visible,
@@ -87,54 +110,85 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #8B3A56;
+    outline: 2px solid var(--brand-primary);
     outline-offset: 2px;
   }
+}
+
+.font-editorial {
+  font-family: var(--font-primary);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+.hl-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.hl-input {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: border-color 150ms ease;
+}
+
+.hl-input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+}
+
 .type-page-title {
-  font-family: var(--font-sans);
-  font-size: 1.5rem;
-  line-height: 1.25;
+  font-family: var(--font-primary);
+  font-size: 1.75rem;
+  line-height: 1.2;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
 }
 
 @media (min-width: 640px) {
   .type-page-title {
-    font-size: 1.875rem;
+    font-size: 2rem;
   }
 }
 
 .type-section-title {
-  font-family: var(--font-sans);
-  font-size: 1.125rem;
-  line-height: 1.35;
+  font-family: var(--font-primary);
+  font-size: 1.25rem;
+  line-height: 1.3;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
+.type-card-title {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
 .type-body {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-family: var(--font-primary);
+  font-size: 0.9375rem;
   line-height: 1.6;
+  font-weight: 400;
   color: var(--text-secondary);
 }
 
 .type-label {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
   line-height: 1.4;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
 /* Custom Scrollbar */
@@ -144,14 +198,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF8F6;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D9CDD1;
+  background: #C8B8D8;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B98A9A;
+  background: var(--brand-primary);
 }

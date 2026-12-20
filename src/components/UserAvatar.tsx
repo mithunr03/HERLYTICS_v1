@@ -41,7 +41,7 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
         src={avatarUrl}
         alt={name ? `${name} profile photo` : 'User profile photo'}
         onError={() => setImgError(true)}
-        className={`rounded-lg object-cover border border-[#E9E1E3] shrink-0 ${sizeClasses[size]} ${className}`}
+        className={`rounded-lg object-cover border border-[#E4DCEB] shrink-0 ${sizeClasses[size]} ${className}`}
       />
     );
   }
@@ -49,7 +49,7 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
   return (
     <div
       aria-label={name ? `${name} avatar` : 'User avatar'}
-      className={`rounded-lg bg-[#F7E9EE] text-[#6F2D45] border border-[#E9E1E3] font-semibold flex items-center justify-center shrink-0 select-none ${sizeClasses[size]} ${className}`}
+      className={`rounded-lg bg-[#EDE4FA] text-[#65449F] border border-[#E4DCEB] font-semibold flex items-center justify-center shrink-0 select-none ${sizeClasses[size]} ${className}`}
     >
       {initials || <User className={size === 'lg' ? 'w-7 h-7' : 'w-4 h-4'} />}
     </div>

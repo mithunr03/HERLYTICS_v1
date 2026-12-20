@@ -1,8 +1,8 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { AppScreen, UserProfile } from '../types';
 import { BrandLogo } from './BrandLogo';
 import { profileApi } from '../lib/api';
-import { ArrowRight, ArrowLeft, Check, Sparkles, Heart, Moon, Shield } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check } from 'lucide-react';
 
 interface OnboardingFlowProps {
   userProfile: UserProfile;
@@ -66,55 +66,54 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ userProfile, set
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-6 bg-[#FAF8F6]">
-      <div className="w-full max-w-2xl bg-white rounded-3xl border border-[#E9E1E3] shadow-xl p-8 sm:p-12 space-y-8">
-        
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-6 bg-[#FAF8F5]">
+      <div className="w-full max-w-2xl bg-white rounded-[12px] border border-[#E4DCEB] p-6 sm:p-8 space-y-6">
+
         {/* Progress Bar & Header */}
-        <div className="space-y-4">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#6E6269]">
-            <span className="uppercase tracking-wider">Onboarding</span>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between text-xs font-medium text-[#675A72]">
+            <span>Onboarding</span>
             <span>Step {step} of {totalSteps}</span>
           </div>
 
-          <div className="w-full h-2 rounded-full bg-[#FAF8F6] overflow-hidden">
+          <div className="w-full h-1.5 rounded-full bg-[#F5F0FA] overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-[#F4D0D5] to-[#8B3A56] transition-all duration-500"
+              className="h-full bg-[#7654B5] transition-all duration-300"
               style={{ width: `${(step / totalSteps) * 100}%` }}
             />
           </div>
 
-          <div className="p-3 rounded-2xl bg-[#FAF8F6] border border-[#E9E1E3] text-xs text-[#6E6269] flex items-center gap-2">
-            <Shield className="w-4 h-4 text-[#8B3A56] shrink-0" />
-            <span>This helps us personalize your wellness insights safely and gently.</span>
-          </div>
+          <p className="text-xs text-[#675A72]">
+            This helps us personalize your wellness insights safely and privately.
+          </p>
         </div>
 
         {/* STEP 1: Let's get to know you */}
         {step === 1 && (
-          <div className="space-y-6 animate-in fade-in">
-            <div className="space-y-2">
-              <h2 className="text-3xl font-bold text-[#292329]">
+          <div className="space-y-5">
+            <div className="space-y-1.5">
+              <h2 className="text-2xl font-semibold text-[#30243D]">
                 Let's get to know you
               </h2>
-              <p className="text-sm text-[#6E6269]">
+              <p className="text-sm text-[#675A72]">
                 How old are you, {userProfile.name.split(' ')[0]}?
               </p>
             </div>
 
-            <div className="space-y-4 max-w-md">
-              <div className="space-y-2">
-                <label className="text-xs font-semibold text-[#6E6269]">Your Age (Years)</label>
+            <div className="space-y-3 max-w-md">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-[#30243D]">Your Age (Years)</label>
                 <input
                   type="number"
                   min={12}
                   max={90}
                   value={age}
                   onChange={(e) => setAge(parseInt(e.target.value) || 26)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E9E1E3] bg-[#FAF8F6]/50 text-base font-semibold text-[#292329] focus:outline-none focus:border-[#D97A88]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E4DCEB] bg-white text-sm font-medium text-[#30243D] focus:outline-none focus:border-[#7654B5]"
                 />
               </div>
 
-              <p className="text-xs text-[#6E6269]">
+              <p className="text-xs text-[#675A72]">
                 Cycle dynamics and metabolic baselines adjust naturally across different age brackets.
               </p>
             </div>
@@ -123,12 +122,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ userProfile, set
 
         {/* STEP 2: Wellness Goals */}
         {step === 2 && (
-          <div className="space-y-6 animate-in fade-in">
-            <div className="space-y-2">
-              <h2 className="text-3xl font-bold text-[#292329]">
+          <div className="space-y-5">
+            <div className="space-y-1.5">
+              <h2 className="text-2xl font-semibold text-[#30243D]">
                 What are your wellness goals?
               </h2>
-              <p className="text-sm text-[#6E6269]">
+              <p className="text-sm text-[#675A72]">
                 Select all that feel important to you today.
               </p>
             </div>
@@ -140,16 +139,16 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ userProfile, set
                   <button
                     key={goal}
                     onClick={() => toggleGoal(goal)}
-                    className={`p-4 rounded-2xl border text-left text-xs font-semibold transition-all flex items-center justify-between ${
+                    className={`p-3.5 rounded-lg border text-left text-sm font-medium transition-colors flex items-center justify-between cursor-pointer ${
                       isSelected
-                        ? 'border-[#8B3A56] bg-[#F9ECEC] text-[#292329] shadow-xs'
-                        : 'border-[#E9E1E3] bg-white text-[#6E6269] hover:border-[#D97A88]'
+                        ? 'border-[#7654B5] bg-[#EDE4FA]/60 text-[#30243D]'
+                        : 'border-[#E4DCEB] bg-white text-[#675A72] hover:border-[#C8B8D8]'
                     }`}
                   >
                     <span>{goal}</span>
                     <div
-                      className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
-                        isSelected ? 'bg-[#8B3A56] border-[#8B3A56] text-white' : 'border-[#C4B5BA]'
+                      className={`w-4 h-4 rounded-full flex items-center justify-center border transition-colors ${
+                        isSelected ? 'bg-[#7654B5] border-[#7654B5] text-white' : 'border-[#C8B8D8]'
                       }`}
                     >
                       {isSelected && <Check className="w-3 h-3" />}
@@ -163,24 +162,22 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ userProfile, set
 
         {/* STEP 3: Lifestyle Baseline */}
         {step === 3 && (
-          <div className="space-y-6 animate-in fade-in">
-            <div className="space-y-2">
-              <h2 className="text-3xl font-bold text-[#292329]">
+          <div className="space-y-5">
+            <div className="space-y-1.5">
+              <h2 className="text-2xl font-semibold text-[#30243D]">
                 Tell us about your lifestyle
               </h2>
-              <p className="text-sm text-[#6E6269]">
-                Simple daily habits impact hormonal peace.
+              <p className="text-sm text-[#675A72]">
+                Simple daily habits support hormonal balance.
               </p>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-5">
               {/* Sleep Slider */}
-              <div className="space-y-3">
-                <div className="flex justify-between items-center text-xs font-semibold text-[#6E6269]">
-                  <span className="flex items-center gap-1.5">
-                    <Moon className="w-4 h-4 text-[#8E6EA8]" /> Average Nightly Sleep
-                  </span>
-                  <span className="text-[#8B3A56] font-bold text-sm">{sleepHours} Hours</span>
+              <div className="space-y-2.5">
+                <div className="flex justify-between items-center text-sm font-medium text-[#30243D]">
+                  <span>Average Nightly Sleep</span>
+                  <span className="text-[#7654B5] font-semibold tabular-nums">{sleepHours} Hours</span>
                 </div>
                 <input
                   type="range"
@@ -189,23 +186,23 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ userProfile, set
                   step={0.5}
                   value={sleepHours}
                   onChange={(e) => setSleepHours(parseFloat(e.target.value))}
-                  className="w-full accent-[#8B3A56]"
+                  className="w-full accent-[#7654B5]"
                 />
               </div>
 
               {/* Stress Level Chips */}
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-[#6E6269]">Perceived Daily Stress</label>
+                <label className="text-sm font-medium text-[#30243D]">Perceived Daily Stress</label>
                 <div className="grid grid-cols-3 gap-3">
                   {(['low', 'moderate', 'high'] as const).map((lvl) => (
                     <button
                       key={lvl}
                       type="button"
                       onClick={() => setStressLevel(lvl)}
-                      className={`py-3 rounded-xl border text-xs font-semibold capitalize transition-all ${
+                      className={`py-2.5 rounded-lg border text-sm font-medium capitalize transition-colors cursor-pointer ${
                         stressLevel === lvl
-                          ? 'border-[#8B3A56] bg-[#F9ECEC] text-[#292329]'
-                          : 'border-[#E9E1E3] bg-white text-[#6E6269]'
+                          ? 'border-[#7654B5] bg-[#EDE4FA]/60 text-[#30243D]'
+                          : 'border-[#E4DCEB] bg-white text-[#675A72] hover:border-[#C8B8D8]'
                       }`}
                     >
                       {lvl}
@@ -219,25 +216,25 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ userProfile, set
 
         {/* STEP 4: Ready Confirmation */}
         {step === 4 && (
-          <div className="space-y-6 text-center animate-in fade-in">
+          <div className="space-y-5 text-center">
             <div className="flex justify-center">
               <BrandLogo variant="mark" size="lg" />
             </div>
 
-            <div className="space-y-2">
-              <h2 className="text-3xl font-bold text-[#292329]">
+            <div className="space-y-1.5">
+              <h2 className="text-2xl font-semibold text-[#30243D]">
                 Your wellness profile is ready
               </h2>
-              <p className="text-sm text-[#6E6269] max-w-md mx-auto">
-                Next, complete our multi-step wellness assessment to unlock your personalized risk insight & diet recommendations.
+              <p className="text-sm text-[#675A72] max-w-md mx-auto">
+                Next, complete our multi-step wellness assessment to unlock your personalized risk insight and diet recommendations.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#FFFDFB] border border-[#E9E1E3] text-left text-xs space-y-2">
-              <div className="font-semibold text-[#292329] flex items-center gap-1.5">
-                <Heart className="w-4 h-4 text-[#8B3A56]" /> Prepared for {userProfile.name}
+            <div className="p-4 rounded-[10px] bg-[#FAF8F5] border border-[#E4DCEB] text-left text-sm space-y-1">
+              <div className="font-semibold text-[#30243D]">
+                Prepared for {userProfile.name}
               </div>
-              <p className="text-[#6E6269]">
+              <p className="text-xs text-[#675A72]">
                 Focus areas: {selectedGoals.slice(0, 3).join(' · ')}
               </p>
             </div>
@@ -245,11 +242,11 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ userProfile, set
         )}
 
         {/* Navigation Buttons */}
-        <div className="pt-4 flex items-center justify-between border-t border-[#E9E1E3]">
+        <div className="pt-4 flex items-center justify-between border-t border-[#E4DCEB]">
           {step > 1 ? (
             <button
               onClick={handleBack}
-              className="px-5 py-2.5 rounded-xl border border-[#E9E1E3] text-xs font-semibold text-[#6E6269] hover:bg-[#FAF8F6] flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg border border-[#E4DCEB] text-sm font-medium text-[#30243D] hover:bg-[#FAF8F5] flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -258,7 +255,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ userProfile, set
 
           <button
             onClick={handleNext}
-            className="px-7 py-3 rounded-xl bg-[#8B3A56] text-white font-semibold text-xs shadow-md hover:bg-[#6F2D45] flex items-center gap-2"
+            className="px-5 py-2.5 rounded-lg bg-[#7654B5] text-white font-semibold text-sm hover:bg-[#65449F] flex items-center gap-2 cursor-pointer"
           >
             <span>{step === totalSteps ? 'Take Wellness Assessment' : 'Continue'}</span>
             <ArrowRight className="w-4 h-4" />

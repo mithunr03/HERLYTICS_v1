@@ -11,10 +11,14 @@ import { UpdateCycleLogDto } from './dto/update-cycle-log.dto';
 
 export interface CyclePredictionsResponse {
   averageCycleLength: number;
+  averagePeriodDuration: number;
+  activePeriodDuration: number;
+  periodDurationSource: 'logged' | 'history_average' | 'baseline_estimate';
   cycleVariabilityDays: number;
   confidence: 'history_based' | 'baseline_estimate';
   loggedCyclesCount: number;
   lastPeriodStart: string | null;
+  lastPeriodEnd: string | null;
   predictedNextPeriodStart: string | null;
   predictedOvulationDate: string | null;
   fertileWindowStart: string | null;
@@ -34,6 +38,21 @@ export class CycleService {
     private readonly prisma: PrismaService,
     private readonly auditService: AuditService,
   ) {}
+
+  private parseUtcDate(input: string): Date {
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(input.trim());
+    if (match) {
+      return new Date(`${match[1]}-${match[2]}-${match[3]}T00:00:00.000Z`);
+    }
+    const parsed = new Date(input);
+    return new Date(
+      Date.UTC(
+        parsed.getUTCFullYear(),
+        parsed.getUTCMonth(),
+        parsed.getUTCDate(),
+      ),
+    );
+  }
 
   private diffDays(earlier: Date, later: Date): number {
     const utcEarlier = Date.UTC(
@@ -65,12 +84,30 @@ export class CycleService {
     dto: CreateCycleLogDto,
     meta: RequestContextMeta,
   ) {
-    const periodStart = new Date(dto.periodStart);
-    const periodEnd = dto.periodEnd ? new Date(dto.periodEnd) : null;
+    const periodStart = this.parseUtcDate(dto.periodStart);
+    const periodEnd = dto.periodEnd ? this.parseUtcDate(dto.periodEnd) : null;
 
     if (periodEnd && periodEnd < periodStart) {
       throw new BadRequestException(
         'periodEnd cannot be earlier than periodStart.',
+      );
+    }
+
+    const dayEnd = this.addDays(periodStart, 1);
+    const duplicate = await this.prisma.cycleLog.findFirst({
+      where: {
+        userId,
+        periodStart: {
+          gte: periodStart,
+          lt: dayEnd,
+        },
+      },
+      select: { id: true },
+    });
+
+    if (duplicate) {
+      throw new BadRequestException(
+        'A period log already exists for this start date. Please edit the existing log instead.',
       );
     }
 
@@ -131,12 +168,12 @@ export class CycleService {
     }
 
     const nextStart = dto.periodStart
-      ? new Date(dto.periodStart)
+      ? this.parseUtcDate(dto.periodStart)
       : existing.periodStart;
     const nextEnd =
       dto.periodEnd !== undefined
         ? dto.periodEnd
-          ? new Date(dto.periodEnd)
+          ? this.parseUtcDate(dto.periodEnd)
           : null
         : existing.periodEnd;
 
@@ -144,6 +181,27 @@ export class CycleService {
       throw new BadRequestException(
         'periodEnd cannot be earlier than periodStart.',
       );
+    }
+
+    if (dto.periodStart !== undefined) {
+      const dayEnd = this.addDays(nextStart, 1);
+      const duplicate = await this.prisma.cycleLog.findFirst({
+        where: {
+          userId,
+          id: { not: existing.id },
+          periodStart: {
+            gte: nextStart,
+            lt: dayEnd,
+          },
+        },
+        select: { id: true },
+      });
+
+      if (duplicate) {
+        throw new BadRequestException(
+          'Another period log already exists for this start date.',
+        );
+      }
     }
 
     const updated = await this.prisma.cycleLog.update({
@@ -208,16 +266,41 @@ export class CycleService {
       this.prisma.cycleLog.findMany({
         where: { userId },
         orderBy: { periodStart: 'desc' },
-        take: 6,
+        take: 12,
       }),
       this.prisma.userProfile.findUnique({
         where: { userId },
-        select: { cycleLength: true },
+        select: { cycleLength: true, periodDuration: true },
       }),
     ]);
 
     const baselineLength = profile?.cycleLength ?? 29;
+    const baselinePeriodDuration = profile?.periodDuration ?? 5;
     const intervals: number[] = [];
+    const periodDurations: number[] = [];
+
+    for (const log of logs) {
+      if (log.periodEnd) {
+        const dur = this.diffDays(log.periodStart, log.periodEnd) + 1;
+        if (dur >= 1 && dur <= 15) {
+          periodDurations.push(dur);
+        }
+      }
+    }
+
+    const averagePeriodDuration =
+      periodDurations.length > 0
+        ? Math.min(
+            15,
+            Math.max(
+              1,
+              Math.round(
+                periodDurations.reduce((acc, v) => acc + v, 0) /
+                  periodDurations.length,
+              ),
+            ),
+          )
+        : baselinePeriodDuration;
 
     // Compute intervals between consecutive logged periodStart dates
     for (let i = 0; i < logs.length - 1; i++) {
@@ -256,16 +339,39 @@ export class CycleService {
       averageCycleLength = Math.min(90, Math.max(21, intervals[0]));
     }
 
-    // Standard 14-day luteal phase estimate
-    const ovulationDayInCycle = Math.max(8, averageCycleLength - 14);
+    let activePeriodDuration = averagePeriodDuration;
+    let periodDurationSource:
+      | 'logged'
+      | 'history_average'
+      | 'baseline_estimate' =
+      periodDurations.length > 0 ? 'history_average' : 'baseline_estimate';
+
+    if (logs.length > 0 && logs[0].periodEnd) {
+      const latestDur =
+        this.diffDays(logs[0].periodStart, logs[0].periodEnd) + 1;
+      if (latestDur >= 1 && latestDur <= 15) {
+        activePeriodDuration = latestDur;
+        periodDurationSource = 'logged';
+      }
+    }
+
+    // Standard 14-day luteal phase estimate, kept safely after flow
+    const ovulationDayInCycle = Math.max(
+      activePeriodDuration + 2,
+      averageCycleLength - 14,
+    );
 
     if (logs.length === 0) {
       return {
         averageCycleLength,
+        averagePeriodDuration,
+        activePeriodDuration,
+        periodDurationSource,
         cycleVariabilityDays: 0,
         confidence: 'baseline_estimate',
         loggedCyclesCount: 0,
         lastPeriodStart: null,
+        lastPeriodEnd: null,
         predictedNextPeriodStart: null,
         predictedOvulationDate: null,
         fertileWindowStart: null,
@@ -287,25 +393,32 @@ export class CycleService {
     const fertileEnd = this.addDays(ovulationDate, 1);
 
     const rawDay = this.diffDays(lastStart, new Date()) + 1;
-    const currentCycleDay = rawDay >= 1 ? rawDay : 1;
+    const currentCycleDay = rawDay >= 1 ? rawDay : null;
 
-    let currentPhase: 'menstrual' | 'follicular' | 'ovulatory' | 'luteal';
-    if (currentCycleDay <= 5) {
-      currentPhase = 'menstrual';
-    } else if (currentCycleDay < ovulationDayInCycle - 1) {
-      currentPhase = 'follicular';
-    } else if (currentCycleDay <= ovulationDayInCycle + 1) {
-      currentPhase = 'ovulatory';
-    } else {
-      currentPhase = 'luteal';
+    let currentPhase: 'menstrual' | 'follicular' | 'ovulatory' | 'luteal' | null =
+      null;
+    if (currentCycleDay !== null) {
+      if (currentCycleDay <= activePeriodDuration) {
+        currentPhase = 'menstrual';
+      } else if (currentCycleDay < ovulationDayInCycle - 4) {
+        currentPhase = 'follicular';
+      } else if (currentCycleDay <= ovulationDayInCycle + 1) {
+        currentPhase = 'ovulatory';
+      } else {
+        currentPhase = 'luteal';
+      }
     }
 
     return {
       averageCycleLength,
+      averagePeriodDuration,
+      activePeriodDuration,
+      periodDurationSource,
       cycleVariabilityDays,
       confidence,
       loggedCyclesCount: logs.length,
       lastPeriodStart: lastStart.toISOString(),
+      lastPeriodEnd: logs[0].periodEnd ? logs[0].periodEnd.toISOString() : null,
       predictedNextPeriodStart: nextPeriodStart.toISOString(),
       predictedOvulationDate: ovulationDate.toISOString(),
       fertileWindowStart: fertileStart.toISOString(),

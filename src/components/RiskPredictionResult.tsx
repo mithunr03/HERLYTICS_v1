@@ -9,7 +9,6 @@ import { MANDATORY_ASSESSMENT_DISCLAIMER } from '../data/assessmentLogic';
 import { DOMAIN_STYLES, getRiskVisualTone } from '../utils/domainTheme';
 import {
   ShieldCheck,
-  Sparkles,
   Utensils,
   Calendar,
   ArrowRight,
@@ -233,19 +232,18 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
   })();
 
   return (
-    <div className="px-4 sm:px-6 lg:px-8 py-6 lg:py-8 bg-[#FAF8F6]">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <div className="px-4 sm:px-6 py-5 sm:py-6 bg-[#FAF8F5]">
+      <div className="max-w-7xl mx-auto space-y-5">
         {/* TOP HEADER */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E9E1E3]">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F7E9EE] border border-[#E9E1E3] text-xs font-semibold text-[#6F2D45]">
-              <Sparkles className="w-3.5 h-3.5 text-[#8B3A56]" />
-              <span>2023 International Guideline Framework · {timestamp}</span>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-5 rounded-[10px] border border-[#E4DCEB]">
+          <div className="space-y-1">
+            <div className="text-xs font-medium text-[#65449F]">
+              2023 International Guideline Framework · {timestamp}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#292329]">
+            <h1 className="text-2xl sm:text-3xl font-semibold text-[#30243D]">
               Wellness Screening Summary
             </h1>
-            <p className="text-sm text-[#6E6269] max-w-2xl leading-relaxed">
+            <p className="text-sm text-[#675A72] max-w-2xl leading-relaxed">
               A clear overview of your screening indicator, separate BMI context, and recommended next steps.
             </p>
           </div>
@@ -254,15 +252,15 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
             <button
               type="button"
               onClick={() => setScreen('assessment')}
-              className="px-4 py-2 rounded-xl border border-[#E9E1E3] bg-[#FAF8F6] hover:bg-[#F4EFF1] text-xs font-semibold text-[#292329] flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-4 py-2 rounded-lg border border-[#E4DCEB] bg-white hover:bg-[#FAF8F5] text-xs font-semibold text-[#30243D] flex items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <RotateCcw className="w-3.5 h-3.5 text-[#8B3A56]" />
+              <RotateCcw className="w-3.5 h-3.5 text-[#7654B5]" />
               <span>Update Answers</span>
             </button>
             <button
               type="button"
               onClick={() => setScreen('dashboard')}
-              className="px-4 py-2 rounded-xl bg-[#8B3A56] hover:bg-[#6F2D45] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-4 py-2 rounded-lg bg-[#7654B5] hover:bg-[#65449F] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <span>Dashboard</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -271,13 +269,13 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
         </div>
 
         {/* VISIBLE NON-DIAGNOSTIC NOTICE */}
-        <div className="p-4 rounded-2xl bg-[#F7E9EE] border border-[#E9E1E3] flex items-start gap-3">
-          <ShieldCheck className="w-5 h-5 text-[#8B3A56] shrink-0 mt-0.5" />
+        <div className="p-4 rounded-[10px] bg-white border border-[#E4DCEB] border-l-2 border-l-[#7654B5] flex items-start gap-3">
+          <ShieldCheck className="w-[18px] h-[18px] text-[#7654B5] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <div className="text-xs font-semibold text-[#292329]">
+            <div className="text-xs font-semibold text-[#30243D]">
               Non-Diagnostic Educational Screening
             </div>
-            <p className="text-xs text-[#6E6269] leading-relaxed">
+            <p className="text-xs text-[#675A72] leading-relaxed">
               {disclaimer}
             </p>
           </div>
@@ -286,18 +284,18 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
         {/* CONCISE SUMMARY: SCREENING RESULT + SEPARATE BMI CONTEXT */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Primary Screening Score Card (7 cols) */}
-          <div className="lg:col-span-7 p-6 rounded-2xl bg-white border border-[#E9E1E3] space-y-5 flex flex-col justify-between">
+          <div className="lg:col-span-7 p-6 rounded-2xl bg-white border border-[#E4DCEB] space-y-5 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <span className="text-[11px] uppercase font-semibold tracking-wider text-[#6E6269]">
+                  <span className="text-[11px] uppercase font-semibold tracking-wider text-[#675A72]">
                     PCOS Screening Category
                   </span>
-                  <h2 className="text-xl font-semibold text-[#292329]">
+                  <h2 className="text-xl font-semibold text-[#30243D]">
                     {categoryTitle || status.title}
                   </h2>
                   {categorySubtitle && (
-                    <p className="text-xs text-[#6E6269]">{categorySubtitle}</p>
+                    <p className="text-xs text-[#675A72]">{categorySubtitle}</p>
                   )}
                 </div>
 
@@ -310,26 +308,26 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
               </div>
 
               {/* Plain-language score block */}
-              <div className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <span className={`text-[11px] font-semibold uppercase tracking-wider ${riskTone.accentText}`}>
                     Risk Screening Score (0–100)
                   </span>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-3xl sm:text-4xl font-bold text-[#292329] tabular-nums">
+                    <span className="text-3xl sm:text-4xl font-bold text-[#30243D] tabular-nums">
                       {numericScreeningScore}
                     </span>
-                    <span className="text-xs font-semibold text-[#6E6269]">
+                    <span className="text-xs font-semibold text-[#675A72]">
                       / 100
                     </span>
                   </div>
-                  <p className="text-xs text-[#6E6269] leading-relaxed max-w-md">
+                  <p className="text-xs text-[#675A72] leading-relaxed max-w-md">
                     {status.plainMeaning}
                   </p>
                 </div>
 
                 <div className="w-full sm:w-44 space-y-1.5 shrink-0">
-                  <div className="flex justify-between text-[10px] font-semibold text-[#6E6269]">
+                  <div className="flex justify-between text-[10px] font-semibold text-[#675A72]">
                     <span>Routine</span>
                     <span>Discuss</span>
                     <span>Consult</span>
@@ -342,23 +340,23 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
                       }}
                     />
                   </div>
-                  <p className="text-[10px] text-[#6E6269]">
+                  <p className="text-[10px] text-[#675A72]">
                     Indicator reflects guideline symptom alignment, not a medical probability or diagnosis.
                   </p>
                 </div>
               </div>
 
-              <p className="text-sm text-[#292329] leading-relaxed">
+              <p className="text-sm text-[#30243D] leading-relaxed">
                 {summary}
               </p>
             </div>
 
-            <div className="pt-3 border-t border-[#E9E1E3] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6269]">
+            <div className="pt-3 border-t border-[#E4DCEB] flex flex-wrap items-center justify-between gap-2 text-xs text-[#675A72]">
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#8B3A56]" />
+                <Clock className="w-3.5 h-3.5 text-[#7654B5]" />
                 <span>Saved: {lastUpdatedTimestamp}</span>
               </span>
-              <span className="inline-flex items-center gap-1 text-[#6F2D45] font-medium">
+              <span className="inline-flex items-center gap-1 text-[#65449F] font-medium">
                 <Check className="w-3.5 h-3.5" />
                 <span>Synced with your responses</span>
               </span>
@@ -366,43 +364,43 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
           </div>
 
           {/* Separate BMI Context Card (5 cols) */}
-          <div className="lg:col-span-5 p-6 rounded-2xl bg-white border border-[#E9E1E3] space-y-4 flex flex-col justify-between">
+          <div className="lg:col-span-5 p-6 rounded-2xl bg-white border border-[#E4DCEB] space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] uppercase font-semibold tracking-wider text-[#6E6269]">
+                <span className="text-[11px] uppercase font-semibold tracking-wider text-[#675A72]">
                   Separate Health Context
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F2ECF7] text-[#6F2D45] border border-[#E9E1E3]">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E7E7FF] text-[#65449F] border border-[#E4DCEB]">
                   Independent of PCOS Score
                 </span>
               </div>
 
               <div className="space-y-1">
-                <h2 className="text-xl font-semibold text-[#292329]">
+                <h2 className="text-xl font-semibold text-[#30243D]">
                   BMI Context:{' '}
                   <span className="tabular-nums">
                     {bmi !== null ? `${bmi} kg/m²` : 'Not recorded'}
                   </span>
                 </h2>
-                <p className="text-xs font-semibold text-[#8B3A56]">
+                <p className="text-xs font-semibold text-[#7654B5]">
                   {getBmiLabel()}
                 </p>
               </div>
 
-              <p className="text-xs text-[#6E6269] leading-relaxed">
+              <p className="text-xs text-[#675A72] leading-relaxed">
                 {getBmiContextNote()}
               </p>
 
               {isLowerOrRoutine && isObeseBmi && (
-                <div className="p-3.5 rounded-xl bg-[#F7E9EE] border border-[#E9E1E3] text-xs text-[#292329] leading-relaxed">
+                <div className="p-3.5 rounded-xl bg-[#EDE4FA] border border-[#E4DCEB] text-xs text-[#30243D] leading-relaxed">
                   <strong>Why nutrition is prioritized here:</strong> Even when your PCOS screening score is in a lower or routine range, supportive low-glycemic nutrition can help steady energy and metabolic wellbeing.
                 </div>
               )}
             </div>
 
             {!allergiesConfirmed && (
-              <div className="p-3 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] text-[11px] text-[#6E6269] flex items-start gap-2">
-                <Info className="w-4 h-4 text-[#8B3A56] shrink-0 mt-0.5" />
+              <div className="p-3 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] text-[11px] text-[#675A72] flex items-start gap-2">
+                <Info className="w-4 h-4 text-[#7654B5] shrink-0 mt-0.5" />
                 <span>
                   Before viewing food or diet recommendations, you will be asked to confirm any food allergies or dietary restrictions.
                 </span>
@@ -414,10 +412,10 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
         {/* PROMINENT CONTEXTUAL NEXT STEPS */}
         <section aria-label="Recommended Next Steps" className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-[#292329]">
+            <h2 className="text-lg font-semibold text-[#30243D]">
               Recommended Next Steps
             </h2>
-            <span className="text-xs text-[#6E6269]">
+            <span className="text-xs text-[#675A72]">
               Tailored to your screening category and health context
             </span>
           </div>
@@ -429,18 +427,17 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
               return (
                 <div
                   key={step.id}
-                  className={`p-5 rounded-2xl bg-white border flex flex-col justify-between gap-4 ${
-                    isPrimary ? 'border-[#8B3A56]' : 'border-[#E9E1E3]'
-                  }`}
+                  className={`p-5 rounded-2xl bg-white border flex flex-col justify-between gap-4 ${isPrimary ? 'border-[#7654B5]' : 'border-[#E4DCEB]'
+                    }`}
                 >
                   <div className="space-y-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#F7E9EE] text-[#8B3A56] flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-xl bg-[#EDE4FA] text-[#7654B5] flex items-center justify-center">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <h3 className="text-sm font-semibold text-[#292329]">
+                    <h3 className="text-sm font-semibold text-[#30243D]">
                       {step.title}
                     </h3>
-                    <p className="text-xs text-[#6E6269] leading-relaxed">
+                    <p className="text-xs text-[#675A72] leading-relaxed">
                       {step.description}
                     </p>
                   </div>
@@ -448,11 +445,10 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
                   <button
                     type="button"
                     onClick={step.action}
-                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                      isPrimary
-                        ? 'bg-[#8B3A56] hover:bg-[#6F2D45] text-white'
-                        : 'bg-[#FAF8F6] hover:bg-[#F7E9EE] text-[#292329] border border-[#E9E1E3]'
-                    }`}
+                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${isPrimary
+                      ? 'bg-[#7654B5] hover:bg-[#65449F] text-white'
+                      : 'bg-[#FAF8F5] hover:bg-[#EDE4FA] text-[#30243D] border border-[#E4DCEB]'
+                      }`}
                   >
                     <span>{step.cta}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -466,39 +462,39 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
         {/* PROGRESSIVE DISCLOSURE: EXPANDABLE DETAIL SECTIONS */}
         <section aria-label="Detailed Breakdown and Guidance" className="space-y-3">
           {/* Expandable 1: Reported Answers & Contributing Factors */}
-          <div className="rounded-2xl bg-white border border-[#E9E1E3] overflow-hidden">
+          <div className="rounded-2xl bg-white border border-[#E4DCEB] overflow-hidden">
             <button
               type="button"
               aria-expanded={showFindings}
               onClick={() => setShowFindings(!showFindings)}
-              className="w-full p-5 flex items-center justify-between text-left hover:bg-[#FAF8F6] transition-colors cursor-pointer"
+              className="w-full p-5 flex items-center justify-between text-left hover:bg-[#FAF8F5] transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
-                <FileText className="w-4 h-4 text-[#8B3A56] shrink-0" />
+                <FileText className="w-4 h-4 text-[#7654B5] shrink-0" />
                 <div>
-                  <div className="text-sm font-semibold text-[#292329]">
+                  <div className="text-sm font-semibold text-[#30243D]">
                     Reported Answers &amp; Contributing Factors
                   </div>
-                  <div className="text-xs text-[#6E6269]">
+                  <div className="text-xs text-[#675A72]">
                     Cycle history, androgen observations, metabolic context, and key factors
                   </div>
                 </div>
               </div>
               {showFindings ? (
-                <ChevronUp className="w-4 h-4 text-[#6E6269] shrink-0" />
+                <ChevronUp className="w-4 h-4 text-[#675A72] shrink-0" />
               ) : (
-                <ChevronDown className="w-4 h-4 text-[#6E6269] shrink-0" />
+                <ChevronDown className="w-4 h-4 text-[#675A72] shrink-0" />
               )}
             </button>
 
             {showFindings && (
-              <div className="p-5 pt-0 border-t border-[#E9E1E3] space-y-4">
+              <div className="p-5 pt-0 border-t border-[#E4DCEB] space-y-4">
                 {keyFactors.length > 0 && (
                   <div className="flex flex-wrap gap-2 pt-4">
                     {keyFactors.map((factor, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 rounded-xl bg-[#FAF8F6] text-xs font-medium text-[#6E6269] border border-[#E9E1E3]"
+                        className="px-3 py-1 rounded-xl bg-[#FAF8F5] text-xs font-medium text-[#675A72] border border-[#E4DCEB]"
                       >
                         {factor}
                       </span>
@@ -507,34 +503,34 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
                 )}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
-                      <Calendar className="w-4 h-4 text-[#8B3A56]" />
+                  <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#30243D]">
+                      <Calendar className="w-4 h-4 text-[#7654B5]" />
                       <span>Menstrual Cycle Patterns</span>
                     </div>
-                    <p className="text-xs text-[#6E6269] leading-relaxed">
+                    <p className="text-xs text-[#675A72] leading-relaxed">
                       {reportedAnswersSummary?.cyclePatternSummary ||
                         screeningSummary?.cyclePatternStatus}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
-                      <Activity className="w-4 h-4 text-[#8B3A56]" />
+                  <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#30243D]">
+                      <Activity className="w-4 h-4 text-[#7654B5]" />
                       <span>Physical Androgen Observations</span>
                     </div>
-                    <p className="text-xs text-[#6E6269] leading-relaxed">
+                    <p className="text-xs text-[#675A72] leading-relaxed">
                       {reportedAnswersSummary?.androgenSymptomsSummary ||
                         screeningSummary?.androgenStatus}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
-                      <Heart className="w-4 h-4 text-[#8B3A56]" />
+                  <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#30243D]">
+                      <Heart className="w-4 h-4 text-[#7654B5]" />
                       <span>Metabolic Health Context &amp; BMI</span>
                     </div>
-                    <div className="space-y-1 text-xs text-[#6E6269] leading-relaxed">
+                    <div className="space-y-1 text-xs text-[#675A72] leading-relaxed">
                       {reportedAnswersSummary?.bmiSummary && (
                         <p>{reportedAnswersSummary.bmiSummary}</p>
                       )}
@@ -545,12 +541,11 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
-                      <Sparkles className="w-4 h-4 text-[#8B3A56]" />
-                      <span>Developmental &amp; Age Nuances</span>
+                  <div className="p-4 rounded-lg bg-[#FAF8F5] border border-[#E4DCEB] space-y-1.5">
+                    <div className="text-xs font-semibold text-[#30243D]">
+                      Developmental &amp; Age Nuances
                     </div>
-                    <p className="text-xs text-[#6E6269] leading-relaxed">
+                    <p className="text-xs text-[#675A72] leading-relaxed">
                       {reportedAnswersSummary?.ageAndMenarche}
                     </p>
                   </div>
@@ -561,40 +556,40 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
 
           {/* Expandable 2: Scoring Methodology & Domain Breakdown */}
           {scoreBreakdown && (
-            <div className="rounded-2xl bg-white border border-[#E9E1E3] overflow-hidden">
+            <div className="rounded-2xl bg-white border border-[#E4DCEB] overflow-hidden">
               <button
                 type="button"
                 aria-expanded={showMethodologyAudit}
                 onClick={() => setShowMethodologyAudit(!showMethodologyAudit)}
-                className="w-full p-5 flex items-center justify-between text-left hover:bg-[#FAF8F6] transition-colors cursor-pointer"
+                className="w-full p-5 flex items-center justify-between text-left hover:bg-[#FAF8F5] transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-3">
-                  <Info className="w-4 h-4 text-[#8B3A56] shrink-0" />
+                  <Info className="w-4 h-4 text-[#7654B5] shrink-0" />
                   <div>
-                    <div className="text-sm font-semibold text-[#292329]">
+                    <div className="text-sm font-semibold text-[#30243D]">
                       Scoring Methodology &amp; Domain Breakdown (0–100 Scale)
                     </div>
-                    <div className="text-xs text-[#6E6269]">
+                    <div className="text-xs text-[#675A72]">
                       How ovulatory, androgen, and metabolic points were weighted
                     </div>
                   </div>
                 </div>
                 {showMethodologyAudit ? (
-                  <ChevronUp className="w-4 h-4 text-[#6E6269] shrink-0" />
+                  <ChevronUp className="w-4 h-4 text-[#675A72] shrink-0" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 text-[#6E6269] shrink-0" />
+                  <ChevronDown className="w-4 h-4 text-[#675A72] shrink-0" />
                 )}
               </button>
 
               {showMethodologyAudit && (
-                <div className="p-5 pt-4 border-t border-[#E9E1E3] space-y-4 text-xs text-[#6E6269]">
+                <div className="p-5 pt-4 border-t border-[#E4DCEB] space-y-4 text-xs text-[#675A72]">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
+                    <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <span className="font-semibold text-[#292329]">
+                        <span className="font-semibold text-[#30243D]">
                           1. Ovulatory Criteria
                         </span>
-                        <span className="font-bold text-[#8B3A56]">
+                        <span className="font-bold text-[#7654B5]">
                           {scoreBreakdown.ovulatory.score} /{' '}
                           {scoreBreakdown.ovulatory.maxScore} pts
                         </span>
@@ -603,18 +598,18 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
                         {scoreBreakdown.ovulatory.rationale}
                       </p>
                       {scoreBreakdown.ovulatory.contributingFactors.length > 0 && (
-                        <div className="text-[11px] font-medium pt-1 border-t border-[#E9E1E3]">
+                        <div className="text-[11px] font-medium pt-1 border-t border-[#E4DCEB]">
                           {scoreBreakdown.ovulatory.contributingFactors.join('; ')}
                         </div>
                       )}
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
+                    <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <span className="font-semibold text-[#292329]">
+                        <span className="font-semibold text-[#30243D]">
                           2. Androgen Signs
                         </span>
-                        <span className="font-bold text-[#8B3A56]">
+                        <span className="font-bold text-[#7654B5]">
                           {scoreBreakdown.androgen.score} /{' '}
                           {scoreBreakdown.androgen.maxScore} pts
                         </span>
@@ -623,18 +618,18 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
                         {scoreBreakdown.androgen.rationale}
                       </p>
                       {scoreBreakdown.androgen.contributingFactors.length > 0 && (
-                        <div className="text-[11px] font-medium pt-1 border-t border-[#E9E1E3]">
+                        <div className="text-[11px] font-medium pt-1 border-t border-[#E4DCEB]">
                           {scoreBreakdown.androgen.contributingFactors.join('; ')}
                         </div>
                       )}
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1.5">
+                    <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <span className="font-semibold text-[#292329]">
+                        <span className="font-semibold text-[#30243D]">
                           3. Metabolic Context
                         </span>
-                        <span className="font-bold text-[#8B3A56]">
+                        <span className="font-bold text-[#7654B5]">
                           {scoreBreakdown.metabolic.score} /{' '}
                           {scoreBreakdown.metabolic.maxScore} pts
                         </span>
@@ -643,7 +638,7 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
                         {scoreBreakdown.metabolic.rationale}
                       </p>
                       {scoreBreakdown.metabolic.contributingFactors.length > 0 && (
-                        <div className="text-[11px] font-medium pt-1 border-t border-[#E9E1E3]">
+                        <div className="text-[11px] font-medium pt-1 border-t border-[#E4DCEB]">
                           {scoreBreakdown.metabolic.contributingFactors.join('; ')}
                         </div>
                       )}
@@ -667,7 +662,7 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
 
                   {scoringMethodology?.confounderNotes &&
                     scoringMethodology.confounderNotes.length > 0 && (
-                      <div className="p-3 rounded-xl bg-[#F7E9EE] border border-[#E9E1E3] text-[11px] text-[#8B3A56] space-y-1">
+                      <div className="p-3 rounded-xl bg-[#EDE4FA] border border-[#E4DCEB] text-[11px] text-[#7654B5] space-y-1">
                         <span className="font-semibold">
                           Detected Clinical Confounders:
                         </span>
@@ -684,36 +679,36 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
           )}
 
           {/* Expandable 3: Extended Guidance, Lifestyle Overview & Doctor Questions */}
-          <div className="rounded-2xl bg-white border border-[#E9E1E3] overflow-hidden">
+          <div className="rounded-2xl bg-white border border-[#E4DCEB] overflow-hidden">
             <button
               type="button"
               aria-expanded={showExtendedGuidance}
               onClick={() => setShowExtendedGuidance(!showExtendedGuidance)}
-              className="w-full p-5 flex items-center justify-between text-left hover:bg-[#FAF8F6] transition-colors cursor-pointer"
+              className="w-full p-5 flex items-center justify-between text-left hover:bg-[#FAF8F5] transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
-                <MessageSquare className="w-4 h-4 text-[#8B3A56] shrink-0" />
+                <MessageSquare className="w-4 h-4 text-[#7654B5] shrink-0" />
                 <div>
-                  <div className="text-sm font-semibold text-[#292329]">
+                  <div className="text-sm font-semibold text-[#30243D]">
                     Extended Recommendations &amp; Questions for Your Doctor
                   </div>
-                  <div className="text-xs text-[#6E6269]">
+                  <div className="text-xs text-[#675A72]">
                     Clinical discussion prompts, standard diagnostic tests, and lifestyle overview
                   </div>
                 </div>
               </div>
               {showExtendedGuidance ? (
-                <ChevronUp className="w-4 h-4 text-[#6E6269] shrink-0" />
+                <ChevronUp className="w-4 h-4 text-[#675A72] shrink-0" />
               ) : (
-                <ChevronDown className="w-4 h-4 text-[#6E6269] shrink-0" />
+                <ChevronDown className="w-4 h-4 text-[#675A72] shrink-0" />
               )}
             </button>
 
             {showExtendedGuidance && (
-              <div className="p-5 pt-4 border-t border-[#E9E1E3] space-y-5">
+              <div className="p-5 pt-4 border-t border-[#E4DCEB] space-y-5">
                 {/* Factors to discuss */}
                 <div className="space-y-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6E6269]">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#675A72]">
                     Factors to Discuss with a Healthcare Professional
                   </h3>
                   {factorsToDiscuss && factorsToDiscuss.length > 0 ? (
@@ -721,25 +716,25 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
                       {factorsToDiscuss.map((item, idx) => (
                         <div
                           key={idx}
-                          className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-2"
+                          className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] space-y-2"
                         >
-                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8B3A56]">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#7654B5]">
                             {item.category}
                           </span>
-                          <p className="text-xs text-[#6E6269] leading-relaxed">
+                          <p className="text-xs text-[#675A72] leading-relaxed">
                             {item.observation}
                           </p>
-                          <div className="pt-2 border-t border-[#E9E1E3] space-y-1">
-                            <span className="text-[11px] font-semibold text-[#292329]">
+                          <div className="pt-2 border-t border-[#E4DCEB] space-y-1">
+                            <span className="text-[11px] font-semibold text-[#30243D]">
                               Suggested Questions:
                             </span>
                             <ul className="space-y-1">
                               {item.suggestedQuestions.map((q, qIdx) => (
                                 <li
                                   key={qIdx}
-                                  className="text-xs text-[#6E6269] flex items-start gap-2"
+                                  className="text-xs text-[#675A72] flex items-start gap-2"
                                 >
-                                  <span className="text-[#8B3A56] font-bold">·</span>
+                                  <span className="text-[#7654B5] font-bold">·</span>
                                   <span>{q}</span>
                                 </li>
                               ))}
@@ -749,31 +744,31 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-[#6E6269]">
+                    <p className="text-xs text-[#675A72]">
                       Continue routine annual preventative gynecological and wellness visits.
                     </p>
                   )}
                 </div>
 
                 {/* Standard diagnostics */}
-                <div className="p-4 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-2.5">
-                  <span className="text-xs font-semibold text-[#292329]">
+                <div className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] space-y-2.5">
+                  <span className="text-xs font-semibold text-[#30243D]">
                     Standard Clinical Diagnostics Demystified
                   </span>
-                  <p className="text-xs text-[#6E6269] leading-relaxed">
+                  <p className="text-xs text-[#675A72] leading-relaxed">
                     Per the 2023 International Guideline, a formal diagnosis of PCOS requires in-person clinical assessment and at least 2 of 3 Rotterdam criteria after excluding thyroid or prolactin conditions:
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#6E6269]">
-                    <div className="p-2.5 rounded-xl bg-white border border-[#E9E1E3]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#675A72]">
+                    <div className="p-2.5 rounded-xl bg-white border border-[#E4DCEB]">
                       <strong>Biochemical Hormone Panel: </strong> Total &amp; Free Testosterone, DHEAS, and LH/FSH ratio.
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white border border-[#E9E1E3]">
+                    <div className="p-2.5 rounded-xl bg-white border border-[#E4DCEB]">
                       <strong>Metabolic Assays: </strong> Fasting plasma glucose, HbA1c, and fasting lipid panel.
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white border border-[#E9E1E3]">
+                    <div className="p-2.5 rounded-xl bg-white border border-[#E4DCEB]">
                       <strong>Exclusion Assays: </strong> Serum TSH (thyroid) and prolactin to rule out mimicking disorders.
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white border border-[#E9E1E3]">
+                    <div className="p-2.5 rounded-xl bg-white border border-[#E4DCEB]">
                       <strong>Pelvic Ultrasound: </strong> Evaluates ovarian antral follicle count (not recommended in adolescents &lt;8 yrs post-menarche).
                     </div>
                   </div>
@@ -783,50 +778,49 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
                 {lifestyleWellnessOverview && (
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6E6269]">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-[#675A72]">
                         Lifestyle &amp; Wellness Overview
                       </h3>
-                      <span className="text-[11px] font-semibold text-[#6F2D45] bg-[#F7E9EE] px-2.5 py-0.5 rounded-full border border-[#E9E1E3]">
+                      <span className="text-[11px] font-semibold text-[#65449F] bg-[#EDE4FA] px-2.5 py-0.5 rounded-full border border-[#E4DCEB]">
                         Zero Weight in PCOS Score
                       </span>
                     </div>
-                    <p className="text-xs text-[#6E6269]">
+                    <p className="text-xs text-[#675A72]">
                       {lifestyleWellnessOverview.distinctionNote}
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
-                          <Moon className="w-4 h-4 text-[#8E6EA8]" />
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] space-y-1">
+                        <div className="flex items-center gap-2 text-xs font-semibold text-[#30243D]">
+                          <Moon className="w-4 h-4 text-[#7654B5]" />
                           <span>Sleep &amp; Circadian Rhythm</span>
                         </div>
-                        <p className="text-xs text-[#6E6269]">
+                        <p className="text-xs text-[#675A72]">
                           {lifestyleWellnessOverview.sleepSummary}
                         </p>
                       </div>
-                      <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
-                          <Activity className="w-4 h-4 text-[#8B3A56]" />
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] space-y-1">
+                        <div className="flex items-center gap-2 text-xs font-semibold text-[#30243D]">
+                          <Activity className="w-4 h-4 text-[#7654B5]" />
                           <span>Physical Activity &amp; Movement</span>
                         </div>
-                        <p className="text-xs text-[#6E6269]">
+                        <p className="text-xs text-[#675A72]">
                           {lifestyleWellnessOverview.activitySummary}
                         </p>
                       </div>
-                      <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
-                          <Utensils className="w-4 h-4 text-[#8B3A56]" />
+                      <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] space-y-1">
+                        <div className="flex items-center gap-2 text-xs font-semibold text-[#30243D]">
+                          <Utensils className="w-4 h-4 text-[#7654B5]" />
                           <span>Nutrition &amp; Eating Pattern</span>
                         </div>
-                        <p className="text-xs text-[#6E6269]">
+                        <p className="text-xs text-[#675A72]">
                           {lifestyleWellnessOverview.nutritionSummary}
                         </p>
                       </div>
-                      <div className="p-3.5 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] space-y-1">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-[#292329]">
-                          <Sparkles className="w-4 h-4 text-[#8B3A56]" />
-                          <span>Stress Regulation</span>
+                      <div className="p-3.5 rounded-lg bg-[#FAF8F5] border border-[#E4DCEB] space-y-1">
+                        <div className="text-xs font-semibold text-[#30243D]">
+                          Stress Regulation
                         </div>
-                        <p className="text-xs text-[#6E6269]">
+                        <p className="text-xs text-[#675A72]">
                           {lifestyleWellnessOverview.stressSummary}
                         </p>
                       </div>
@@ -839,14 +833,14 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
                     <button
                       type="button"
                       onClick={() => setScreen('recipes')}
-                      className="px-3.5 py-2 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] text-xs font-semibold text-[#292329] hover:border-[#8B3A56] cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] text-xs font-semibold text-[#30243D] hover:border-[#7654B5] cursor-pointer"
                     >
                       Explore Recipes
                     </button>
                     <button
                       type="button"
                       onClick={() => setScreen('food_finder')}
-                      className="px-3.5 py-2 rounded-xl bg-[#FAF8F6] border border-[#E9E1E3] text-xs font-semibold text-[#292329] hover:border-[#8B3A56] cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E4DCEB] text-xs font-semibold text-[#30243D] hover:border-[#7654B5] cursor-pointer"
                     >
                       Open Food Finder
                     </button>

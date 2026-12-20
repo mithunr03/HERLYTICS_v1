@@ -232,10 +232,14 @@ export interface CycleLogRecord {
 
 export interface CyclePredictions {
   averageCycleLength: number;
+  averagePeriodDuration?: number;
+  activePeriodDuration?: number;
+  periodDurationSource?: 'logged' | 'history_average' | 'baseline_estimate';
   cycleVariabilityDays: number;
   confidence: 'history_based' | 'baseline_estimate';
   loggedCyclesCount: number;
   lastPeriodStart: string | null;
+  lastPeriodEnd?: string | null;
   predictedNextPeriodStart: string | null;
   predictedOvulationDate: string | null;
   fertileWindowStart: string | null;
@@ -249,7 +253,7 @@ export interface CyclePredictions {
 
 export interface CreateCycleLogPayload {
   periodStart: string;
-  periodEnd?: string;
+  periodEnd?: string | null;
   cycleLength?: number;
   flowIntensity?: 'light' | 'moderate' | 'heavy';
   mood?: string;
