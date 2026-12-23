@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { User } from 'lucide-react';
 
@@ -14,12 +15,29 @@ const sizeClasses = {
   lg: 'w-16 h-16 text-lg',
 };
 
-function getInitials(name?: string): string {
+export function formatDisplayName(name?: string): string {
   if (!name) return '';
-  const parts = name
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
+  const cleaned = name
+    .replace(/\s*\.\s*/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return '';
+
+  return cleaned
+    .split(' ')
+    .map((part) => {
+      if (part === part.toUpperCase() && /[A-Z]/.test(part)) {
+        return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+      }
+      return part;
+    })
+    .join(' ');
+}
+
+function getInitials(name?: string): string {
+  const normalized = formatDisplayName(name);
+  if (!normalized) return '';
+  const parts = normalized.split(' ').filter(Boolean);
   if (parts.length === 0) return '';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();

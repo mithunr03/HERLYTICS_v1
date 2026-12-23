@@ -14,6 +14,15 @@ import {
   RiskPredictionResultOutput,
 } from './types/assessment.types';
 
+/**
+ * Inverse of the risk screening score so higher screening risk yields a lower
+ * wellness score and lower screening risk yields a higher wellness score.
+ */
+export function calculateWellnessScore(riskScorePercentage: number): number {
+  const clampedRisk = Math.max(0, Math.min(100, riskScorePercentage));
+  return Math.round(100 - clampedRisk);
+}
+
 @Injectable()
 export class AssessmentService {
   constructor(
@@ -54,10 +63,7 @@ export class AssessmentService {
         },
       });
 
-      const wellnessScore = Math.max(
-        70,
-        Math.round(100 - computedResult.scorePercentage * 0.35),
-      );
+      const wellnessScore = calculateWellnessScore(computedResult.scorePercentage);
 
       await tx.userProfile?.updateMany?.({
         where: { userId },

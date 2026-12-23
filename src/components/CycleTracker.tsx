@@ -427,8 +427,8 @@ export const CycleTracker: React.FC<CycleTrackerProps> = ({
     : null;
 
   return (
-    <div className="px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
-      <div className="max-w-[1320px] mx-auto space-y-6">
+    <div className="w-full">
+      <div className="w-full space-y-5">
         {/* HEADER */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-xl border border-[#E4DCEB]">
           <div className="space-y-1">

@@ -144,6 +144,12 @@ export class GdprService {
       throw new NotFoundException('User account not found.');
     }
 
+    if (!user.passwordHash) {
+      throw new UnauthorizedException(
+        'This account uses Google Sign-In. Please set a password via Forgot Password before confirming password deletion.',
+      );
+    }
+
     const passwordValid = await bcrypt.compare(dto.password, user.passwordHash);
     if (!passwordValid) {
       await this.auditService.log({

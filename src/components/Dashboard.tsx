@@ -1,6 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AppScreen, UserProfile, RiskPredictionResult } from '../types';
 import { DOMAIN_STYLES, getRiskVisualTone } from '../utils/domainTheme';
+import {
+  DailyRitualItem,
+  RitualCategory,
+  loadDailyRituals,
+  saveDailyRituals,
+  createDefaultRituals,
+} from '../utils/dailyRituals';
+import { computeHabitSummary, loadHabitStore } from '../utils/habitTracker';
 import {
   Calendar,
   Droplets,
@@ -15,6 +23,8 @@ import {
   Compass,
   HeartPulse,
   ClipboardCheck,
+  Plus,
+  X,
 } from 'lucide-react';
 
 interface DashboardProps {
@@ -32,43 +42,75 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const firstName = userProfile.name?.trim().split(' ')[0] || 'there';
   const hasCompletedAssessment = Boolean(userProfile.hasCompletedAssessment);
 
-  const [rituals, setRituals] = useState([
-    {
-      title: 'Morning hydration: 1 glass of warm water',
-      category: 'Hydration',
-      done: true,
-    },
-    {
-      title: 'Flaxseed & pumpkin seed support (1 tbsp)',
-      category: 'Nutrition',
-      done: true,
-    },
-    {
-      title: '20-minute restorative walk or mobility',
-      category: 'Movement',
-      done: false,
-    },
-    {
-      title: 'Screen wind-down 30 minutes before sleep',
-      category: 'Rest',
-      done: false,
-    },
-  ]);
+  const [rituals, setRituals] = useState<DailyRitualItem[]>(() =>
+    loadDailyRituals(userProfile.email),
+  );
+  const [showAddRitual, setShowAddRitual] = useState(false);
+  const [newRitualTitle, setNewRitualTitle] = useState('');
+  const [newRitualCategory, setNewRitualCategory] =
+    useState<RitualCategory>('Hydration');
+
+  useEffect(() => {
+    setRituals(loadDailyRituals(userProfile.email));
+  }, [userProfile.email]);
+
+  const updateRituals = (
+    updater: (prev: DailyRitualItem[]) => DailyRitualItem[],
+  ) => {
+    setRituals((prev) => {
+      const next = updater(prev);
+      saveDailyRituals(userProfile.email, next);
+      return next;
+    });
+  };
 
   const toggleRitual = (index: number) => {
-    setRituals((prev) =>
-      prev.map((item, i) =>
-        i === index ? { ...item, done: !item.done } : item,
-      ),
+    updateRituals((prev) =>
+      prev.map((item, i) => (i === index ? { ...item, done: !item.done } : item)),
     );
   };
 
+  const handleAddRitual = (e: React.FormEvent) => {
+    e.preventDefault();
+    const title = newRitualTitle.trim();
+    if (!title) return;
+    updateRituals((prev) => [
+      ...prev,
+      {
+        id: `ritual-${Date.now()}`,
+        title,
+        category: newRitualCategory,
+        done: false,
+      },
+    ]);
+    setNewRitualTitle('');
+    setShowAddRitual(false);
+  };
+
+  const handleRemoveRitual = (id: string) => {
+    updateRituals((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleResetRituals = () => {
+    const defaults = createDefaultRituals();
+    setRituals(defaults);
+    saveDailyRituals(userProfile.email, defaults);
+  };
+
+  const habitSummary = computeHabitSummary(
+    loadHabitStore(userProfile.email),
+    undefined,
+    {
+      heightCm: userProfile.heightCm,
+      weightKg: userProfile.weightKg,
+    },
+  );
   const completedRitualsCount = rituals.filter((r) => r.done).length;
   const riskTone = getRiskVisualTone(riskResult, hasCompletedAssessment);
 
   return (
-    <div className="px-4 sm:px-6 py-5 sm:py-6">
-      <div className="max-w-[1320px] mx-auto space-y-5">
+    <div className="w-full">
+      <div className="w-full space-y-5">
         {/* 1. HEADER BAR */}
         <section
           aria-label="Dashboard Header"
@@ -159,10 +201,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
         {/* 3. PRIMARY SCORES & DAILY CONTEXT (12-Column Desktop Split) */}
         <section
           aria-label="Health Scores and Status"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-5"
         >
           {/* Left 8 Cols: Two Distinct Scores Side-by-Side */}
-          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Score 1: Wellness Score (Calm Sage) */}
             <div className="bg-white rounded-xl border border-[#E4DCEB] p-6 flex flex-col justify-between space-y-5">
               <div className="flex items-start justify-between gap-3">
@@ -205,7 +247,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     />
                   </div>
                   <p className="text-xs font-medium text-[#675A72]">
-                    Derived from your latest completed assessment
+                    {habitSummary.wellnessBonus > 0
+                      ? `Includes +${habitSummary.wellnessBonus} habit streak bonus (${habitSummary.currentStreak}d streak)`
+                      : 'Derived from your latest completed assessment'}
                   </p>
                 </div>
               ) : (
@@ -431,50 +475,125 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </div>
 
             {/* Today's Daily Rituals (Sage Wellness) */}
-            <div className="bg-white rounded-xl border border-[#E4DCEB] p-6 space-y-4">
-              <div className="flex items-center justify-between gap-2">
+            <div className="bg-white rounded-[10px] border border-[#E4DCEB] p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-base font-semibold text-[#30243D]">
                     Today&apos;s Daily Rituals
                   </h2>
                   <p className="text-xs text-[#675A72]">
-                    Sustainable daily habits
+                    Saved daily per account · resets automatically each day
                   </p>
                 </div>
-                <span className={`text-xs font-semibold px-2.5 py-1 rounded-md border ${DOMAIN_STYLES.wellness.softBg} ${DOMAIN_STYLES.wellness.text} ${DOMAIN_STYLES.wellness.border}`}>
-                  {completedRitualsCount} of {rituals.length} Done
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className={`text-xs font-semibold px-2.5 py-1 rounded-md border ${DOMAIN_STYLES.wellness.softBg} ${DOMAIN_STYLES.wellness.text} ${DOMAIN_STYLES.wellness.border}`}>
+                    {completedRitualsCount} of {rituals.length} Done
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowAddRitual((prev) => !prev)}
+                    className="h-8 px-2.5 rounded-lg border border-[#E4DCEB] bg-white hover:bg-[#FAF8F5] text-xs font-medium text-[#30243D] inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5 text-[#7654B5]" />
+                    <span>Add</span>
+                  </button>
+                </div>
               </div>
 
-              <div className="divide-y divide-[#E4DCEB] border border-[#E4DCEB] rounded-lg overflow-hidden">
-                {rituals.map((item, i) => (
-                  <button
-                    key={item.title}
-                    type="button"
-                    onClick={() => toggleRitual(i)}
-                    className="w-full px-4 py-3 bg-white hover:bg-[#FAF8F5] text-xs flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+              {showAddRitual && (
+                <form
+                  onSubmit={handleAddRitual}
+                  className="p-3 rounded-lg bg-[#FAF8F5] border border-[#E4DCEB] flex flex-col sm:flex-row gap-2"
+                >
+                  <input
+                    type="text"
+                    value={newRitualTitle}
+                    onChange={(e) => setNewRitualTitle(e.target.value)}
+                    placeholder="e.g. 10-minute evening stretch"
+                    maxLength={80}
+                    required
+                    className="flex-1 h-9 px-3 rounded-lg border border-[#E4DCEB] bg-white text-xs text-[#30243D] focus:outline-none focus:border-[#7654B5]"
+                  />
+                  <select
+                    value={newRitualCategory}
+                    onChange={(e) =>
+                      setNewRitualCategory(e.target.value as RitualCategory)
+                    }
+                    className="h-9 px-2.5 rounded-lg border border-[#E4DCEB] bg-white text-xs text-[#30243D] focus:outline-none focus:border-[#7654B5]"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <CheckCircle2
-                        className={`w-4 h-4 shrink-0 ${item.done ? DOMAIN_STYLES.wellness.iconText : 'text-[#C8B8D8]'
-                          }`}
-                      />
-                      <span
-                        className={
-                          item.done
-                            ? 'line-through text-[#675A72]'
-                            : 'text-[#30243D] font-medium'
-                        }
-                      >
-                        {item.title}
-                      </span>
-                    </div>
-                    <span className="text-[11px] font-medium text-[#675A72] bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#E4DCEB] shrink-0">
-                      {item.category}
-                    </span>
+                    <option value="Hydration">Hydration</option>
+                    <option value="Nutrition">Nutrition</option>
+                    <option value="Movement">Movement</option>
+                    <option value="Rest">Rest</option>
+                  </select>
+                  <button
+                    type="submit"
+                    className="h-9 px-3.5 rounded-lg bg-[#7654B5] hover:bg-[#65449F] text-white text-xs font-semibold cursor-pointer shrink-0"
+                  >
+                    Save
                   </button>
-                ))}
-              </div>
+                </form>
+              )}
+
+              {rituals.length === 0 ? (
+                <div className="p-4 rounded-lg bg-[#FAF8F5] border border-[#E4DCEB] flex items-center justify-between gap-3 text-xs text-[#675A72]">
+                  <span>No rituals listed for today.</span>
+                  <button
+                    type="button"
+                    onClick={handleResetRituals}
+                    className="text-[#7654B5] font-semibold hover:underline cursor-pointer"
+                  >
+                    Restore defaults
+                  </button>
+                </div>
+              ) : (
+                <div className="divide-y divide-[#E4DCEB] border border-[#E4DCEB] rounded-lg overflow-hidden">
+                  {rituals.map((item, i) => (
+                    <div
+                      key={item.id}
+                      className="w-full px-4 py-3 bg-white hover:bg-[#FAF8F5] text-xs flex items-center justify-between gap-3 transition-colors"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleRitual(i)}
+                        className="flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer"
+                      >
+                        <CheckCircle2
+                          className={`w-4 h-4 shrink-0 ${
+                            item.done
+                              ? DOMAIN_STYLES.wellness.iconText
+                              : 'text-[#C8B8D8]'
+                          }`}
+                        />
+                        <span
+                          className={
+                            item.done
+                              ? 'line-through text-[#675A72]'
+                              : 'text-[#30243D] font-medium'
+                          }
+                        >
+                          {item.title}
+                        </span>
+                      </button>
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="text-[11px] font-medium text-[#675A72] bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#E4DCEB]">
+                          {item.category}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveRitual(item.id)}
+                          aria-label={`Remove ${item.title}`}
+                          title="Remove ritual"
+                          className="p-1 rounded text-[#675A72] hover:text-[#30243D] hover:bg-[#EDE4FA]/60 transition-colors cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 

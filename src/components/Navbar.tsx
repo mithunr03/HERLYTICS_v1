@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { AppScreen, UserProfile } from '../types';
 import { BrandLogo } from './BrandLogo';
-import { UserAvatar } from './UserAvatar';
+import { UserAvatar, formatDisplayName } from './UserAvatar';
 import {
   Home,
   ClipboardCheck,
@@ -75,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           pending: !userProfile.hasCompletedAssessment,
         },
         { id: 'cycle', label: 'Cycle Tracker', icon: Calendar },
-        { id: 'lifestyle', label: 'Insights', icon: Activity },
+        { id: 'lifestyle', label: 'Habit Tracker', icon: Activity },
       ],
     },
     {
@@ -103,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       case 'cycle':
         return 'Cycle Tracker';
       case 'lifestyle':
-        return 'Insights';
+        return 'Habit Tracker';
       case 'nutrition':
         return 'Diet Planner';
       case 'recipes':
@@ -119,15 +119,15 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   };
 
-  const displayName = userProfile.name?.trim() || 'Account';
+  const displayName = formatDisplayName(userProfile.name) || 'Account';
 
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-[var(--surface)] border-b border-[var(--border)]">
         <div
           className={`h-14 flex items-center justify-between ${isAuthOrLanding
-            ? 'max-w-[1200px] mx-auto px-6 lg:px-10'
-            : 'px-6 lg:px-10'
+            ? 'max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8'
+            : 'max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8'
             }`}
         >
           {/* Left: Mobile Menu / Brand (auth/landing/mobile) or Screen Title (desktop) */}
@@ -266,9 +266,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             </div>
 
-            <nav className="flex-1 overflow-y-auto px-3 py-6 space-y-6">
+            <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-4">
               {navigationGroups.map((group) => (
-                <div key={group.title} className="space-y-2">
+                <div key={group.title} className="space-y-1.5">
                   <h4 className="px-3 text-[11px] uppercase font-medium tracking-[0.08em] text-[var(--text-muted)]">
                     {group.title}
                   </h4>
@@ -285,6 +285,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           key={item.id}
                           type="button"
                           onClick={() => handleNavClick(item.id)}
+                          aria-current={isActive ? 'page' : undefined}
                           className={`w-full flex items-center justify-between px-3 py-2 text-[14px] rounded-r-[8px] transition-colors cursor-pointer ${isActive
                             ? 'border-l-2 border-[var(--primary)] bg-[var(--tint)]/45 text-[var(--primary)] font-medium'
                             : 'border-l-2 border-transparent text-[var(--text-muted)] hover:bg-[var(--bg)] hover:text-[var(--text)]'

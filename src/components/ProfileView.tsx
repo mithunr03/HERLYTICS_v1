@@ -161,8 +161,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const hasCompletedAssessment = Boolean(userProfile.hasCompletedAssessment);
 
   return (
-    <div className="px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
-      <div className="max-w-[1100px] mx-auto space-y-6">
+    <div className="w-full">
+      <div className="w-full space-y-5">
         {/* PROFILE HEADER CARD */}
         <div className="bg-white p-6 rounded-xl border border-[#E4DCEB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">

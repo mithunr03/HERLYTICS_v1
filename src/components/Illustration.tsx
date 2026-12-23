@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import symbolImg from '../assets/herlytics-symbol.png';
 
 interface IllustrationProps {

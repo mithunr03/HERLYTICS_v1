@@ -12,6 +12,7 @@ import { AuditService } from '../audit/audit.service';
 import { EmailService } from '../email/email.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
+import { GoogleLoginDto } from './dto/google-login.dto';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
@@ -162,6 +163,19 @@ export class AuthService {
       throw new UnauthorizedException('Invalid email or password.');
     }
 
+    if (!user.passwordHash) {
+      await this.auditService.log({
+        userId: user.id,
+        action: 'auth.login_failed',
+        ipAddress: meta.ipAddress,
+        userAgent: meta.userAgent,
+        metadata: { reason: 'google_only_account' },
+      });
+      throw new UnauthorizedException(
+        'This account uses Google Sign-In. Please click Continue with Google.',
+      );
+    }
+
     const passwordValid = await bcrypt.compare(dto.password, user.passwordHash);
     if (!passwordValid) {
       await this.auditService.log({
@@ -174,6 +188,20 @@ export class AuthService {
       throw new UnauthorizedException('Invalid email or password.');
     }
 
+    return this.issueSession(user, meta, 'auth.login');
+  }
+
+  private async issueSession(
+    user: {
+      id: string;
+      email: string;
+      role: string;
+      emailVerified: boolean;
+      profile?: { displayName: string } | null;
+    },
+    meta: RequestContextMeta,
+    auditAction: string,
+  ) {
     const rawRefreshToken = randomBytes(32).toString('hex');
     const refreshTokenHash = this.hashToken(rawRefreshToken);
     const familyId = randomUUID();
@@ -196,7 +224,7 @@ export class AuthService {
 
     await this.auditService.log({
       userId: user.id,
-      action: 'auth.login',
+      action: auditAction,
       ipAddress: meta.ipAddress,
       userAgent: meta.userAgent,
     });
@@ -212,6 +240,122 @@ export class AuthService {
         emailVerified: user.emailVerified,
       },
     };
+  }
+
+  async googleLogin(dto: GoogleLoginDto, meta: RequestContextMeta) {
+    const configuredClientId = this.configService
+      .get<string>('GOOGLE_CLIENT_ID', '')
+      .trim();
+
+    if (
+      !configuredClientId ||
+      configuredClientId.startsWith('replace_with_')
+    ) {
+      throw new BadRequestException(
+        'Google Sign-In is not configured on the server yet. Add GOOGLE_CLIENT_ID in herlytics-api/.env.',
+      );
+    }
+
+    // 1. Verify token audience with Google tokeninfo endpoint
+    const tokenInfoRes = await fetch(
+      `https://oauth2.googleapis.com/tokeninfo?access_token=${encodeURIComponent(dto.accessToken)}`,
+    );
+    if (!tokenInfoRes.ok) {
+      throw new UnauthorizedException('Google sign-in token is invalid or expired.');
+    }
+    const tokenInfo = (await tokenInfoRes.json()) as {
+      aud?: string;
+      azp?: string;
+      sub?: string;
+    };
+
+    const tokenAudience = tokenInfo.aud || tokenInfo.azp;
+    if (tokenAudience !== configuredClientId) {
+      throw new UnauthorizedException(
+        'Google token audience does not match this application.',
+      );
+    }
+
+    // 2. Fetch verified user profile from Google userinfo endpoint
+    const userInfoRes = await fetch(
+      'https://www.googleapis.com/oauth2/v3/userinfo',
+      {
+        headers: { Authorization: `Bearer ${dto.accessToken}` },
+      },
+    );
+    if (!userInfoRes.ok) {
+      throw new UnauthorizedException('Unable to read Google account profile.');
+    }
+    const profileData = (await userInfoRes.json()) as {
+      sub?: string;
+      email?: string;
+      email_verified?: boolean;
+      name?: string;
+      picture?: string;
+    };
+
+    if (!profileData.sub || !profileData.email || !profileData.email_verified) {
+      throw new UnauthorizedException(
+        'Your Google account must have a verified email address.',
+      );
+    }
+
+    const email = this.normalizeEmail(profileData.email);
+    const displayName =
+      profileData.name?.trim() || email.split('@')[0] || 'HerLytics Member';
+
+    let user = await this.prisma.user.findFirst({
+      where: {
+        OR: [{ googleId: profileData.sub }, { email }],
+      },
+      include: {
+        profile: {
+          select: { displayName: true },
+        },
+      },
+    });
+
+    if (user && user.deletedAt !== null) {
+      throw new UnauthorizedException('This account has been deactivated.');
+    }
+
+    if (!user) {
+      user = await this.prisma.user.create({
+        data: {
+          email,
+          googleId: profileData.sub,
+          passwordHash: null,
+          emailVerified: true,
+          profile: {
+            create: {
+              displayName,
+              avatarUrl: profileData.picture ?? null,
+              goals: [],
+            },
+          },
+        },
+        include: {
+          profile: {
+            select: { displayName: true },
+          },
+        },
+      });
+    } else if (!user.googleId || !user.emailVerified) {
+      user = await this.prisma.user.update({
+        where: { id: user.id },
+        data: {
+          googleId: user.googleId ?? profileData.sub,
+          emailVerified: true,
+        },
+        include: {
+          profile: {
+            select: { displayName: true },
+          },
+        },
+      });
+    }
+
+    return this.issueSession(user, meta, 'auth.google_login');
   }
 
   async refresh(rawRefreshToken: string | undefined, meta: RequestContextMeta) {

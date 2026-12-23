@@ -3,6 +3,7 @@ import { AppScreen } from '../types';
 import { BrandLogo } from './BrandLogo';
 import { Illustration } from './Illustration';
 import { ApiError, authApi } from '../lib/api';
+import { signInWithGooglePopup } from '../utils/googleAuth';
 import {
   Eye,
   EyeOff,
@@ -230,12 +231,24 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 {/* Google Sign In Button — full width aligned with inputs */}
                 <button
                   type="button"
-                  onClick={() => {
-                    setErrorMessage(
-                      'Google sign-in is not enabled yet. Please sign in with your email and password.',
-                    );
+                  disabled={isLoading}
+                  onClick={async () => {
+                    setErrorMessage('');
+                    setIsLoading(true);
+                    try {
+                      const result = await signInWithGooglePopup();
+                      await onLoginSuccess(result.user.email);
+                    } catch (err) {
+                      setErrorMessage(
+                        err instanceof ApiError || err instanceof Error
+                          ? err.message
+                          : 'Unable to sign in with Google right now.',
+                      );
+                    } finally {
+                      setIsLoading(false);
+                    }
                   }}
-                  className="w-full py-2.5 rounded-lg border border-[#E4DCEB] bg-white text-xs font-semibold text-[#30243D] hover:bg-[#FAF8F5] hover:border-[#C8B8D8] transition-colors flex items-center justify-center gap-2.5 cursor-pointer"
+                  className="w-full py-2.5 rounded-lg border border-[#E4DCEB] bg-white text-xs font-semibold text-[#30243D] hover:bg-[#FAF8F5] hover:border-[#C8B8D8] transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
                 >
                   <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                     <path

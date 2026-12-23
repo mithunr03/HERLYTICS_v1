@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import logoImg from '../assets/herlytics-logo-transparent.png';
 import symbolImg from '../assets/herlytics-symbol.png';
 

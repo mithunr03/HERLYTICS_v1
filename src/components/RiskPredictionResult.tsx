@@ -232,8 +232,8 @@ export const RiskPredictionResult: React.FC<RiskPredictionResultProps> = ({
   })();
 
   return (
-    <div className="px-4 sm:px-6 py-5 sm:py-6 bg-[#FAF8F5]">
-      <div className="max-w-7xl mx-auto space-y-5">
+    <div className="w-full">
+      <div className="w-full space-y-5">
         {/* TOP HEADER */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-5 rounded-[10px] border border-[#E4DCEB]">
           <div className="space-y-1">

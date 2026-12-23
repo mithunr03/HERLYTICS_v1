@@ -15,7 +15,8 @@ enum UserRole {
 model User {
   id            String    @id @default(uuid())
   email         String    @unique
-  passwordHash  String
+  passwordHash  String?
+  googleId      String?   @unique
   emailVerified Boolean   @default(false)
   role          UserRole  @default(USER)
   createdAt     DateTime  @default(now())

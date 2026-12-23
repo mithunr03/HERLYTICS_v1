@@ -151,6 +151,19 @@ export const authApi = {
     return data;
   },
 
+  googleLogin: async (accessToken: string) => {
+    const data = await apiFetch<{
+      accessToken: string;
+      user: AuthUserSummary;
+    }>('/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ accessToken }),
+      skipAuthRefresh: true,
+    });
+    setAccessToken(data.accessToken);
+    return data;
+  },
+
   logout: async () => {
     try {
       await apiFetch<{ message: string }>('/auth/session', {

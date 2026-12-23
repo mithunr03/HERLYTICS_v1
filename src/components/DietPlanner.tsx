@@ -206,8 +206,8 @@ export const DietPlanner: React.FC<DietPlannerProps> = ({
     activeTab === 'all' ? mealPlan.meals : mealPlan.meals.filter((m) => m.slotId === activeTab);
 
   return (
-    <div className="p-4 sm:p-6 bg-[#FAF8F5]">
-      <div className="max-w-7xl mx-auto space-y-5">
+    <div className="w-full">
+      <div className="w-full space-y-5">
 
         {/* HEADER SECTION */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-5 rounded-[10px] border border-[#E4DCEB]">

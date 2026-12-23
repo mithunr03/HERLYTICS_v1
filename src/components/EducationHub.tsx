@@ -21,8 +21,8 @@ export const EducationHub: React.FC<EducationHubProps> = () => {
   });
 
   return (
-    <div className="min-h-[calc(100vh-80px)] p-4 sm:p-6 bg-[#FAF8F5]">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <div className="w-full">
+      <div className="w-full space-y-5">
 
         {/* HEADER */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-[10px] border border-[#E4DCEB]">

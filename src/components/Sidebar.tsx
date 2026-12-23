@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AppScreen, UserProfile } from '../types';
 import { BrandLogo } from './BrandLogo';
-import { UserAvatar } from './UserAvatar';
+import { UserAvatar, formatDisplayName } from './UserAvatar';
 import {
   Home,
   ClipboardCheck,
@@ -58,7 +58,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           pending: !userProfile.hasCompletedAssessment,
         },
         { id: 'cycle', label: 'Cycle Tracker', icon: Calendar },
-        { id: 'lifestyle', label: 'Insights', icon: Activity },
+        { id: 'lifestyle', label: 'Habit Tracker', icon: Activity },
       ],
     },
     {
@@ -75,7 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     },
   ];
 
-  const displayName = userProfile.name?.trim() || 'Account';
+  const displayName = formatDisplayName(userProfile.name) || 'Account';
   const isProfileActive = currentScreen === 'profile';
 
   return (
@@ -116,9 +116,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Grouped Navigation Links */}
-      <nav className="flex-1 overflow-y-auto px-3 py-6 space-y-6">
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-4">
         {navigationGroups.map((group) => (
-          <div key={group.title} className="space-y-2">
+          <div key={group.title} className="space-y-1.5">
             {!isCollapsed && (
               <h4 className="px-3 text-[11px] uppercase font-medium tracking-[0.08em] text-[var(--text-muted)]">
                 {group.title}
@@ -136,6 +136,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => setScreen(item.id)}
+                    aria-current={isActive ? 'page' : undefined}
                     title={isCollapsed ? item.label : undefined}
                     className={`w-full flex items-center transition-colors duration-150 cursor-pointer ${isCollapsed
                       ? 'justify-center py-2.5 px-2 rounded-[8px]'
@@ -174,6 +175,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <button
           type="button"
           onClick={() => setScreen('profile')}
+          aria-current={isProfileActive ? 'page' : undefined}
           title={isCollapsed ? 'Profile & Settings' : undefined}
           className={`w-full flex items-center rounded-[8px] transition-colors duration-150 cursor-pointer ${isCollapsed ? 'justify-center p-2' : 'gap-3 px-2.5 py-2 text-left'
             } ${isProfileActive

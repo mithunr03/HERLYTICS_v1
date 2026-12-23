@@ -14,6 +14,7 @@ import { Request, Response } from 'express';
 import { AuthService, RequestContextMeta } from './auth.service';
 import { Public } from './decorators/public.decorator';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
+import { GoogleLoginDto } from './dto/google-login.dto';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
@@ -66,6 +67,31 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response,
   ) {
     const result = await this.authService.login(dto, this.extractMeta(req));
+    res.cookie(
+      REFRESH_COOKIE_NAME,
+      result.refreshToken,
+      this.getRefreshCookieOptions(),
+    );
+
+    return {
+      accessToken: result.accessToken,
+      user: result.user,
+    };
+  }
+
+  @Public()
+  @Throttle({ auth: { limit: 10, ttl: 900_000 } })
+  @HttpCode(HttpStatus.OK)
+  @Post('google')
+  async googleLogin(
+    @Body() dto: GoogleLoginDto,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const result = await this.authService.googleLogin(
+      dto,
+      this.extractMeta(req),
+    );
     res.cookie(
       REFRESH_COOKIE_NAME,
       result.refreshToken,

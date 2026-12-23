@@ -1,7 +1,10 @@
 import { NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PhiEncryptionService } from '../common/crypto/phi-encryption.service';
-import { AssessmentService } from './assessment.service';
+import {
+  AssessmentService,
+  calculateWellnessScore,
+} from './assessment.service';
 import { SubmitAssessmentDto } from './dto/submit-assessment.dto';
 import {
   ASSESSMENT_SCHEMA_VERSION,
@@ -163,5 +166,17 @@ describe('AssessmentService', () => {
     await expect(
       service.generateAssessmentReportPdf('user-2', 'sub-1', {}),
     ).rejects.toThrow(NotFoundException);
+  });
+
+  describe('calculateWellnessScore', () => {
+    it('returns a low wellness score when risk is high', () => {
+      expect(calculateWellnessScore(75)).toBe(25);
+      expect(calculateWellnessScore(60)).toBe(40);
+    });
+
+    it('returns a high wellness score when risk is low', () => {
+      expect(calculateWellnessScore(15)).toBe(85);
+      expect(calculateWellnessScore(0)).toBe(100);
+    });
   });
 });

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { AppScreen, UserProfile } from '../types';
 import { BrandLogo } from './BrandLogo';
 import { profileApi } from '../lib/api';
@@ -139,17 +139,15 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ userProfile, set
                   <button
                     key={goal}
                     onClick={() => toggleGoal(goal)}
-                    className={`p-3.5 rounded-lg border text-left text-sm font-medium transition-colors flex items-center justify-between cursor-pointer ${
-                      isSelected
-                        ? 'border-[#7654B5] bg-[#EDE4FA]/60 text-[#30243D]'
-                        : 'border-[#E4DCEB] bg-white text-[#675A72] hover:border-[#C8B8D8]'
-                    }`}
+                    className={`p-3.5 rounded-lg border text-left text-sm font-medium transition-colors flex items-center justify-between cursor-pointer ${isSelected
+                      ? 'border-[#7654B5] bg-[#EDE4FA]/60 text-[#30243D]'
+                      : 'border-[#E4DCEB] bg-white text-[#675A72] hover:border-[#C8B8D8]'
+                      }`}
                   >
                     <span>{goal}</span>
                     <div
-                      className={`w-4 h-4 rounded-full flex items-center justify-center border transition-colors ${
-                        isSelected ? 'bg-[#7654B5] border-[#7654B5] text-white' : 'border-[#C8B8D8]'
-                      }`}
+                      className={`w-4 h-4 rounded-full flex items-center justify-center border transition-colors ${isSelected ? 'bg-[#7654B5] border-[#7654B5] text-white' : 'border-[#C8B8D8]'
+                        }`}
                     >
                       {isSelected && <Check className="w-3 h-3" />}
                     </div>
@@ -199,11 +197,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ userProfile, set
                       key={lvl}
                       type="button"
                       onClick={() => setStressLevel(lvl)}
-                      className={`py-2.5 rounded-lg border text-sm font-medium capitalize transition-colors cursor-pointer ${
-                        stressLevel === lvl
-                          ? 'border-[#7654B5] bg-[#EDE4FA]/60 text-[#30243D]'
-                          : 'border-[#E4DCEB] bg-white text-[#675A72] hover:border-[#C8B8D8]'
-                      }`}
+                      className={`py-2.5 rounded-lg border text-sm font-medium capitalize transition-colors cursor-pointer ${stressLevel === lvl
+                        ? 'border-[#7654B5] bg-[#EDE4FA]/60 text-[#30243D]'
+                        : 'border-[#E4DCEB] bg-white text-[#675A72] hover:border-[#C8B8D8]'
+                        }`}
                     >
                       {lvl}
                     </button>
