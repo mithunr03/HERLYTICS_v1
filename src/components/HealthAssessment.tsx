@@ -391,9 +391,9 @@ export const HealthAssessment: React.FC<HealthAssessmentProps> = ({
         {/* STEP 0: INTRODUCTION & PURPOSE */}
         <div ref={sectionTopRef} tabIndex={-1} className="scroll-mt-24 focus:outline-none">
           {currentStep === 0 && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch lg:h-[calc(100vh-170px)] lg:grid-rows-[minmax(0,1fr)_minmax(0,0.34fr)]">
               {/* Primary Intro & Action Card */}
-              <div className="lg:col-span-7 p-5 sm:p-6 rounded-[10px] bg-white border border-[#E4DCEB] space-y-4">
+              <div className="lg:col-span-7 flex flex-col justify-between p-5 sm:p-6 rounded-[10px] bg-white border border-[#E4DCEB]">
                 <div className="space-y-2">
                   <h1 className="text-2xl sm:text-3xl font-semibold text-[#30243D] leading-tight">
                     HerLytics Wellness &amp; Symptom Screening Assessment
@@ -426,7 +426,7 @@ export const HealthAssessment: React.FC<HealthAssessmentProps> = ({
               </div>
 
               {/* Compact Methodology & Sections Card */}
-              <div className="lg:col-span-5 p-5 sm:p-6 rounded-[10px] bg-white border border-[#E4DCEB] space-y-4">
+              <div className="lg:col-span-5 flex flex-col justify-between p-5 sm:p-6 rounded-[10px] bg-white border border-[#E4DCEB]">
                 <div className="space-y-1">
                   <h2 className="text-sm font-semibold text-[#30243D]">
                     Evidence-Informed Methodology
@@ -464,6 +464,36 @@ export const HealthAssessment: React.FC<HealthAssessmentProps> = ({
                   </ol>
                 </div>
               </div>
+
+              <section className="lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-3" aria-label="Assessment steps">
+                <div className="flex items-start gap-3 rounded-xl border border-[#E4DCEB] bg-white p-4 lg:h-full lg:items-center">
+                  <span className="w-8 h-8 rounded-lg bg-[#EDE4FA] text-[#7654B5] flex items-center justify-center shrink-0">
+                    <BookOpen className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <h3 className="text-xs font-semibold text-[#30243D]">Share what you’ve noticed</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#675A72]">Answer a short set of questions about your cycle, symptoms, and daily habits.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 rounded-xl border border-[#E4DCEB] bg-white p-4 lg:h-full lg:items-center">
+                  <span className="w-8 h-8 rounded-lg bg-[#EDE4FA] text-[#7654B5] flex items-center justify-center shrink-0">
+                    <Info className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <h3 className="text-xs font-semibold text-[#30243D]">Get a clearer overview</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#675A72]">Your answers are brought together in supportive, non-diagnostic guidance.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 rounded-xl border border-[#E4DCEB] bg-white p-4 lg:h-full lg:items-center">
+                  <span className="w-8 h-8 rounded-lg bg-[#EDE4FA] text-[#7654B5] flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <h3 className="text-xs font-semibold text-[#30243D]">Move at your own pace</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#675A72]">Take a few minutes and answer at a pace that feels comfortable.</p>
+                  </div>
+                </div>
+              </section>
             </div>
           )}
 
