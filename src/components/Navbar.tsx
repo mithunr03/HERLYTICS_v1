@@ -126,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       <header className="sticky top-0 z-40 w-full bg-[var(--surface)] border-b border-[var(--border)]">
         <div
           className={`h-14 flex items-center justify-between ${isAuthOrLanding
-            ? 'max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8'
+            ? 'w-full px-4 sm:px-6 lg:px-10'
             : 'max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8'
             }`}
         >
@@ -152,7 +152,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               aria-label="HerLytics Home"
             >
-              <BrandLogo variant="horizontal" size="sm" showTagline={!isAuthOrLanding ? false : true} />
+              <BrandLogo
+                variant="horizontal"
+                size={isAuthOrLanding ? 'xs' : 'sm'}
+                showTagline={isAuthOrLanding}
+              />
             </button>
 
             {!isAuthOrLanding && (
