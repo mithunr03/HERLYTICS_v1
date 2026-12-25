@@ -1,7 +1,6 @@
 ﻿import React, { useState } from 'react';
 import { AppScreen } from '../types';
-import { BrandLogo } from './BrandLogo';
-import { Illustration } from './Illustration';
+import { InteractiveWellnessArt } from './InteractiveWellnessArt';
 import { ApiError, authApi } from '../lib/api';
 import { signInWithGooglePopup } from '../utils/googleAuth';
 import { Lock, Mail, User, ArrowRight, CheckCircle2 } from 'lucide-react';
@@ -73,24 +72,16 @@ export const SignupPage: React.FC<SignupPageProps> = ({
       <div className="w-full max-w-5xl rounded-[12px] bg-white border border-[#E4DCEB] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
         {/* Left Column Branding */}
         <div className="lg:col-span-5 bg-[#FAF8F5] p-8 sm:p-10 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#E4DCEB]">
-          <div>
-            <BrandLogo variant="horizontal" size="md" />
-          </div>
-
-          <div className="py-2 flex items-center justify-center">
-            <Illustration
-              type="peaceful"
-              className="w-full max-w-[200px] mx-auto"
-            />
+          <div className="flex flex-1 items-center justify-center py-2">
+            <InteractiveWellnessArt className="mx-auto max-w-[280px]" />
           </div>
 
           <div className="space-y-3 pt-4 border-t border-[#E4DCEB]">
             <h2 className="text-xl font-semibold text-[#30243D]">
-              Welcome to HerLytics
+              A clearer picture of your health.
             </h2>
             <p className="text-xs sm:text-sm text-[#675A72] leading-relaxed">
-              We believe wellness begins by tuning in to your natural rhythm
-              and receiving clear, personalized guidance.
+              Understand your body's patterns and move forward with confidence.
             </p>
             <div className="space-y-2 pt-1 text-xs text-[#30243D]">
               <div className="flex items-center gap-2">

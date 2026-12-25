@@ -178,7 +178,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => setScreen('signup')}
                   className="px-4 h-9 rounded-[8px] bg-[var(--primary)] text-white text-[13px] font-medium hover:bg-[var(--primary-hover)] transition-colors cursor-pointer"
                 >
-                  Get Started
+                  Create Account
                 </button>
               </div>
             ) : (

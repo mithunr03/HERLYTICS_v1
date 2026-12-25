@@ -115,6 +115,53 @@
   }
 }
 
+@keyframes herlytics-butterfly-hover {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-0.5deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(0.5deg);
+  }
+}
+
+.landing-butterfly-motion {
+  animation: herlytics-butterfly-hover 7s ease-in-out infinite;
+}
+
+.landing-butterfly-image {
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 18px 24px rgb(94 66 133 / 14%));
+}
+
+.landing-orbit {
+  position: absolute;
+  z-index: 0;
+  inset: 50% auto auto 50%;
+  aspect-ratio: 1;
+  width: min(66%, 350px);
+  border: 1px solid rgb(255 255 255 / 58%);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.landing-orbit-two {
+  width: min(76%, 405px);
+  border-color: rgb(255 255 255 / 42%);
+}
+
+.landing-orbit-three {
+  width: min(88%, 465px);
+  border-color: rgb(255 255 255 / 30%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-butterfly-motion {
+    animation: none;
+  }
+}
+
 .font-editorial {
   font-family: var(--font-primary);
 }

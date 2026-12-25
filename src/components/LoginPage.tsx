@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { AppScreen } from '../types';
-import { BrandLogo } from './BrandLogo';
-import { Illustration } from './Illustration';
+import { InteractiveWellnessArt } from './InteractiveWellnessArt';
 import { ApiError, authApi } from '../lib/api';
 import { signInWithGooglePopup } from '../utils/googleAuth';
 import {
@@ -87,17 +86,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
   return (
     <div className="min-h-[calc(100vh-96px)] flex items-center justify-center p-4 sm:p-6 bg-[#FAF8F5]">
-      <div className="w-full max-w-5xl rounded-[12px] bg-white border border-[#E4DCEB] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
-        {/* LEFT COLUMN: BRANDING PANEL (Logo top, illustration middle, quote/copy bottom) */}
-        <div className="lg:col-span-6 bg-[#FAF8F5] p-8 sm:p-10 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#E4DCEB]">
-          {/* Top: BrandLogo */}
-          <div>
-            <BrandLogo variant="horizontal" size="md" />
-          </div>
-
-          {/* Middle: Illustration (spaced cleanly with no overlap) */}
-          <div className="py-2 flex items-center justify-center">
-            <Illustration type="login" className="w-full max-w-[240px] mx-auto" />
+      <div className="w-full max-w-5xl rounded-[12px] bg-white border border-[#E4DCEB] overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[560px]">
+        {/* LEFT COLUMN: ANIMATED WELLNESS ARTWORK & SUPPORTIVE COPY */}
+        <div className="lg:col-span-6 bg-[#FAF8F5] p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#E4DCEB] overflow-hidden">
+          {/* Main Visual: animated wellness illustration */}
+          <div className="flex flex-1 items-center justify-center py-2">
+            <InteractiveWellnessArt className="mx-auto" />
           </div>
 
           {/* Bottom: Quote / Headline & Supporting Paragraph */}
